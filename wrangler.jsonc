@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "milk-house-lome",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-15",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "site",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/framer/cms/*",
+      "/framer/modules/*",
+      "/roastery",
+      "/roastery/*",
+      "/wholesale",
+      "/wholesale/*"
+    ]
+  }
+}

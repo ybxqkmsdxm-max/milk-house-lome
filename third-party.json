@@ -1,0 +1,17 @@
+{
+  "hosts": [
+    "framerusercontent.com",
+    "fonts.googleapis.com",
+    "events.framer.com",
+    "fonts.gstatic.com",
+    "",
+    "framer.com",
+    "app.framerstatic.com",
+    "esm.sh"
+  ],
+  "webfont_css_to_selfhost": [
+    "https://fonts.googleapis.com/css2?family=Modak&display=swap",
+    "https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Modak&family=Unbounded:wght@600;700;800&family=Familjen+Grotesk:wght@400;500;600&display=swap"
+  ]
+}

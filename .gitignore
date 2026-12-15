@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+
+# Artefacts de deploiement et caches locaux
+*.zip
+RECON/
+_archive/
+.cache/
+site/_review/
+
+# Wrangler & secrets
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

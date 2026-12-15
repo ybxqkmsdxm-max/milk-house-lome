@@ -1,0 +1,283 @@
+/* Milk House Lomé — Palette claire & rose (Fraise crème #FFF4F8, Rose bonbon #FF6EA8, Encre mûre #2A1220, Menthe #7CE8B2, Framboise #E82E6F, Blanc #FFFFFF) */
+:root,
+body {
+  --token-530e8ab3-b612-42b4-b4b4-dc49ab3df571: #2A1220 !important;
+  --token-c1cf8718-4b5c-462b-87e9-49010d0cd445: #1B0A14 !important;
+  --token-5e5a4755-0ede-408d-a239-bf04f2964357: #FFF4F8 !important;
+  --token-5778d79e-27d5-449d-a087-080afd1dfced: #FFE3EE !important;
+  --token-73df0be3-bebc-4db0-ab96-d8f66b989f23: #3D1A2D !important;
+  --token-7700d605-b2c8-4ede-bc9b-da0e5a6de75d: #FF6EA8 !important;
+  --token-2bf33037-67bb-48b5-a690-62f0cf8268df: #FFFFFF !important;
+  --token-21f8a029-d48a-477e-9d63-734bf8269e92: #FFDCEB !important;
+  --token-ee9808b6-56d3-4325-92f1-b59b2a4b455a: #E6A8C3 !important;
+  --token-85fd98cc-e0b0-43d4-a70d-756f323707b6: #7CE8B2 !important;
+  --token-4a637b43-a631-49c1-86c5-e7bf49dddef0: #E82E6F !important;
+  --token-c2806d17-3845-4b68-9bd3-bd3ad1b1d394: #ffffff !important;
+}
+
+body,
+.framer-KQdZT.framer-72rtr7 {
+  background-color: var(--token-5e5a4755-0ede-408d-a239-bf04f2964357) !important;
+}
+
+/* Keep Hero outline CTA crisp on any background photo across desktop & mobile */
+.framer-KQdZT .framer-1dq3ue1 a[href*="wa.me"] {
+  background-color: rgba(42, 18, 32, 0.72) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Rich deep berry vignettes over Hero & photo cards so white text & candy rose wordmark pop */
+.framer-KQdZT .framer-42hae6 {
+  background: linear-gradient(rgba(42,18,32,0.42) 0%, rgba(42,18,32,0) 18%, rgba(42,18,32,0) 55%, rgba(42,18,32,0.92) 86%, #2A1220 100%) !important;
+}
+
+.framer-KQdZT .framer-nwheyw {
+  background: linear-gradient(rgba(42,18,32,0) 45%, rgba(42,18,32,0.82) 100%) !important;
+}
+
+/* Floating frosted blush-white Navbar & Mobile Drawer */
+.framer-QIFHT .framer-2iyaco,
+.framer-QIFHT .framer-1ayvv69 {
+  background-color: rgba(255, 250, 252, 0.96) !important;
+  border: 1.5px solid #FFD1E4 !important;
+  box-shadow: 0 12px 32px rgba(42, 18, 32, 0.12) !important;
+  backdrop-filter: blur(10px);
+}
+
+.framer-QIFHT a:not([href*="wa.me"]):not(.framer-9lq5jt):not(:has(svg)),
+.framer-QIFHT a:not([href*="wa.me"]):not(.framer-9lq5jt) p,
+.framer-QIFHT .framer-1ayvv69 p,
+.framer-QIFHT .framer-1ayvv69 a span,
+.framer-QIFHT .framer-1ayvv69 div[style*="Unbounded"] > span:first-of-type,
+.framer-QIFHT .framer-1ayvv69 span[style*="tabular-nums"] {
+  --framer-link-text-color: #2A1220 !important;
+  --framer-text-color: #2A1220 !important;
+  color: #2A1220 !important;
+}
+
+.framer-QIFHT .framer-9lq5jt,
+.framer-QIFHT .framer-9lq5jt p {
+  --framer-link-text-color: #D61F69 !important;
+  --framer-text-color: #D61F69 !important;
+  color: #D61F69 !important;
+}
+
+.framer-QIFHT a[data-framer-link-current="true"],
+.framer-QIFHT a[data-framer-link-current="true"] p {
+  --framer-link-current-text-color: #B81458 !important;
+  --framer-link-text-color: #B81458 !important;
+  --framer-text-color: #B81458 !important;
+  color: #B81458 !important;
+}
+
+/* Crisp text selection in candy rose + berry ink */
+.framer-mE9Sk ::selection {
+  background-color: #FF6EA8 !important;
+  color: #2A1220 !important;
+}
+
+/* Keep small rose & active links readable on pastel pink #FFE3EE footer */
+.framer-mE9Sk .framer-15a1p50 a:not(:has(svg)),
+.framer-mE9Sk .framer-15a1p50 a:not(:has(svg)) p {
+  --framer-text-color: #2A1220 !important;
+  --framer-link-text-color: #2A1220 !important;
+  color: #2A1220 !important;
+}
+
+.framer-mE9Sk .framer-15a1p50 a[data-framer-link-current="true"],
+.framer-mE9Sk .framer-15a1p50 a[data-framer-link-current="true"] p,
+.framer-mE9Sk .framer-15a1p50 :is(p, span, a)[style*="--token-7700d605"]:not(svg),
+.framer-mE9Sk .framer-15a1p50 a[style*="--token-7700d605"]:not(:has(svg)) p {
+  --framer-link-current-text-color: #B81458 !important;
+  --framer-text-color: #B81458 !important;
+  color: #B81458 !important;
+}
+
+/* Keep fixed top navbar stable during client navigation and mobile scroll */
+.framer-mE9Sk .framer-iuej82-container {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 999 !important;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* Hide removed desktop nav slot (Community -> hidden), removed Drawer rows, and removed Footer slots without altering React DOM count */
+.framer-QIFHT .framer-1osfvdo,
+.framer-QIFHT .framer-8pbazw,
+.framer-QIFHT .framer-g0prkr,
+.framer-QIFHT .framer-css6ok,
+.framer-mE9Sk .framer-92b5k4,
+.framer-mE9Sk .framer-43nyc3,
+.framer-mE9Sk .framer-1tn6sov,
+.framer-mE9Sk .framer-12n85so,
+.framer-mE9Sk .framer-17mfxnh,
+.framer-mE9Sk .framer-19xbic7,
+.framer-mE9Sk .framer-atlrdg,
+.framer-mE9Sk .framer-15ix5c2,
+.framer-mE9Sk .framer-zei93n,
+#__framer-badge-container,
+.__framer-badge,
+a[href*="framer.com"][class*="badge"] {
+  display: none !important;
+}
+
+/* GPU-composited smooth drawer animation (inspired by N4 off-canvas) */
+.framer-QIFHT .framer-1ayvv69 {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+  transform-origin: top center;
+  box-shadow: 0 18px 42px rgba(42, 18, 32, 0.16);
+}
+
+.framer-QIFHT.framer-v-9acag1 .framer-1ayvv69 {
+  transform: translate3d(0, -10px, 0) scaleY(0.97);
+}
+
+.framer-QIFHT.framer-v-3m3g2g .framer-1ayvv69 {
+  transform: translate3d(0, 0, 0) scaleY(1);
+  max-height: calc(100dvh - 82px);
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.mh-drawer-open {
+  overflow: hidden !important;
+}
+
+/* Ensure Hero wordmark svg fits cleanly edge-to-edge without wrap or horizontal overflow */
+.framer-KQdZT .framer-1yygknz {
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Subtle tactile affordance on card Commander pills */
+[data-framer-name="Order Pill"],
+.framer-OtD1z .framer-6zn9f2 {
+  cursor: pointer !important;
+  transition: transform 0.16s ease, opacity 0.16s ease !important;
+}
+[data-framer-name="Order Pill"]:active,
+.framer-OtD1z .framer-6zn9f2:active {
+  transform: scale(0.95) !important;
+}
+
+/* Mobile sticky bottom Commander bar */
+#mh-mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 809.98px) {
+  body.mh-has-sticky-bar {
+    padding-bottom: 84px !important;
+  }
+
+  #mh-mobile-sticky-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 997;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px 9px 14px;
+    border-radius: 999px;
+    background: rgba(255, 250, 252, 0.96);
+    border: 2px solid #2A1220;
+    box-shadow: 0 10px 28px rgba(42, 18, 32, 0.22);
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  #mh-mobile-sticky-bar.mh-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(18px);
+  }
+
+  #mh-mobile-sticky-bar .mh-sticky-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 1px;
+  }
+
+  #mh-mobile-sticky-bar .mh-sticky-title {
+    font-family: 'Darumadrop One', 'Unbounded', sans-serif;
+    font-size: 16px;
+    line-height: 1.05;
+    color: #2A1220;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #mh-mobile-sticky-bar .mh-sticky-sub {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #B81458;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #mh-mobile-sticky-bar .mh-sticky-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  #mh-mobile-sticky-bar .mh-sticky-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 2px solid #2A1220;
+    background: #FFF4F8;
+    color: #2A1220;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #mh-mobile-sticky-bar .mh-sticky-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 2px solid #2A1220;
+    background: #FF6EA8;
+    color: #2A1220;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: lowercase;
+    cursor: pointer;
+  }
+
+  .framer-QIFHT .framer-9lq5jt p {
+    font-size: 28px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .framer-QIFHT .framer-1ayvv69 {
+    transition: none !important;
+  }
+}

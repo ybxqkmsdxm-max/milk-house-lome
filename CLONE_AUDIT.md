@@ -1,0 +1,426 @@
+# Clone Audit
+
+- Project: C:\Users\User\.gemini\antigravity\scratch\milk-house-lome
+- Scanned files: 95
+- Findings: 4358
+
+## 保真度硬伤（字体 / 图片 / 颜色）
+- 未发现
+
+## 追踪脚本 / 统计像素
+- 未发现
+
+## 原站品牌残留
+- mirror-manifest.json:3 · brand residue: Dollop · `dollop`
+- mirror-manifest.json:249 · brand residue: Dollop · `Dollop`
+- mirror-manifest.json:267 · brand residue: Dollop · `Dollop`
+- mirror-manifest.json:699 · brand residue: Dollop · `dollop`
+- site\about\index.html:10 · brand residue: Dollop · `Dollop`
+- site\about\index.html:11 · brand residue: Dollop · `Dollop`
+- site\about\index.html:19 · brand residue: Dollop · `Dollop`
+- site\about\index.html:20 · brand residue: Dollop · `Dollop`
+- site\about\index.html:24 · brand residue: Dollop · `Dollop`
+- site\about\index.html:25 · brand residue: Dollop · `Dollop`
+- site\about\index.html:69 · brand residue: Dollop · `Dollop`
+- site\about\index.html:80 · brand residue: Dollop · `Dollop`
+- site\about\index.html:80 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `Dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `Dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `dollop`
+- site\about\index.html:123 · brand residue: Dollop · `Dollop`
+- site\about\index.html:132 · brand residue: Dollop · `Dollop`
+- site\about\index.html:132 · brand residue: Dollop · `Dollop`
+- site\about\index.html:132 · brand residue: Dollop · `dollop`
+- site\about\index.html:132 · brand residue: Dollop · `dollop`
+- site\about\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:10 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:19 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:24 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:69 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:80 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:80 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:132 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:132 · brand residue: Dollop · `Dollop`
+- site\community\cupping-at-the-roastery\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\cupping-at-the-roastery\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:10 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:19 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:24 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:69 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:80 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:80 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:132 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:132 · brand residue: Dollop · `Dollop`
+- site\community\iced-latte-the-right-way\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\iced-latte-the-right-way\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\index.html:10 · brand residue: Dollop · `Dollop`
+- site\community\index.html:11 · brand residue: Dollop · `Dollop`
+- site\community\index.html:19 · brand residue: Dollop · `Dollop`
+- site\community\index.html:20 · brand residue: Dollop · `Dollop`
+- site\community\index.html:24 · brand residue: Dollop · `Dollop`
+- site\community\index.html:25 · brand residue: Dollop · `Dollop`
+- site\community\index.html:69 · brand residue: Dollop · `Dollop`
+- site\community\index.html:80 · brand residue: Dollop · `Dollop`
+- site\community\index.html:80 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `dollop`
+- site\community\index.html:123 · brand residue: Dollop · `Dollop`
+- site\community\index.html:132 · brand residue: Dollop · `Dollop`
+- site\community\index.html:132 · brand residue: Dollop · `Dollop`
+- site\community\index.html:132 · brand residue: Dollop · `dollop`
+- site\community\index.html:132 · brand residue: Dollop · `dollop`
+- 还有 3386 条未展开
+
+## 日文残留
+- 未发现
+
+## TODO / 占位内容
+- 未发现
+
+## 外部依赖 / 外链风险
+- mirror-manifest.json:3 · external URL · `https://dollop-cafe.framer.website/`
+- mirror-manifest.json:9 · external URL · `https://framerusercontent.com/images/WQa446DhAWns4kqj1FH4EqMKD0.jpg?width=1376&height=768`
+- mirror-manifest.json:15 · external URL · `https://framerusercontent.com/images/p484be4Brg2nPaYDZ3TsfDkjtsY.jpg?width=1024&height=1024`
+- mirror-manifest.json:21 · external URL · `https://framerusercontent.com/images/Yu6PiV4LAh7CaEVjauJnUPOsIF0.jpg?width=1024&height=1024`
+- mirror-manifest.json:27 · external URL · `https://framerusercontent.com/images/12bwmRtiVzWxVvKdKGy16zxf9Ts.jpg?width=1024&height=1024`
+- mirror-manifest.json:33 · external URL · `https://framerusercontent.com/images/DXYw8rtHhg3U5nPsuGJE0Bim8Y.jpg?width=1024&height=1024`
+- mirror-manifest.json:39 · external URL · `https://framerusercontent.com/images/mSFKNhe7hoQowkNUj583OMe3atM.jpg?width=1024&height=1024`
+- mirror-manifest.json:45 · external URL · `https://framerusercontent.com/images/VnwQPEc6V4U7LEz3pysLgLb4vMw.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:51 · external URL · `https://framerusercontent.com/images/aLB5YG9uShJqCeuePHewBB1Q5rA.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:57 · external URL · `https://framerusercontent.com/images/bN8dejDRiuTeQXoYc4bW2MQoY.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:63 · external URL · `https://framerusercontent.com/images/oddaewlgxPG7My07Ld6NDdDpr2k.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:69 · external URL · `https://framerusercontent.com/images/DJiQRdN7T81t24rr214JTgfbU.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:75 · external URL · `https://framerusercontent.com/images/rZPjjDwH8v0rJrJ7VUyRwh5xvaU.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:81 · external URL · `https://framerusercontent.com/images/LwrXRnxHrIqrI8YFRm5chbmbdBQ.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:87 · external URL · `https://framerusercontent.com/images/VnF7Lx6xbll8MzsGyXBbQqBjZU.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:93 · external URL · `https://framerusercontent.com/images/kCDJLhFpQwvKJjdI5jkjcaJY4cc.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:99 · external URL · `https://framerusercontent.com/images/m4xGOIRAwqq2dgYjRGqwDGiPI.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:105 · external URL · `https://framerusercontent.com/images/4LepbDfdW4G0HKi1UsgA3QkJNo.jpg?width=1376&height=768`
+- mirror-manifest.json:111 · external URL · `https://framerusercontent.com/images/VXGa716V2CvjrYH6n48xcn5ymbY.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:117 · external URL · `https://framerusercontent.com/images/4E3QG6OWyH2yo4KcyliqgRsQc.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:123 · external URL · `https://framerusercontent.com/images/coOydoVrk2mJxNPzostktbROs.jpg?width=1376&height=768`
+- mirror-manifest.json:129 · external URL · `https://framerusercontent.com/images/WSpeylsrjwIlcnorIAUVNLYlU.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:135 · external URL · `https://framerusercontent.com/images/qdQ7pd8mgvUgzmLoh7fvapJgvIc.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:141 · external URL · `https://framerusercontent.com/images/oXgDJAWVbMqUHvOrqc2Gdrrc.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:147 · external URL · `https://framerusercontent.com/images/E2y34eRu3VBatMTCcumaenwr92c.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:153 · external URL · `https://framerusercontent.com/images/JnNgdDpr8wF7dPfFKVWr1rtM1M.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:159 · external URL · `https://framerusercontent.com/images/5TcMS852IqKS9AHJjvGZcKGsCJk.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:165 · external URL · `https://framerusercontent.com/images/wvlLxNyg0KW96QectYIGnzCO7Y.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:171 · external URL · `https://framerusercontent.com/images/N6uUtDVBVrmyh3TjqzHCq7jT4.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:177 · external URL · `https://framerusercontent.com/images/hKazw3R4GB3DGiSVS2z0ZHlJnk.jpg?width=1376&height=768`
+- mirror-manifest.json:183 · external URL · `https://framerusercontent.com/images/i7BLMvBbkrbLq1UpYz8Ljd8yLt0.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:189 · external URL · `https://framerusercontent.com/images/JkzwnReAEvOWEmeCTRqVinOUPA.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:195 · external URL · `https://framerusercontent.com/images/QtllqxgGAGrysc7S3DMttCBypA.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:201 · external URL · `https://framerusercontent.com/images/qCSDqqWqf87YBQycEy3UwjQ8E.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:207 · external URL · `https://framerusercontent.com/images/OPSKrpfbZjqzhBvwgJFiC9boRk.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:213 · external URL · `https://framerusercontent.com/images/ExXOoqaPOHXIts1mjxjWY19c.jpg?scale-down-to=512&width=1024&height=1024`
+- mirror-manifest.json:219 · external URL · `https://framerusercontent.com/images/nX5jBCtt6Zf5kDDKrzbp29cIzsk.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:225 · external URL · `https://framerusercontent.com/images/XzcvPWguDs3BlVg1JkBr1z4WHHA.jpg?scale-down-to=1024&width=896&height=1200`
+- mirror-manifest.json:231 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/motion.DtrVJG9Q.mjs`
+- mirror-manifest.json:237 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/react.typNXLzE.mjs`
+- mirror-manifest.json:243 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/rolldown-runtime.Dh6celcD.mjs`
+- mirror-manifest.json:249 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/DollopMotion.BMUggCHC.mjs`
+- mirror-manifest.json:255 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/KC9ChAyMW.DZA3snjj.mjs`
+- mirror-manifest.json:261 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/Hh1it2DSu.8oNC16Zb.mjs`
+- mirror-manifest.json:267 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/DollopShop.RxgJfda-.mjs`
+- mirror-manifest.json:273 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/E262aSqDN.BAmExq9j.mjs`
+- mirror-manifest.json:279 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/HoUSzSb23.CEB40P9o.mjs`
+- mirror-manifest.json:285 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/shared-lib.C8Hyb4_P.mjs`
+- mirror-manifest.json:291 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/framer.DvcMzKrb.mjs`
+- mirror-manifest.json:297 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/hhJFIUP_F.D1fqE_4v.mjs`
+- mirror-manifest.json:303 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/unzJzkqH1.D262RdjV.mjs`
+- mirror-manifest.json:309 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/U3BQZUz_Z.CZJWKG5A.mjs`
+- mirror-manifest.json:315 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/vdMfsMDJ3.C-iaamJa.mjs`
+- mirror-manifest.json:321 · external URL · `https://fonts.googleapis.com/css2?family=Modak&display=swap`
+- mirror-manifest.json:327 · external URL · `https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&display=swap`
+- mirror-manifest.json:333 · external URL · `https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Modak&family=Unbounded:wght@600;700;800&family=Familjen+Grotesk:wght@400;500;600&display=swap`
+- mirror-manifest.json:339 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/wKN7Yx0j8j6L6N3GJW7QgtJBiOL5wodILDC91ykhPMM.DparfbVM.mjs`
+- mirror-manifest.json:345 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/ahXKhoVHq.wj5d6fxb.mjs`
+- mirror-manifest.json:351 · external URL · `https://events.framer.com/script?v=2`
+- mirror-manifest.json:357 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/gfF9jJiqA.XtbBAM51.mjs`
+- mirror-manifest.json:363 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/KaEFgq_C_.Cmwbv0_S.mjs`
+- mirror-manifest.json:369 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/WkkmaNJvJ.Buv2cvwR.mjs`
+- mirror-manifest.json:375 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/bVVH7OB2m.vOtrK2Hh.mjs`
+- mirror-manifest.json:381 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/De4KdxpSi.BqSKHM3A.mjs`
+- mirror-manifest.json:387 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/FvW4v105g.B28fAj9b.mjs`
+- mirror-manifest.json:393 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/fAhWtxMrl.B1PGrfpB.mjs`
+- mirror-manifest.json:399 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/Hwb4tEm5g.CPRhSpuG.mjs`
+- mirror-manifest.json:405 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/pBLbLmQQj.DEGd4PeV.mjs`
+- mirror-manifest.json:411 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/tpA8Uubi4.Di76tmvC.mjs`
+- mirror-manifest.json:417 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/vBKBvw24q.9zUw8jAE.mjs`
+- mirror-manifest.json:423 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/YtdVKdnEj.QXdc8XhH.mjs`
+- mirror-manifest.json:429 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/RYNfa7d8pkgjgQQ4sus8z29hYW_Hwuj2pbydh8RZyHY.nP9ui6lv.mjs`
+- mirror-manifest.json:435 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/script_main.hEplJ-qy.mjs`
+- mirror-manifest.json:441 · external URL · `https://fonts.gstatic.com/s/modak/v21/EJRYQgs1XtIEsnMC8BVZ76KU.woff2`
+- mirror-manifest.json:447 · external URL · `https://fonts.gstatic.com/s/unbounded/v12/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG68b204jHgP6LR0Y.woff2`
+- mirror-manifest.json:453 · external URL · `https://fonts.gstatic.com/s/unbounded/v12/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG6__204jHgP6LR0Y.woff2`
+- mirror-manifest.json:459 · external URL · `https://framerusercontent.com/third-party-assets/fontshare/wf/UVXGSXTMNKAI3KUNSVB6XC5HYWKGEU2J/4TA5XIRXUVBSX766VPY45UDG7NP4D2B4/FQZMTLU7HX6R67VFJWA76E3PI7EHZBYL`
+- mirror-manifest.json:489 · external URL · `https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8Zf.woff2`
+- mirror-manifest.json:495 · external URL · `https://fonts.gstatic.com/s/modak/v21/EJRYQgs1XtIEskMA-hQ.woff2`
+- mirror-manifest.json:501 · external URL · `https://framerusercontent.com/third-party-assets/fontshare/wf/MKG5NM3LCOGCKDPN2Y5CF22LNOR36EWP/3UNRP7PPMCK436ZNHSLQEF5H5BRSRG7K/TCTGSFKMKNTNNCKNR4R2E7JO6KTMOGLA`
+- mirror-manifest.json:507 · external URL · `https://fonts.gstatic.com/s/darumadropone/v14/cY9cfjeIW11dpCKgRLi675a87IhCBJOxZQPp.woff2`
+- mirror-manifest.json:513 · external URL · `https://framerusercontent.com/third-party-assets/fontshare/wf/J5L6MR5SIECEL7IVPPAB3YI5RHMMTNAS/G3OS44PPX4IR6QD2RDPFLOJH7GMS3GWC/3ARL46TQXN3AW7XZQCNPKZRRIOFEBOPP`
+- mirror-manifest.json:519 · external URL · `https://fonts.gstatic.com/s/familjengrotesk/v11/Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHoEjw.woff2`
+- mirror-manifest.json:525 · external URL · `https://fonts.gstatic.com/s/darumadropone/v14/cY9cfjeIW11dpCKgRLi675a87LhADpI.woff2`
+- mirror-manifest.json:531 · external URL · `https://framerusercontent.com/images/39bs9Y3LQYAcgjHC0LLlluu7qJw.png`
+- mirror-manifest.json:537 · external URL · `https://framer.com/edit/init.mjs`
+- mirror-manifest.json:543 · external URL · `https://framerusercontent.com/images/oddaewlgxPG7My07Ld6NDdDpr2k.jpg?scale-down-to=512`
+- mirror-manifest.json:549 · external URL · `https://framerusercontent.com/images/Yu6PiV4LAh7CaEVjauJnUPOsIF0.jpg?scale-down-to=512`
+- mirror-manifest.json:555 · external URL · `https://framerusercontent.com/images/VnwQPEc6V4U7LEz3pysLgLb4vMw.jpg?scale-down-to=512`
+- mirror-manifest.json:561 · external URL · `https://framerusercontent.com/images/VnF7Lx6xbll8MzsGyXBbQqBjZU.jpg?scale-down-to=512`
+- mirror-manifest.json:567 · external URL · `https://framerusercontent.com/images/DJiQRdN7T81t24rr214JTgfbU.jpg?scale-down-to=512`
+- mirror-manifest.json:573 · external URL · `https://framerusercontent.com/images/aLB5YG9uShJqCeuePHewBB1Q5rA.jpg?scale-down-to=512`
+- mirror-manifest.json:579 · external URL · `https://framerusercontent.com/images/VXGa716V2CvjrYH6n48xcn5ymbY.jpg?scale-down-to=512`
+- mirror-manifest.json:585 · external URL · `https://framerusercontent.com/images/oFVPqojDuwSYPuZZtsknNZkneHk.jpg?scale-down-to=512`
+- mirror-manifest.json:591 · external URL · `https://framerusercontent.com/images/DXYw8rtHhg3U5nPsuGJE0Bim8Y.jpg?scale-down-to=512`
+- mirror-manifest.json:597 · external URL · `https://framerusercontent.com/images/LwrXRnxHrIqrI8YFRm5chbmbdBQ.jpg?scale-down-to=512`
+- mirror-manifest.json:603 · external URL · `https://framerusercontent.com/images/bN8dejDRiuTeQXoYc4bW2MQoY.jpg?scale-down-to=512`
+- mirror-manifest.json:609 · external URL · `https://framerusercontent.com/images/oXgDJAWVbMqUHvOrqc2Gdrrc.jpg?scale-down-to=512`
+- mirror-manifest.json:615 · external URL · `https://framerusercontent.com/images/E2y34eRu3VBatMTCcumaenwr92c.jpg?scale-down-to=512`
+- mirror-manifest.json:621 · external URL · `https://framerusercontent.com/images/p484be4Brg2nPaYDZ3TsfDkjtsY.jpg?scale-down-to=512`
+- mirror-manifest.json:627 · external URL · `https://framerusercontent.com/images/JnNgdDpr8wF7dPfFKVWr1rtM1M.jpg?scale-down-to=512`
+- mirror-manifest.json:633 · external URL · `https://framerusercontent.com/images/lUpwBVtB6F54scXgG8oTyKs193M.jpg?scale-down-to=512`
+- mirror-manifest.json:639 · external URL · `https://app.framerstatic.com/chunk-F26OTZY2.mjs`
+- mirror-manifest.json:645 · external URL · `https://framerusercontent.com/images/yzR3WmfNI1yHaU4ivEqTpHtYTU.png`
+- mirror-manifest.json:651 · external URL · `https://framerusercontent.com/images/yoz3iDpMbpk5gnxbx4GFhdRrEjc.png`
+- mirror-manifest.json:657 · external URL · `https://framerusercontent.com/images/dfjFNPuzsiIp6rQoBTD5WC6dW2s.png`
+- mirror-manifest.json:663 · external URL · `https://framerusercontent.com/images/TJsfAyiRiu9rQJePFyZihHkIM4A.png`
+- mirror-manifest.json:669 · external URL · `https://framerusercontent.com/sites/7LRzesjorz1wolLjjO9TaQ/PX9hIOIVM.D_YnEBli.mjs`
+- mirror-manifest.json:675 · external URL · `https://esm.sh/matter-js@0.19.0`
+- mirror-manifest.json:693 · external URL · `https://events.framer.com/anonymous`
+- mirror-manifest.json:699 · external URL · `https://framer.com/edit?framerSiteId=e2f3bf53531e20b94d013c63f67571c2eb759843010e2afc70155e60ec0c41f7&source=dollop-cafe.framer.website&features=%7B%22editorBar`
+- mirror-manifest.json:705 · external URL · `https://esm.sh/matter-js@0.19.0/es2022/matter-js.mjs`
+- site\about\index.html:80 · external URL · `https://schema.org`
+- site\about\index.html:123 · external URL · `https://instagram.com`
+- site\about\index.html:123 · external URL · `https://www.tiktok.com`
+- site\about\index.html:123 · external URL · `https://www.youtube.com`
+- site\about\index.html:123 · external URL · `https://www.linkedin.com`
+- site\about\index.html:123 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\about\index.html:123 · external URL · `https://www.framer.com`
+- site\about\index.html:127 · external URL · `https://www.framer.com`
+- site\about\index.html:132 · external URL · `https://instagram.com`
+- site\about\index.html:132 · external URL · `https://www.tiktok.com`
+- site\about\index.html:132 · external URL · `https://www.youtube.com`
+- site\about\index.html:132 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\cupping-at-the-roastery\index.html:80 · external URL · `https://schema.org`
+- site\community\cupping-at-the-roastery\index.html:123 · external URL · `https://instagram.com`
+- site\community\cupping-at-the-roastery\index.html:123 · external URL · `https://www.tiktok.com`
+- site\community\cupping-at-the-roastery\index.html:123 · external URL · `https://www.youtube.com`
+- site\community\cupping-at-the-roastery\index.html:123 · external URL · `https://www.linkedin.com`
+- site\community\cupping-at-the-roastery\index.html:123 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\cupping-at-the-roastery\index.html:123 · external URL · `https://www.framer.com`
+- site\community\cupping-at-the-roastery\index.html:127 · external URL · `https://www.framer.com`
+- site\community\cupping-at-the-roastery\index.html:132 · external URL · `https://instagram.com`
+- site\community\cupping-at-the-roastery\index.html:132 · external URL · `https://www.tiktok.com`
+- site\community\cupping-at-the-roastery\index.html:132 · external URL · `https://www.youtube.com`
+- site\community\cupping-at-the-roastery\index.html:132 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\iced-latte-the-right-way\index.html:80 · external URL · `https://schema.org`
+- site\community\iced-latte-the-right-way\index.html:123 · external URL · `https://instagram.com`
+- site\community\iced-latte-the-right-way\index.html:123 · external URL · `https://www.tiktok.com`
+- site\community\iced-latte-the-right-way\index.html:123 · external URL · `https://www.youtube.com`
+- site\community\iced-latte-the-right-way\index.html:123 · external URL · `https://www.linkedin.com`
+- site\community\iced-latte-the-right-way\index.html:123 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\iced-latte-the-right-way\index.html:123 · external URL · `https://www.framer.com`
+- site\community\iced-latte-the-right-way\index.html:127 · external URL · `https://www.framer.com`
+- site\community\iced-latte-the-right-way\index.html:132 · external URL · `https://instagram.com`
+- site\community\iced-latte-the-right-way\index.html:132 · external URL · `https://www.tiktok.com`
+- site\community\iced-latte-the-right-way\index.html:132 · external URL · `https://www.youtube.com`
+- site\community\iced-latte-the-right-way\index.html:132 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\index.html:80 · external URL · `https://schema.org`
+- site\community\index.html:123 · external URL · `https://instagram.com`
+- site\community\index.html:123 · external URL · `https://www.tiktok.com`
+- site\community\index.html:123 · external URL · `https://www.youtube.com`
+- site\community\index.html:123 · external URL · `https://www.linkedin.com`
+- site\community\index.html:123 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\index.html:123 · external URL · `https://www.framer.com`
+- site\community\index.html:127 · external URL · `https://www.framer.com`
+- site\community\index.html:132 · external URL · `https://instagram.com`
+- site\community\index.html:132 · external URL · `https://www.tiktok.com`
+- site\community\index.html:132 · external URL · `https://www.youtube.com`
+- site\community\index.html:132 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\latte-art-club\index.html:80 · external URL · `https://schema.org`
+- site\community\latte-art-club\index.html:123 · external URL · `https://instagram.com`
+- site\community\latte-art-club\index.html:123 · external URL · `https://www.tiktok.com`
+- site\community\latte-art-club\index.html:123 · external URL · `https://www.youtube.com`
+- site\community\latte-art-club\index.html:123 · external URL · `https://www.linkedin.com`
+- site\community\latte-art-club\index.html:123 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\latte-art-club\index.html:123 · external URL · `https://www.framer.com`
+- site\community\latte-art-club\index.html:127 · external URL · `https://www.framer.com`
+- site\community\latte-art-club\index.html:132 · external URL · `https://instagram.com`
+- site\community\latte-art-club\index.html:132 · external URL · `https://www.tiktok.com`
+- site\community\latte-art-club\index.html:132 · external URL · `https://www.youtube.com`
+- site\community\latte-art-club\index.html:132 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\meet-marta-from-la-esperanza\index.html:80 · external URL · `https://schema.org`
+- site\community\meet-marta-from-la-esperanza\index.html:123 · external URL · `https://instagram.com`
+- site\community\meet-marta-from-la-esperanza\index.html:123 · external URL · `https://www.tiktok.com`
+- site\community\meet-marta-from-la-esperanza\index.html:123 · external URL · `https://www.youtube.com`
+- site\community\meet-marta-from-la-esperanza\index.html:123 · external URL · `https://www.linkedin.com`
+- site\community\meet-marta-from-la-esperanza\index.html:123 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\meet-marta-from-la-esperanza\index.html:123 · external URL · `https://www.framer.com`
+- site\community\meet-marta-from-la-esperanza\index.html:127 · external URL · `https://www.framer.com`
+- site\community\meet-marta-from-la-esperanza\index.html:132 · external URL · `https://instagram.com`
+- site\community\meet-marta-from-la-esperanza\index.html:132 · external URL · `https://www.tiktok.com`
+- site\community\meet-marta-from-la-esperanza\index.html:132 · external URL · `https://www.youtube.com`
+- site\community\meet-marta-from-la-esperanza\index.html:132 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\our-brown-butter-cookie\index.html:80 · external URL · `https://schema.org`
+- site\community\our-brown-butter-cookie\index.html:123 · external URL · `https://instagram.com`
+- site\community\our-brown-butter-cookie\index.html:123 · external URL · `https://www.tiktok.com`
+- site\community\our-brown-butter-cookie\index.html:123 · external URL · `https://www.youtube.com`
+- site\community\our-brown-butter-cookie\index.html:123 · external URL · `https://www.linkedin.com`
+- site\community\our-brown-butter-cookie\index.html:123 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\our-brown-butter-cookie\index.html:123 · external URL · `https://www.framer.com`
+- site\community\our-brown-butter-cookie\index.html:127 · external URL · `https://www.framer.com`
+- site\community\our-brown-butter-cookie\index.html:132 · external URL · `https://instagram.com`
+- site\community\our-brown-butter-cookie\index.html:132 · external URL · `https://www.tiktok.com`
+- site\community\our-brown-butter-cookie\index.html:132 · external URL · `https://www.youtube.com`
+- site\community\our-brown-butter-cookie\index.html:132 · external URL · `https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester`
+- site\community\pumpkin-bun-week\index.html:80 · external URL · `https://schema.org`
+- site\community\pumpkin-bun-week\index.html:123 · external URL · `https://instagram.com`
+- site\community\pumpkin-bun-week\index.html:123 · external URL · `https://www.tiktok.com`
+- site\community\pumpkin-bun-week\index.html:123 · external URL · `https://www.youtube.com`
+- 还有 572 条未展开
+
+## 结论
+- 需要处理上面的残留项后再声明可部署。
