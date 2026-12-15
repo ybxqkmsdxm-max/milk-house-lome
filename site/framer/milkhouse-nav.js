@@ -156,6 +156,7 @@
     const origPush = history.pushState.bind(history);
     history.pushState = function (...args) {
       const r = origPush(...args);
+      setTimeout(closeDrawerIfOpen, 120);
       scheduleContrastFix(120);
       setTimeout(fixDarkGroundContrast, 500);
       setTimeout(fixDarkGroundContrast, 1000);
@@ -369,7 +370,7 @@
   };
 
   // Capture-phase interception BEFORE Framer link navigation
-  document.addEventListener(
+  window.addEventListener(
     "pointerdown",
     (e) => {
       const target = e.target;
@@ -384,7 +385,7 @@
     true
   );
 
-  document.addEventListener(
+  window.addEventListener(
     "click",
     (e) => {
       const target = e.target;
@@ -440,7 +441,13 @@
       }
 
       if (target.closest(".framer-1ayvv69 a")) {
-        setTimeout(closeDrawerIfOpen, 240);
+        const startPath = location.pathname;
+        setTimeout(() => {
+          if (location.pathname === startPath) closeDrawerIfOpen();
+        }, 280);
+        setTimeout(() => {
+          if (location.pathname !== startPath) closeDrawerIfOpen();
+        }, 900);
       }
       if (target.closest("a, button")) {
         scheduleContrastFix(350);
@@ -452,6 +459,7 @@
 
   /* --- Mobile Sticky Bottom Commander Bar --- */
   const syncMobileStickyBar = () => {
+    if (!document.body) return;
     let bar = document.getElementById("mh-mobile-sticky-bar");
     if (!bar) {
       bar = document.createElement("div");

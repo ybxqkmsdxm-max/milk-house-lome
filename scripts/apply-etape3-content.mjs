@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const ROOT = "C:\\Users\\User\\.gemini\\antigravity\\scratch\\milk-house-lome\\site";
 const MJS_DIR = path.join(ROOT, "framer", "sites", "7LRzesjorz1wolLjjO9TaQ");
 const CONTENT_JS = path.join(ROOT, "framer", "milkhouse-content.js");
-const VER = "mh2026l";
+const VER = "mh2026m";
 
 const SLUG_KEYS = new Set([
   "y2Q4Awl5i",
@@ -878,6 +878,7 @@ function transformHtmlFile(orig) {
     /(\/framer\/sites\/7LRzesjorz1wolLjjO9TaQ\/[A-Za-z0-9_.-]+\.mjs)(?:\?v=[A-Za-z0-9_-]+)?/g,
     `$1?v=${VER}`,
   );
+  next = next.replace(/<script\s+defer\s+src="\/framer\/milkhouse-nav\.js/g, '<script src="/framer/milkhouse-nav.js');
   next = next.replace(
     /(\/framer\/(?:milkhouse-theme\.css|milkhouse-nav\.js|milkhouse-forms\.js|milkhouse-content\.js|local-cms-proxy\.js|images\/milkhouse-favicon\.svg))(?:\?v=[A-Za-z0-9_-]+)?/g,
     `$1?v=${VER}`,
