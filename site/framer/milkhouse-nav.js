@@ -156,7 +156,7 @@
     const origPush = history.pushState.bind(history);
     history.pushState = function (...args) {
       const r = origPush(...args);
-      setTimeout(closeDrawerIfOpen, 120);
+      setTimeout(closeDrawerIfOpen, 180);
       scheduleContrastFix(120);
       setTimeout(fixDarkGroundContrast, 500);
       setTimeout(fixDarkGroundContrast, 1000);
@@ -440,14 +440,15 @@
         return;
       }
 
-      if (target.closest(".framer-1ayvv69 a")) {
-        const startPath = location.pathname;
-        setTimeout(() => {
-          if (location.pathname === startPath) closeDrawerIfOpen();
-        }, 280);
-        setTimeout(() => {
-          if (location.pathname !== startPath) closeDrawerIfOpen();
-        }, 900);
+      const drawerLink = target.closest(".framer-1ayvv69 a");
+      if (drawerLink) {
+        try {
+          const dest = new URL(drawerLink.getAttribute("href") || "", location.href).pathname.replace(/\/+$/, "") || "/";
+          const cur = location.pathname.replace(/\/+$/, "") || "/";
+          if (dest === cur) {
+            setTimeout(closeDrawerIfOpen, 120);
+          }
+        } catch (_) {}
       }
       if (target.closest("a, button")) {
         scheduleContrastFix(350);
