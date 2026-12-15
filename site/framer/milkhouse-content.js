@@ -112,10 +112,10 @@
       "La formule idéale pour se rafraîchir : votre parfum préféré mixé minute bien frais à La Bodega.",
     vg: "végétarien",
 
-    "filter of the day": "gaufre éclipse noire",
-    "single origin, brewed by hand.": "pâte cacao noir, coulis fondant et éclats Oréo.",
+    "filter of the day": "freak oréo intense",
+    "single origin, brewed by hand.": "biscuits oréo écrasés, glace vanille, chantilly et coulis cacao.",
     "A rotating single origin brewed on the V60 — lighter, brighter and a good way to taste what the roastery is up to.":
-      "Gaufre croustillante au cacao noir intense, servie tiède avec sauce chocolat et brisures de biscuits.",
+      "Un freakshake ultra généreux mixant crème glacée vanille, biscuits Oréo croquants, sauce chocolat et chantilly.",
 
     "iced oat latte": "rainbow shake",
     "double shot over ice, creamy oat.": "milkshake festif coloré, chantilly et billes croquantes.",
@@ -139,15 +139,15 @@
     "Whisked matcha poured over cold milk and ice. Stir it, or don’t — we won’t judge.":
       "Pulpe de fruit de la passion acidulée mariée à la douceur lactée : le milkshake fruité le plus demandé.",
 
-    "hot chocolate": "gaufre nutella chantilly",
-    "thick, dark, marshmallows optional.": "gaufre chaude nappée de Nutella et crème fouettée.",
+    "hot chocolate": "milkshake fraise velours",
+    "thick, dark, marshmallows optional.": "base fraise onctueuse, coulis rouge et chantilly.",
     "Proper hot chocolate made with 54% chocolate and whole milk. Comes with two marshmallows; more on request.":
-      "Gaufre dorée sortie du fer, généreusement tartinée de Nutella fondant et coiffée d’une pointe de chantilly.",
+      "Le grand classique aux fraises : texture veloutée, couleur rose bonbon et douceur fruitée.",
 
-    chai: "gaufre caramel beurre salé",
-    "house spice blend, steamed milk.": "gaufre tiède et caramel au beurre salé maison.",
+    chai: "coco passion",
+    "house spice blend, steamed milk.": "noix de coco crémeuse et fruit de la passion frais.",
     "Our own blend of black tea, cardamom, ginger, clove and pepper, simmered and steamed with milk.":
-      "Pâte légère et croustillante arrosée d’un filet ambré de caramel au beurre salé.",
+      "Mariage exotique de lait de coco velouté et de fruit de la passion acidulé servi très frais.",
 
     "butter croissant": "gaufre traditionnelle au sucre",
     "laminated for three days, worth it.": "croustillante dehors, moelleuse dedans, sucre fin.",
@@ -172,10 +172,10 @@
     "A soft cardamom dough rolled with cinnamon sugar and finished with a brown-butter glaze while it’s still warm.":
       "Gaufre parfumée à la cannelle douce avec un glaçage tiède sucré.",
 
-    "blueberry muffin": "milkshake fraise velours",
-    "crumble top, burst berries.": "base fraise onctueuse, coulis rouge et chantilly.",
+    "blueberry muffin": "gaufre nutella chantilly",
+    "crumble top, burst berries.": "gaufre chaude nappée de Nutella et crème fouettée.",
     "Buttermilk batter, lots of blueberries and a crunchy demerara crumble.":
-      "Le grand classique aux fraises : texture veloutée, couleur rose bonbon et douceur fruitée.",
+      "Gaufre dorée sortie du fer, généreusement tartinée de Nutella fondant et coiffée d’une pointe de chantilly.",
 
     "avocado toast": "velours baileys (+18)",
     "sourdough, lime, chilli, seeds.": "milkshake adulte au Baileys et crème chocolat.",
@@ -189,11 +189,11 @@
     "Two poached eggs on a toasted muffin with pulled ham hock and brown-butter hollandaise. Swap ham for spinach to make it florentine.":
       "Alliance nocturne de biscuits Oréo écrasés, crème glacée vanille et touche spiritueuse (+18 uniquement).",
 
-    "granola bowl": "coco passion",
-    "house granola, yoghurt, seasonal fruit.": "noix de coco crémeuse et fruit de la passion frais.",
-    "veg · vg option": "sans alcool · fruité",
+    "granola bowl": "choco rhum (+18)",
+    "house granola, yoghurt, seasonal fruit.": "milkshake cacao fondant et note rhum ambré (+18).",
+    "veg · vg option": "réservé aux adultes (+18)",
     "Maple and olive oil granola with thick yoghurt, seasonal fruit and a drizzle of honey.":
-      "Mariage exotique de lait de coco velouté et de passion acidulée servi très frais.",
+      "Création nocturne pour vos soirées à La Bodega : glace cacao intense délicatement relevée au rhum ambré. L’abus d’alcool est dangereux pour la santé.",
     "nuts, milk, oats": "lait",
 
     "pancake stack": "sunset colada (+18)",

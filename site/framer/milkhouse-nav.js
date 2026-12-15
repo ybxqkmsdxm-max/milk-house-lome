@@ -370,14 +370,15 @@
   };
 
   // Capture-phase interception BEFORE Framer link navigation
+  const CARD_PILL_SEL =
+    'a [data-framer-name="Order Pill"], a [data-framer-name="Buy Pill"], .framer-OtD1z a [data-framer-name="Foot"] .framer-6zn9f2';
+
   window.addEventListener(
     "pointerdown",
     (e) => {
       const target = e.target;
       if (!target || !target.closest) return;
-      const pill = target.closest(
-        'a [data-framer-name="Order Pill"], .framer-OtD1z a [data-framer-name="Foot"] .framer-6zn9f2'
-      );
+      const pill = target.closest(CARD_PILL_SEL);
       if (pill) {
         e.stopPropagation();
       }
@@ -392,10 +393,8 @@
       if (!target || !target.closest) return;
       if (target.closest('[role="dialog"], [data-mh-wa-form="1"]')) return;
 
-      // 1. Direct "commander" pill inside any product card (/ , /menu, /shop, related grids)
-      const cardPill = target.closest(
-        'a [data-framer-name="Order Pill"], .framer-OtD1z a [data-framer-name="Foot"] .framer-6zn9f2'
-      );
+      // 1. Direct "commander" pill inside any Menu or Shop product card
+      const cardPill = target.closest(CARD_PILL_SEL);
       if (cardPill) {
         const cardAnchor = cardPill.closest("a");
         if (cardAnchor) {
@@ -410,13 +409,20 @@
         }
       }
 
-      // 2. Any "commander" anchor pointing to wa.me (Navbar, Mobile Drawer, Hero, Detail Hero)
-      const waAnchor = target.closest('a[href*="wa.me"]');
-      if (waAnchor && /\bcommander\b/i.test(waAnchor.textContent || "")) {
+      // 2. Any "commander" anchor (Navbar, Mobile Drawer, Hero, Detail Hero, Stamp Card)
+      const anchor = target.closest("a");
+      const anchorHref = anchor?.getAttribute("href") || "";
+      const anchorText = (anchor?.textContent || "").trim();
+      const isOrderAnchor =
+        !!anchor &&
+        (anchorHref === "#commander" ||
+          (anchorHref.includes("wa.me") && /\bcommander\b/i.test(anchorText)) ||
+          /^commander$/i.test(anchorText));
+      if (isOrderAnchor) {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
-        const inMainDetail = isDetailPage() && !!waAnchor.closest("#main") && !waAnchor.closest("nav");
+        const inMainDetail = isDetailPage() && !!anchor.closest("#main") && !anchor.closest("nav");
         if (inMainDetail) {
           const customizerAddBtn = Array.from(document.querySelectorAll("#main button")).find((b) =>
             /ajouter au panier/i.test(b.textContent || "")
@@ -427,7 +433,7 @@
           }
           const prod = readCurrentDetailProduct();
           addToBasket({ name: prod.name, detail: "classique", price: prod.price, image: prod.image, kind: prod.kind }, 1);
-          flyToCart(waAnchor, prod.image);
+          flyToCart(anchor, prod.image);
           return;
         }
 

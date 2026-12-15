@@ -66,9 +66,9 @@ MAPPINGS = {
 
     # --- Menu: Fruits (4) ---
     "bN8dejDRiuTeQXoYc4bW2MQoY.jpg": ("fruit_pina", None, {}),
-    "8bAAfxLR7QobNNLSW8zAdK0ZFOk.jpg": ("fruit_fraise", None, {}),
+    "8bAAfxLR7QobNNLSW8zAdK0ZFOk.jpg": ("gaufre_nutella", (0.06, 0.06, 0.94, 0.94), {}),
     "JCy8D5kL14v0kDfk7zzYS5rQjY.jpg": ("trail_mangue", None, {}),
-    "oZ0IsDUB4V8jXYjtk26ywTzCEw.jpg": ("fruit_pina", (0.0, 0.14, 1.0, 0.76), {}),
+    "oZ0IsDUB4V8jXYjtk26ywTzCEw.jpg": ("evening_bodega", (0.34, 0.56, 0.72, 0.94), {"color": 1.06}),
 
     # --- Menu: Gaufres (10) ---
     "aLB5YG9uShJqCeuePHewBB1Q5rA.jpg": ("gaufre_nutella", None, {}),
@@ -76,9 +76,9 @@ MAPPINGS = {
     "VnF7Lx6xbll8MzsGyXBbQqBjZU.jpg": ("gaufre_sucre", (0.08, 0.10, 0.92, 0.92), {"flip": True, "color": 1.1}),
     "29MxQx27baqrzPqdq9OnSuTGubc.jpg": ("gaufre_nutella", (0.08, 0.10, 0.92, 0.92), {"flip": True}),
     "Cp4M87EoK8GEGBLsuvHhmDwwNs.jpg": ("evening_bodega", (0.34, 0.66, 0.74, 0.98), {"color": 1.06}),
-    "ISzbjrWYNavGB8pH1MnMaOCrjKs.jpg": ("gaufre_sucre", (0.12, 0.12, 0.88, 0.88), {"contrast": 1.06}),
-    "ovUMfAGqUth4ldRBCMDOyQYKzs.jpg": ("gaufre_nutella", (0.05, 0.05, 0.95, 0.95), {}),
-    "UWycMLHCuLkL9XawDNsswrY1pEY.jpg": ("gaufre_nutella", (0.14, 0.16, 0.88, 0.88), {"brightness": 0.95, "contrast": 1.08}),
+    "ISzbjrWYNavGB8pH1MnMaOCrjKs.jpg": ("fruit_pina", (0.0, 0.14, 1.0, 0.76), {}),
+    "ovUMfAGqUth4ldRBCMDOyQYKzs.jpg": ("fruit_fraise", None, {}),
+    "UWycMLHCuLkL9XawDNsswrY1pEY.jpg": ("trail_oreo", (0.06, 0.06, 0.94, 0.94), {"contrast": 1.06}),
     "vxZFBNDBLhMFraZseBgpRmb9mqc.jpg": ("gaufre_nutella", (0.10, 0.12, 0.90, 0.90), {"flip": True}),
     "lUpwBVtB6F54scXgG8oTyKs193M.jpg": ("gaufre_sucre", (0.10, 0.12, 0.90, 0.90), {"flip": True}),
 

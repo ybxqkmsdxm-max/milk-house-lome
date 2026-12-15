@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const ROOT = "C:\\Users\\User\\.gemini\\antigravity\\scratch\\milk-house-lome\\site";
 const MJS_DIR = path.join(ROOT, "framer", "sites", "7LRzesjorz1wolLjjO9TaQ");
 const CONTENT_JS = path.join(ROOT, "framer", "milkhouse-content.js");
-const VER = "mh2026n";
+const VER = "mh2026o";
 
 const SLUG_KEYS = new Set([
   "y2Q4Awl5i",
@@ -856,6 +856,12 @@ function transformHtmlFile(orig) {
       if (tag.includes("hello@")) {
         tag = tag.replace(/mailto:hello@(?:milkhouse_lome|dollop\.coffee)[^"]*/g, "https://wa.me/22870274343");
       }
+      if (tag.includes("wa.me/22870274343?text=Bonjour")) {
+        tag = tag
+          .replace(/https:\/\/wa\.me\/22870274343\?text=Bonjour[^"]*/g, "#commander")
+          .replace(/\s+target="_blank"/gi, "")
+          .replace(/\s+rel="noopener(?:\s+noreferrer)?"/gi, "");
+      }
       if (tag.includes("Create a free website with Framer")) {
         tag = tag.replace(
           /Create a free website with Framer, the website builder loved by startups, designers and agencies\./g,
@@ -873,6 +879,7 @@ function transformHtmlFile(orig) {
   let next = parts.join("");
   next = next.replace(/tote bag(?:\s+milk house){2,}/gi, "tote bag milk house");
   next = next.replace(/https:\/\/maps\.google\.com\/\?q=Blossom\+Street\+Ancoats\+Manchester/g, "https://www.google.com/maps/search/?api=1&query=6.1711747,1.189189");
+  next = next.replace(/https:\/\/wa\.me\/22870274343\?text=Bonjour[^"'`\\s<>]+/g, "#commander");
 
   next = next.replace(
     /(\/framer\/sites\/7LRzesjorz1wolLjjO9TaQ\/[A-Za-z0-9_.-]+\.mjs)(?:\?v=[A-Za-z0-9_-]+)?/g,
@@ -886,12 +893,26 @@ function transformHtmlFile(orig) {
   return next;
 }
 
+const SLUG_HEAD_FIX = {
+  "filter-of-the-day": ["gaufre éclipse noire", "freak oréo intense"],
+  "hot-chocolate": ["gaufre nutella chantilly", "milkshake fraise velours"],
+  chai: ["gaufre caramel beurre salé", "coco passion"],
+  "blueberry-muffin": ["milkshake fraise velours", "gaufre nutella chantilly"],
+  "granola-bowl": ["coco passion", "choco rhum (+18)"],
+};
+
 let htmlChanged = 0;
 let handoverPatched = 0;
 for (const file of walkHtml(ROOT)) {
   const orig = fs.readFileSync(file, "utf8");
   if (orig.includes('id="__framer__handoverData"')) handoverPatched++;
-  const next = transformHtmlFile(orig);
+  let next = transformHtmlFile(orig);
+  const slug = path.basename(path.dirname(file));
+  if (SLUG_HEAD_FIX[slug]) {
+    const [oldTitle, newTitle] = SLUG_HEAD_FIX[slug];
+    next = next.replace(/(<(?:title|meta)\b[^>]*>)([\s\S]*?)(<\/title>|>)/gi, (m) => m.replaceAll(oldTitle, newTitle));
+    next = next.replace(/content="([^"]*)"/gi, (m, val) => `content="${val.replaceAll(oldTitle, newTitle)}"`);
+  }
   if (next !== orig) {
     fs.writeFileSync(file, next, "utf8");
     htmlChanged++;
@@ -1027,6 +1048,9 @@ for (const name of fs.readdirSync(MJS_DIR)) {
       return inner;
     });
   }
+
+  // Replace order CTA WhatsApp links across all modules with in-site #commander (keeping plain wa.me contact links)
+  next = next.replace(/https:\/\/wa\.me\/22870274343\?text=Bonjour[^"'`\s\\)]+/g, "#commander");
 
   // Update internal ?v= cache-busting uniformly across ', ", and ` specifiers
   next = next.replace(
