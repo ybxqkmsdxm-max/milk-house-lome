@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const ROOT = "C:\\Users\\User\\.gemini\\antigravity\\scratch\\milk-house-lome\\site";
 const MJS_DIR = path.join(ROOT, "framer", "sites", "7LRzesjorz1wolLjjO9TaQ");
 const CONTENT_JS = path.join(ROOT, "framer", "milkhouse-content.js");
-const VER = "mh2026r";
+const VER = "mh2026s";
 
 const SLUG_KEYS = new Set([
   "y2Q4Awl5i",
@@ -177,6 +177,9 @@ const UI_PHRASE_MAP = new Map([
     "glace vanille, chocolat ou fraise mixée à la minute, gaufres dorées sur place et accueil chaleureux jusqu’à 23h à La Bodega.",
   ],
   ["hello, neighbour", "bienvenue à avénou"],
+  ["take a sip", "goûter"],
+  ["have a look", "voir"],
+  ["read it", "lire"],
   ["meet the roastery", "découvrir notre maison"],
   ["the usual suspects", "les incontournables"],
   ["see the full menu", "voir toute la carte"],
@@ -895,7 +898,7 @@ function transformHtmlFile(orig) {
 
 const SLUG_HEAD_FIX = {
   espresso: ["petit classique", "king shake caramel"],
-  "filter-of-the-day": ["freak oréo intense", "création du chef — grand pot"],
+  "filter-of-the-day": ["création du chef — grand pot", "freak nutella m&m's"],
   "cold-brew": ["grand pot chocolat glacé", "freakshake spéculos"],
   "butter-croissant": ["gaufre traditionnelle au sucre", "la gaufre traditionnelle au sucre"],
   "almond-croissant": ["gaufre nutella fondant", "la gaufre nutella"],

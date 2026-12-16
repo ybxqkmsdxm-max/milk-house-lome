@@ -112,10 +112,10 @@
       "Le roi du comptoir : base caramel fondant, barre chocolatée, biscuits Oréo et bretzels croquants.",
     vg: "végétarien",
 
-    "filter of the day": "création du chef — grand pot",
-    "single origin, brewed by hand.": "base vanille, chocolat ou fraise, grand format.",
+    "filter of the day": "freak nutella m&m's",
+    "single origin, brewed by hand.": "mini pot Nutella, M&M's, chamallows et chantilly.",
     "A rotating single origin brewed on the V60 — lighter, brighter and a good way to taste what the roastery is up to.":
-      "La version Grand Pot de notre Création du Chef (5 500 FCFA) sur base vanille, chocolat ou fraise.",
+      "Pot généreux enrobé de M&M's et chamallows, couronné d’un mini pot de Nutella, biscuits et chantilly.",
 
     "iced oat latte": "rainbow shake",
     "double shot over ice, creamy oat.": "donut ou gaufre, marshmallow et M&M's.",

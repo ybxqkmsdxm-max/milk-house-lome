@@ -42,6 +42,7 @@ SOURCES = {
     "ig_comptoir": REMASTER_DIR / "comptoir-bambou.jpg",
     "ig_terrasse": REMASTER_DIR / "terrasse-bodega.jpg",
     "gaufre_choco_mangue": REMASTER_DIR / "gaufre-choco-mangue.jpg",
+    "ig_nutella_mms": REMASTER_DIR / "freak-nutella-mms.jpg",
 }
 
 for k, p in SOURCES.items():
@@ -95,7 +96,7 @@ MAPPINGS = {
     "Cp4M87EoK8GEGBLsuvHhmDwwNs.jpg": ("evening_bodega", (0.34, 0.66, 0.74, 0.98), {"color": 1.06}),
     "ISzbjrWYNavGB8pH1MnMaOCrjKs.jpg": ("fruit_pina", (0.0, 0.14, 1.0, 0.76), {}),
     "ovUMfAGqUth4ldRBCMDOyQYKzs.jpg": ("fruit_fraise", None, {}),
-    "UWycMLHCuLkL9XawDNsswrY1pEY.jpg": ("ig_creation_chef", (0.08, 0.10, 0.92, 0.92), {"contrast": 1.04}),
+    "UWycMLHCuLkL9XawDNsswrY1pEY.jpg": ("ig_nutella_mms", None, {"centering": (0.5, 0.42)}),
     "vxZFBNDBLhMFraZseBgpRmb9mqc.jpg": ("gaufre_eclipse_noire", None, {}),
     "lUpwBVtB6F54scXgG8oTyKs193M.jpg": ("ig_rainbow_shake", None, {"flip": True}),
 
