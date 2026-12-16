@@ -9,6 +9,7 @@ SITE_DIR = PROJ / "site"
 IMG_DIR = SITE_DIR / "framer" / "images"
 BACKUP_DIR = PROJ / "RECON" / "images-backup-etape4"
 BRAIN_DIR = Path(r"C:\Users\User\.gemini\antigravity\brain\154bdcce-4c0f-4ede-80f5-c43f03b93910")
+REMASTER_DIR = PROJ / "photos" / "instagram-remastered"
 
 SOURCES = {
     "hero_home": BRAIN_DIR / "hero_home_candid_1797371596797.jpg",
@@ -25,6 +26,18 @@ SOURCES = {
     "trail_oreo": IMG_DIR / "trail-milkshake-oreo.jpg",
     "trail_fraise": IMG_DIR / "trail-milkshake-fraise.jpg",
     "trail_mangue": IMG_DIR / "trail-glace-mangue.jpg",
+    "ig_choco_ora": REMASTER_DIR / "choco-ora.jpg",
+    "ig_freak_magnum": REMASTER_DIR / "freak-magnum.jpg",
+    "ig_king_caramel": REMASTER_DIR / "king-caramel.jpg",
+    "ig_cookies_hookie": REMASTER_DIR / "cookies-hookie.jpg",
+    "ig_kinder_delice": REMASTER_DIR / "kinder-delice.jpg",
+    "ig_rainbow_shake": REMASTER_DIR / "rainbow-shake.jpg",
+    "ig_creation_chef": REMASTER_DIR / "creation-chef.jpg",
+    "ig_speculoos": REMASTER_DIR / "speculoos-enseigne.jpg",
+    "ig_gobelet": REMASTER_DIR / "gobelet-freakaway.jpg",
+    "ig_box_5pots": REMASTER_DIR / "box-plateau-5pots.jpg",
+    "ig_comptoir": REMASTER_DIR / "comptoir-bambou.jpg",
+    "ig_terrasse": REMASTER_DIR / "terrasse-bodega.jpg",
 }
 
 for k, p in SOURCES.items():
@@ -44,25 +57,25 @@ MAPPINGS = {
     # --- Hero, Venue & Editorial (10) ---
     "WQa446DhAWns4kqj1FH4EqMKD0.jpg": ("hero_home", None, {"centering": (0.55, 0.42)}),
     "a3uiP6ISMMXQeKHHpw7OtpHrnLg.jpg": ("hero_home", None, {"centering": (0.55, 0.42)}),
-    "coOydoVrk2mJxNPzostktbROs.jpg": ("evening_bodega", None, {"centering": (0.5, 0.45)}),
-    "4LepbDfdW4G0HKi1UsgA3QkJNo.jpg": ("shop_box_duo", (0.12, 0.14, 0.88, 0.72), {}),
+    "coOydoVrk2mJxNPzostktbROs.jpg": ("ig_comptoir", None, {"centering": (0.5, 0.45)}),
+    "4LepbDfdW4G0HKi1UsgA3QkJNo.jpg": ("ig_box_5pots", (0.04, 0.14, 0.96, 0.80), {}),
     "hKazw3R4GB3DGiSVS2z0ZHlJnk.jpg": ("hero_home", (0.26, 0.04, 0.84, 0.96), {}),
-    "mAOiHRei1DJkhA3KfqZAsgeY.jpg": ("team_amivi", (0.0, 0.10, 1.0, 0.72), {}),
-    "qao7hwODl6LDQwDXI81dzpheKs.jpg": ("evening_bodega", None, {"centering": (0.5, 0.45)}),
-    "hgkkTNupmjmmN5P8oWRDjUw7c4.jpg": ("evening_bodega", None, {"centering": (0.5, 0.48)}),
-    "Ct0xJlUiSLL8IPkCeNpYxJt3s.jpg": ("shop_box_duo", None, {"centering": (0.5, 0.45)}),
-    "rT339RlzLuqEqqSQEOm1xbjdpw.jpg": ("shop_box_duo", None, {"centering": (0.5, 0.45)}),
+    "mAOiHRei1DJkhA3KfqZAsgeY.jpg": ("ig_terrasse", (0.0, 0.08, 1.0, 0.72), {"centering": (0.5, 0.25)}),
+    "qao7hwODl6LDQwDXI81dzpheKs.jpg": ("ig_comptoir", None, {"centering": (0.5, 0.40)}),
+    "hgkkTNupmjmmN5P8oWRDjUw7c4.jpg": ("ig_terrasse", None, {"centering": (0.5, 0.35)}),
+    "Ct0xJlUiSLL8IPkCeNpYxJt3s.jpg": ("ig_box_5pots", None, {"centering": (0.5, 0.45)}),
+    "rT339RlzLuqEqqSQEOm1xbjdpw.jpg": ("ig_box_5pots", None, {"centering": (0.5, 0.45)}),
 
-    # --- Menu: Freakshakes & Signatures (9) ---
-    "VnwQPEc6V4U7LEz3pysLgLb4vMw.jpg": ("shake_creation", None, {}),
-    "DJiQRdN7T81t24rr214JTgfbU.jpg": ("shake_magnum", None, {}),
-    "rZPjjDwH8v0rJrJ7VUyRwh5xvaU.jpg": ("trail_oreo", None, {}),
-    "LwrXRnxHrIqrI8YFRm5chbmbdBQ.jpg": ("trail_fraise", None, {}),
+    # --- Menu: Freakshakes & Signatures (9 — mapped to exact slugs) ---
+    "VnwQPEc6V4U7LEz3pysLgLb4vMw.jpg": ("ig_creation_chef", None, {}),
+    "DJiQRdN7T81t24rr214JTgfbU.jpg": ("ig_freak_magnum", None, {}),
+    "rZPjjDwH8v0rJrJ7VUyRwh5xvaU.jpg": ("ig_cookies_hookie", None, {"centering": (0.5, 0.35)}),
+    "LwrXRnxHrIqrI8YFRm5chbmbdBQ.jpg": ("ig_rainbow_shake", None, {}),
     "oFVPqojDuwSYPuZZtsknNZkneHk.jpg": ("evening_bodega", (0.30, 0.56, 0.76, 0.96), {"color": 1.08}),
-    "6q3T6m1gftQ5N2nHh1tOvzrHv8.jpg": ("shake_magnum", (0.14, 0.12, 0.86, 0.92), {"flip": True}),
-    "slgrxRxwPm1vJZ7CHKVGcep7jso.jpg": ("trail_oreo", (0.10, 0.08, 0.90, 0.92), {}),
-    "3lvkHFe6KkAuqclAOBmWfPtvGj4.jpg": ("shake_creation", (0.12, 0.08, 0.88, 0.92), {}),
-    "Jt4UDBezSlyohaXmmN8JoMyr40.jpg": ("shake_magnum", (0.18, 0.18, 0.84, 0.96), {"contrast": 1.06}),
+    "6q3T6m1gftQ5N2nHh1tOvzrHv8.jpg": ("ig_choco_ora", None, {}),
+    "slgrxRxwPm1vJZ7CHKVGcep7jso.jpg": ("ig_kinder_delice", None, {}),
+    "3lvkHFe6KkAuqclAOBmWfPtvGj4.jpg": ("ig_king_caramel", None, {}),
+    "Jt4UDBezSlyohaXmmN8JoMyr40.jpg": ("ig_speculoos", None, {}),
 
     # --- Menu: Fruits (4) ---
     "bN8dejDRiuTeQXoYc4bW2MQoY.jpg": ("fruit_pina", None, {}),
@@ -78,9 +91,9 @@ MAPPINGS = {
     "Cp4M87EoK8GEGBLsuvHhmDwwNs.jpg": ("evening_bodega", (0.34, 0.66, 0.74, 0.98), {"color": 1.06}),
     "ISzbjrWYNavGB8pH1MnMaOCrjKs.jpg": ("fruit_pina", (0.0, 0.14, 1.0, 0.76), {}),
     "ovUMfAGqUth4ldRBCMDOyQYKzs.jpg": ("fruit_fraise", None, {}),
-    "UWycMLHCuLkL9XawDNsswrY1pEY.jpg": ("trail_oreo", (0.06, 0.06, 0.94, 0.94), {"contrast": 1.06}),
+    "UWycMLHCuLkL9XawDNsswrY1pEY.jpg": ("ig_creation_chef", (0.08, 0.10, 0.92, 0.92), {"contrast": 1.04}),
     "vxZFBNDBLhMFraZseBgpRmb9mqc.jpg": ("gaufre_nutella", (0.10, 0.12, 0.90, 0.90), {"flip": True}),
-    "lUpwBVtB6F54scXgG8oTyKs193M.jpg": ("gaufre_sucre", (0.10, 0.12, 0.90, 0.90), {"flip": True}),
+    "lUpwBVtB6F54scXgG8oTyKs193M.jpg": ("ig_rainbow_shake", None, {"flip": True}),
 
     # --- Menu: Alcoolises +18 (3) ---
     "rXYJnsTVgrtNoFxHhzqWghaudU.jpg": ("evening_bodega", (0.30, 0.60, 0.48, 0.92), {}),
@@ -88,8 +101,8 @@ MAPPINGS = {
     "g4xd0pD4Xu2DXvTHS3lu9eadY.jpg": ("evening_bodega", (0.42, 0.58, 0.60, 0.86), {}),
 
     # --- Shop: 10 Primary Cards + 20 Gallery Images (30) ---
-    "kCDJLhFpQwvKJjdI5jkjcaJY4cc.jpg": ("shop_box_duo", None, {}),
-    "KVj4s7PkcpMKPQ1pCZ9ff84JaTw.jpg": ("shake_creation", (0.0, 0.15, 1.0, 0.80), {}),
+    "kCDJLhFpQwvKJjdI5jkjcaJY4cc.jpg": ("ig_box_5pots", None, {}),
+    "KVj4s7PkcpMKPQ1pCZ9ff84JaTw.jpg": ("ig_creation_chef", (0.0, 0.15, 1.0, 0.80), {}),
     "KyY1t6C438726MFJYBC1wLMH0A.jpg": ("hero_home", None, {"centering": (0.55, 0.28)}),
 
     "4E3QG6OWyH2yo4KcyliqgRsQc.jpg": ("fruit_pina", None, {}),
@@ -97,50 +110,50 @@ MAPPINGS = {
     "nzD8m61pUDBfuNIPeeSaVqqA4.jpg": ("trail_mangue", (0.0, 0.16, 1.0, 0.82), {}),
 
     "m4xGOIRAwqq2dgYjRGqwDGiPI.jpg": ("evening_bodega", (0.32, 0.56, 0.68, 0.95), {}),
-    "0itclWgaZjybqNeMdVVa6MjZWSo.jpg": ("evening_bodega", None, {"centering": (0.5, 0.45)}),
-    "RkO2z3Htece6ioXMFanqSl0QToQ.jpg": ("shake_magnum", None, {}),
+    "0itclWgaZjybqNeMdVVa6MjZWSo.jpg": ("ig_comptoir", None, {"centering": (0.5, 0.45)}),
+    "RkO2z3Htece6ioXMFanqSl0QToQ.jpg": ("ig_freak_magnum", None, {}),
 
     "MAlODPCUOasB9l9F2RPBpm9gAA.jpg": ("gaufre_nutella", None, {}),
     "DbLRv9XAx5N8OT0xwWZbP25NEYc.jpg": ("evening_bodega", (0.28, 0.58, 0.78, 0.98), {}),
     "VZJgFYWXpar1z30kT9iK4GuveNw.jpg": ("gaufre_sucre", (0.0, 0.16, 1.0, 0.82), {}),
 
-    "L88azcZJ6AvNBUxBhMl40rOcRA.jpg": ("shake_magnum", None, {}),
-    "3un8oJuEp0NxFpIFktP0HZ83Npc.jpg": ("shake_creation", None, {}),
-    "f26iwzcjamVZKmGyG95ZexxFsak.jpg": ("trail_oreo", None, {}),
+    "L88azcZJ6AvNBUxBhMl40rOcRA.jpg": ("ig_freak_magnum", None, {}),
+    "3un8oJuEp0NxFpIFktP0HZ83Npc.jpg": ("ig_creation_chef", None, {}),
+    "f26iwzcjamVZKmGyG95ZexxFsak.jpg": ("ig_kinder_delice", None, {}),
 
-    "pQT1EKJpST0QY8xRZgBeCG2RXtE.jpg": ("shop_box_duo", (0.06, 0.08, 0.94, 0.94), {}),
-    "cANTZX7ImIXlrjThVxoOn5VJpYI.jpg": ("trail_fraise", None, {}),
-    "CrdghyBMc1AmLOTKEdtjykyL04.jpg": ("evening_bodega", None, {"centering": (0.5, 0.45)}),
+    "pQT1EKJpST0QY8xRZgBeCG2RXtE.jpg": ("ig_box_5pots", (0.06, 0.08, 0.94, 0.94), {}),
+    "cANTZX7ImIXlrjThVxoOn5VJpYI.jpg": ("ig_cookies_hookie", None, {"centering": (0.5, 0.35)}),
+    "CrdghyBMc1AmLOTKEdtjykyL04.jpg": ("ig_terrasse", None, {"centering": (0.5, 0.35)}),
 
-    "uRDmP2aybvQT53khOhmraxh39I.jpg": ("shop_gobelet", None, {}),
+    "uRDmP2aybvQT53khOhmraxh39I.jpg": ("ig_gobelet", None, {}),
     "FZ4CdvMi7OspK084w74hUBT1gmQ.jpg": ("fruit_fraise", None, {}),
-    "uwcQ5nYihovrNkZYs8GcAj6Ce3E.jpg": ("team_amivi", None, {"centering": (0.5, 0.25)}),
+    "uwcQ5nYihovrNkZYs8GcAj6Ce3E.jpg": ("ig_comptoir", None, {"centering": (0.5, 0.35)}),
 
-    "VEdpKny2yfj7zG9auGZ662KblkQ.jpg": ("shop_gobelet", (0.14, 0.14, 0.86, 0.92), {"flip": True, "color": 1.08}),
-    "lGTQCjoZ9WiYrSMBCt4LHmlEc.jpg": ("shop_box_duo", None, {}),
+    "VEdpKny2yfj7zG9auGZ662KblkQ.jpg": ("ig_gobelet", (0.08, 0.08, 0.92, 0.94), {"flip": True, "color": 1.06}),
+    "lGTQCjoZ9WiYrSMBCt4LHmlEc.jpg": ("ig_box_5pots", None, {}),
     "Ty7qn8JD1AFnaH99UDGkAAjjUw.jpg": ("fruit_pina", None, {}),
 
-    "SI0494SmH4g5QEh9YD1TePXYcI.jpg": ("shop_box_duo", (0.08, 0.10, 0.92, 0.92), {"flip": True}),
+    "SI0494SmH4g5QEh9YD1TePXYcI.jpg": ("ig_box_5pots", (0.08, 0.10, 0.92, 0.92), {"flip": True}),
     "nUW4C25RnzoPPDbvRjhKDbEwI.jpg": ("hero_home", None, {"centering": (0.55, 0.28)}),
-    "spnpnjzvMYXuVTpVfq2Zu0r4.jpg": ("shop_gobelet", None, {}),
+    "spnpnjzvMYXuVTpVfq2Zu0r4.jpg": ("ig_gobelet", None, {}),
 
-    "95PCBPIzM6ZthKpEYsVAMhnnXuI.jpg": ("shake_creation", None, {}),
-    "7iBRORsTTvzvHC8sJnJAfwpwk.jpg": ("shop_box_duo", None, {}),
+    "95PCBPIzM6ZthKpEYsVAMhnnXuI.jpg": ("ig_choco_ora", None, {}),
+    "7iBRORsTTvzvHC8sJnJAfwpwk.jpg": ("ig_box_5pots", None, {}),
     "htUmNCOfgjh4mgDh1sG41VYao8.jpg": ("gaufre_nutella", None, {}),
 
     # --- Home Highlights (5) ---
-    "Yu6PiV4LAh7CaEVjauJnUPOsIF0.jpg": ("shake_magnum", None, {}),
+    "Yu6PiV4LAh7CaEVjauJnUPOsIF0.jpg": ("ig_freak_magnum", None, {}),
     "p484be4Brg2nPaYDZ3TsfDkjtsY.jpg": ("fruit_pina", None, {}),
     "mSFKNhe7hoQowkNUj583OMe3atM.jpg": ("gaufre_nutella", None, {}),
     "DXYw8rtHhg3U5nPsuGJE0Bim8Y.jpg": ("evening_bodega", None, {"centering": (0.5, 0.50)}),
     "12bwmRtiVzWxVvKdKGy16zxf9Ts.jpg": ("gaufre_sucre", None, {}),
 
     # --- Home Instagram Portraits (5) ---
-    "E2y34eRu3VBatMTCcumaenwr92c.jpg": ("trail_fraise", None, {}),
-    "JnNgdDpr8wF7dPfFKVWr1rtM1M.jpg": ("trail_oreo", None, {}),
-    "oXgDJAWVbMqUHvOrqc2Gdrrc.jpg": ("trail_mangue", None, {}),
-    "VXGa716V2CvjrYH6n48xcn5ymbY.jpg": ("shake_magnum", None, {}),
-    "WSpeylsrjwIlcnorIAUVNLYlU.jpg": ("fruit_fraise", None, {}),
+    "E2y34eRu3VBatMTCcumaenwr92c.jpg": ("ig_choco_ora", None, {}),
+    "JnNgdDpr8wF7dPfFKVWr1rtM1M.jpg": ("ig_freak_magnum", None, {}),
+    "oXgDJAWVbMqUHvOrqc2Gdrrc.jpg": ("ig_rainbow_shake", None, {}),
+    "VXGa716V2CvjrYH6n48xcn5ymbY.jpg": ("ig_kinder_delice", None, {}),
+    "WSpeylsrjwIlcnorIAUVNLYlU.jpg": ("ig_terrasse", None, {"centering": (0.5, 0.35)}),
 
     # --- Community Articles (8) ---
     "ieuyPHck3Ra3YqpPMxumDe58gbE.jpg": ("evening_bodega", None, {"centering": (0.5, 0.45)}),

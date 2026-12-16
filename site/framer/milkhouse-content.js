@@ -87,140 +87,140 @@
     milk: "lait",
 
     cappuccino: "cookies hookie",
-    "big foam, cocoa dust, very cosy.": "glace vanille, biscuits cookies et sauce chocolat.",
+    "big foam, cocoa dust, very cosy.": "cookies, M&M's et chamallows sur glace onctueuse.",
     "A third espresso, a third milk, a third foam you could rest a spoon on. Finished with a little cocoa because we like it that way.":
-      "Un freakshake ultra gourmand mixant glace onctueuse, éclats de cookies croquants, chantilly et coulis chocolat.",
+      "Un freakshake ultra gourmand mixant glace vanille, chocolat ou fraise, cookies, M&M's et chamallows.",
 
     latte: "choco ora",
-    "mild, milky, endlessly drinkable.": "double chocolat fondant, pépites et crème fouettée.",
+    "mild, milky, endlessly drinkable.": "cigarette russe, mini glace ou cornet.",
     "A double shot in plenty of silky milk. Gentle enough for the afternoon, still tastes like coffee.":
-      "Le favori des amateurs de cacao intense : base chocolat veloutée, copeaux fondants et tourbillon de chantilly.",
+      "Le choco ora signature de Milk House Lomé : pot chocolaté servi avec cigarette russe, mini glace ou cornet et chantilly.",
 
     "dollop mocha": "freak magnum",
-    "dark chocolate, espresso, a dollop of cream.": "esquimau Magnum entier, chantilly et éclats chocolat.",
+    "dark chocolate, espresso, a dollop of cream.": "cigarette russe, Magnum ou cornet et gaufre.",
     "70% chocolate melted into a double shot and steamed milk, then finished with the dollop of whipped cream we are named after.":
-      "Notre grand classique spectacle : milkshake crémeux surmonté d’un bâtonnet Magnum craquant, sauce chocolat et chantilly.",
+      "Notre grand classique spectacle : milkshake crémeux surmonté d’un bâtonnet Magnum entier, cigarette russe et éclat de gaufre.",
 
     cortado: "kinder délice",
-    "equal parts espresso and warm milk.": "saveur chocolat au lait et biscuit génoise fondant.",
+    "equal parts espresso and warm milk.": "donut ou gaufre, Kinder et chantilly.",
     "Small, strong and smooth. Served in a glass, ideally drunk standing at the bar.":
-      "Douceur inspirée du célèbre goûter : lait glacé vanille-cacao, éclats chocolat au lait et généreuse chantilly.",
+      "Douceur inspirée du célèbre goûter : base glacée garnie de Kinder, donut ou gaufre et généreuse chantilly.",
 
-    espresso: "petit classique",
-    "this week’s house blend, short and sweet.": "format 3 500 FCFA : vanille, chocolat ou fraise.",
+    espresso: "king shake caramel",
+    "this week’s house blend, short and sweet.": "base caramel, barre chocolatée, Oréo et bretzels.",
     "A double ristretto of whatever the roastery is most excited about this week. Ask the bar what it is today.":
-      "La formule idéale pour se rafraîchir : votre parfum préféré mixé minute bien frais à La Bodega.",
+      "Le roi du comptoir : base caramel fondant, barre chocolatée, biscuits Oréo et bretzels croquants.",
     vg: "végétarien",
 
-    "filter of the day": "freak oréo intense",
-    "single origin, brewed by hand.": "biscuits oréo écrasés, glace vanille, chantilly et coulis cacao.",
+    "filter of the day": "création du chef — grand pot",
+    "single origin, brewed by hand.": "base vanille, chocolat ou fraise, grand format.",
     "A rotating single origin brewed on the V60 — lighter, brighter and a good way to taste what the roastery is up to.":
-      "Un freakshake ultra généreux mixant crème glacée vanille, biscuits Oréo croquants, sauce chocolat et chantilly.",
+      "La version Grand Pot de notre Création du Chef (5 500 FCFA) sur base vanille, chocolat ou fraise.",
 
     "iced oat latte": "rainbow shake",
-    "double shot over ice, creamy oat.": "milkshake festif coloré, chantilly et billes croquantes.",
+    "double shot over ice, creamy oat.": "donut ou gaufre, marshmallow et M&M's.",
     "Espresso poured over ice and Oatly Barista. The summer order that never quite went away.":
-      "Un freakshake joyeux et photogénique garni de perles sucrées, coulis fruité et nuage de chantilly.",
+      "Un freakshake festif et coloré garni d’un donut ou gaufre, guimauves et M&M's.",
     oats: "glace, chantilly",
 
-    "cold brew": "grand pot chocolat glacé",
-    "steeped 18 hours, served long.": "grand format généreux bien glacé, coulis cacao.",
+    "cold brew": "freakshake spéculos",
+    "steeped 18 hours, served long.": "biscuits spéculos Lotus, chantilly et éclats cacao.",
     "Coarse ground and steeped overnight for a smooth, chocolatey glass with no bitterness. Add tonic for 60p.":
-      "Format généreux bien frappé pour affronter la chaleur de Lomé, personnalisable avec chantilly ou Oréo.",
+      "Milkshake généreux couronné de véritables biscuits Spéculos Lotus, chantilly et sauce chocolat.",
     cookie: "gaufre",
 
     "matcha latte": "piña shake",
-    "ceremonial matcha, whisked to order.": "milkshake frais ananas mûr et lait glacé.",
+    "ceremonial matcha, whisked to order.": "base coco et ananas, cookies, toppings du Chef.",
     "Ceremonial grade matcha from Uji, whisked by hand and topped with steamed milk. Sweetened only if you ask.":
-      "Alliance solaire d’ananas juteux et de crème glacée onctueuse, mixée à la minute pour une fraîcheur tropicale.",
+      "Alliance solaire d’ananas juteux et de lait de coco onctueux, garnie de cookies et toppings du Chef.",
 
     "iced matcha": "tropical passion",
-    "green over white, very photogenic.": "fruit de la passion, mangue et fraîcheur glacée.",
+    "green over white, very photogenic.": "base mangue et fruits de la passion, toppings du Chef.",
     "Whisked matcha poured over cold milk and ice. Stir it, or don’t — we won’t judge.":
-      "Pulpe de fruit de la passion acidulée mariée à la douceur lactée : le milkshake fruité le plus demandé.",
+      "Pulpe de fruit de la passion et mangue fraîche sur base glacée, avec toppings du Chef.",
 
     "hot chocolate": "milkshake fraise velours",
-    "thick, dark, marshmallows optional.": "base fraise onctueuse, coulis rouge et chantilly.",
+    "thick, dark, marshmallows optional.": "base fraise onctueuse, chantilly et toppings du Chef.",
     "Proper hot chocolate made with 54% chocolate and whole milk. Comes with two marshmallows; more on request.":
-      "Le grand classique aux fraises : texture veloutée, couleur rose bonbon et douceur fruitée.",
+      "Le grand classique aux fraises : texture veloutée, chantilly maison et toppings du Chef.",
 
     chai: "coco passion",
-    "house spice blend, steamed milk.": "noix de coco crémeuse et fruit de la passion frais.",
+    "house spice blend, steamed milk.": "base coco et fruits de la passion, toppings du Chef.",
     "Our own blend of black tea, cardamom, ginger, clove and pepper, simmered and steamed with milk.":
-      "Mariage exotique de lait de coco velouté et de fruit de la passion acidulé servi très frais.",
+      "Mariage exotique de coco veloutée et de fruits de la passion, couronné des toppings du Chef.",
 
-    "butter croissant": "gaufre traditionnelle au sucre",
+    "butter croissant": "la gaufre traditionnelle au sucre",
     "laminated for three days, worth it.": "croustillante dehors, moelleuse dedans, sucre fin.",
     "French butter, three days of folding and an early bake. Crisp shell, honeycomb middle, crumbs everywhere.":
-      "La gaufre classique dorée à souhait et légèrement poudrée de sucre, à déguster seule ou avec une boule de glace.",
+      "La gaufre classique dorée à souhait et légèrement poudrée de sucre, préparée à la minute.",
     "gluten, milk, egg": "gluten, lait, œuf",
 
-    "almond croissant": "gaufre nutella fondant",
-    "twice-baked, frangipane, flaked almonds.": "nappage généreux au Nutella et pépites.",
+    "almond croissant": "la gaufre nutella",
+    "twice-baked, frangipane, flaked almonds.": "gaufre chaude nappée de Nutella fondant.",
     "Yesterday’s croissant, filled with almond frangipane, topped with flaked almonds and baked again. Better than the first time.":
-      "Notre gaufre signature garnie d’une belle couche de Nutella encore tiède.",
+      "Notre gaufre gourmande garnie d’une généreuse couche de Nutella encore tiède.",
     "gluten, milk, egg, nuts": "gluten, lait, œuf, fruits à coque",
 
-    "pain au chocolat": "gaufre pépites chocolat",
-    "two batons of dark chocolate inside.": "pâte dorée et pépites de chocolat fondant.",
+    "pain au chocolat": "la gaufre « eclipse noire »",
+    "two batons of dark chocolate inside.": "glace à la vanille et toppings du Chef.",
     "The same three-day dough rolled around two sticks of dark chocolate.":
-      "Gaufre gourmande parsemée de pépites de chocolat qui fondent au cœur de la pâte chaude.",
+      "Gaufre Eclipse Noire servie tiède avec boule de glace à la vanille et toppings du Chef.",
     "gluten, milk, egg, soy": "gluten, lait, œuf, soja",
 
-    "cinnamon bun": "gaufre cannelle miel",
-    "cardamom dough, brown butter glaze.": "note douce de cannelle et filet de miel doré.",
+    "cinnamon bun": "la gaufre caramel beurre salé",
+    "cardamom dough, brown butter glaze.": "gaufre tiède et caramel au beurre salé maison.",
     "A soft cardamom dough rolled with cinnamon sugar and finished with a brown-butter glaze while it’s still warm.":
-      "Gaufre parfumée à la cannelle douce avec un glaçage tiède sucré.",
+      "Pâte légère et croustillante arrosée d’un filet ambré de caramel au beurre salé.",
 
-    "blueberry muffin": "gaufre nutella chantilly",
-    "crumble top, burst berries.": "gaufre chaude nappée de Nutella et crème fouettée.",
+    "blueberry muffin": "la gaufre « spéculos »",
+    "crumble top, burst berries.": "pâte spéculos, Spéculos, glace vanille, toppings du Chef.",
     "Buttermilk batter, lots of blueberries and a crunchy demerara crumble.":
-      "Gaufre dorée sortie du fer, généreusement tartinée de Nutella fondant et coiffée d’une pointe de chantilly.",
+      "Gaufre croustillante nappée de pâte à tartiner Spéculos, éclats de biscuits Spéculos, glace vanille et toppings du Chef.",
 
     "avocado toast": "velours baileys (+18)",
-    "sourdough, lime, chilli, seeds.": "milkshake adulte au Baileys et crème chocolat.",
+    "sourdough, lime, chilli, seeds.": "base vanille, Baileys, liqueur de cacao, toppings.",
     veg: "réservé aux adultes (+18)",
     "Smashed avocado on toasted sourdough with lime, chilli flakes, toasted seeds and a little feta. Add a poached egg for £1.80.":
-      "Création signature pour vos soirées à La Bodega : milkshake glacé délicatement relevé au Baileys. L’abus d’alcool est dangereux pour la santé.",
+      "Création signature pour vos soirées à La Bodega : base vanille, Baileys, liqueur de cacao et toppings (+18 uniquement).",
     "gluten, milk": "lait, alcool",
 
     "eggs benedict": "black & white oréo (+18)",
-    "muffin, ham hock, brown butter hollandaise.": "milkshake alcoolisé Oréo et note lactée intense.",
+    "muffin, ham hock, brown butter hollandaise.": "base vanille, vodka, Oréo, toppings.",
     "Two poached eggs on a toasted muffin with pulled ham hock and brown-butter hollandaise. Swap ham for spinach to make it florentine.":
-      "Alliance nocturne de biscuits Oréo écrasés, crème glacée vanille et touche spiritueuse (+18 uniquement).",
+      "Alliance nocturne de base vanille glacée, vodka, biscuits Oréo écrasés et toppings (+18 uniquement).",
 
     "granola bowl": "choco rhum (+18)",
-    "house granola, yoghurt, seasonal fruit.": "milkshake cacao fondant et note rhum ambré (+18).",
+    "house granola, yoghurt, seasonal fruit.": "base chocolat, rhum, liqueur de café, toppings.",
     "veg · vg option": "réservé aux adultes (+18)",
     "Maple and olive oil granola with thick yoghurt, seasonal fruit and a drizzle of honey.":
-      "Création nocturne pour vos soirées à La Bodega : glace cacao intense délicatement relevée au rhum ambré. L’abus d’alcool est dangereux pour la santé.",
+      "Création nocturne pour vos soirées à La Bodega : base chocolat glacée, rhum, liqueur de café et toppings (+18 uniquement).",
     "nuts, milk, oats": "lait",
 
     "pancake stack": "sunset colada (+18)",
-    "three buttermilk pancakes, berries, syrup.": "milkshake alcoolisé ananas, coco et note rhum.",
+    "three buttermilk pancakes, berries, syrup.": "base coco vanille, ananas, rhum blanc, toppings.",
     "Fluffy buttermilk pancakes with berries, whipped butter and plenty of maple syrup.":
-      "L’esprit piña colada version milkshake glacé, préparé pour les soirées à Avénou (+18 uniquement).",
+      "L’esprit piña colada version milkshake glacé : base coco vanille, ananas, rhum blanc et toppings (+18 uniquement).",
 
-    "carrot cake": "gaufre spéculos",
-    "spiced sponge, cream cheese frosting.": "gaufre tiède, pâte à tartiner spéculos et biscuits.",
+    "carrot cake": "la gaufre « choco-mangue »",
+    "spiced sponge, cream cheese frosting.": "glace mangue, chocolat, toppings du Chef.",
     "Three layers of spiced carrot sponge with walnuts and a thick cream cheese frosting.":
-      "Gaufre croustillante nappée de crème de spéculos fondante et éclats croquants.",
+      "Contraste chaud-froid irrésistible entre chocolat fondant, glace mangue et toppings du Chef.",
 
-    tiramisu: "king shake caramel",
-    "espresso-soaked, mascarpone, cocoa.": "milkshake grand format au caramel fondant et chantilly.",
+    tiramisu: "exotic passion (+18)",
+    "espresso-soaked, mascarpone, cocoa.": "base mangue et fruits de la passion, whisky, toppings.",
     "Savoiardi soaked in our house espresso, layered with mascarpone cream and finished with cocoa. Made every morning.":
-      "Le roi du comptoir : glace vanille-caramel beurre salé, nappage doré et topping généreux.",
+      "Milkshake alcoolisé tropical : base mangue et fruits de la passion, whisky et toppings du Chef (+18 uniquement).",
 
-    "basque cheesecake": "gaufre choco-mangue",
-    "burnt top, soft middle.": "gaufre dorée, dés de mangue fraîche et chocolat.",
-    "veg · gf": "fait minute",
+    "basque cheesecake": "peppermint dream (+18)",
+    "burnt top, soft middle.": "base vanille, liqueur de menthe, toppings.",
+    "veg · gf": "réservé aux adultes (+18)",
     "A crustless cheesecake baked hot until the top caramelises and the middle stays just set.":
-      "Contraste chaud-froid irrésistible entre chocolat fondant et mangue fraîche de saison.",
+      "Fraîcheur mentholée de soirée : base vanille glacée, liqueur de menthe et toppings du Chef (+18 uniquement).",
 
-    "chocolate chip cookie": "gaufre croustillante",
-    "brown butter, sea salt, gooey.": "pâte dorée légère, vanille et sucre perlé.",
+    "chocolate chip cookie": "rainbow cake",
+    "brown butter, sea salt, gooey.": "gâteau arc-en-ciel maison et crème légère.",
     "Brown butter dough rested for 48 hours, loaded with dark chocolate and finished with flaky salt.":
-      "Gaufre maison dorée à la minute, parfaite pour accompagner un milkshake bien frais.",
+      "Part généreuse de Rainbow Cake coloré à la crème légère, préparée pour vos goûters à La Bodega.",
 
     // Accords ("pairs with") résiduels
     biscotti: "choco ora",

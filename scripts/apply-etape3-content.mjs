@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const ROOT = "C:\\Users\\User\\.gemini\\antigravity\\scratch\\milk-house-lome\\site";
 const MJS_DIR = path.join(ROOT, "framer", "sites", "7LRzesjorz1wolLjjO9TaQ");
 const CONTENT_JS = path.join(ROOT, "framer", "milkhouse-content.js");
-const VER = "mh2026p";
+const VER = "mh2026q";
 
 const SLUG_KEYS = new Set([
   "y2Q4Awl5i",
@@ -894,11 +894,18 @@ function transformHtmlFile(orig) {
 }
 
 const SLUG_HEAD_FIX = {
-  "filter-of-the-day": ["gaufre éclipse noire", "freak oréo intense"],
-  "hot-chocolate": ["gaufre nutella chantilly", "milkshake fraise velours"],
-  chai: ["gaufre caramel beurre salé", "coco passion"],
-  "blueberry-muffin": ["milkshake fraise velours", "gaufre nutella chantilly"],
-  "granola-bowl": ["coco passion", "choco rhum (+18)"],
+  espresso: ["petit classique", "king shake caramel"],
+  "filter-of-the-day": ["freak oréo intense", "création du chef — grand pot"],
+  "cold-brew": ["grand pot chocolat glacé", "freakshake spéculos"],
+  "butter-croissant": ["gaufre traditionnelle au sucre", "la gaufre traditionnelle au sucre"],
+  "almond-croissant": ["gaufre nutella fondant", "la gaufre nutella"],
+  "pain-au-chocolat": ["gaufre pépites chocolat", "la gaufre « eclipse noire »"],
+  "cinnamon-bun": ["gaufre cannelle miel", "la gaufre caramel beurre salé"],
+  "blueberry-muffin": ["gaufre nutella chantilly", "la gaufre « spéculos »"],
+  "carrot-cake": ["gaufre spéculos", "la gaufre « choco-mangue »"],
+  tiramisu: ["king shake caramel", "exotic passion (+18)"],
+  "basque-cheesecake": ["gaufre choco-mangue", "peppermint dream (+18)"],
+  "chocolate-chip-cookie": ["gaufre croustillante", "rainbow cake"],
 };
 
 let htmlChanged = 0;
@@ -910,8 +917,12 @@ for (const file of walkHtml(ROOT)) {
   const slug = path.basename(path.dirname(file));
   if (SLUG_HEAD_FIX[slug]) {
     const [oldTitle, newTitle] = SLUG_HEAD_FIX[slug];
-    next = next.replace(/(<(?:title|meta)\b[^>]*>)([\s\S]*?)(<\/title>|>)/gi, (m) => m.replaceAll(oldTitle, newTitle));
-    next = next.replace(/content="([^"]*)"/gi, (m, val) => `content="${val.replaceAll(oldTitle, newTitle)}"`);
+    next = next.replace(/(<title>)([\s\S]*?)(<\/title>)/gi, (m, a, b, c) =>
+      b.includes(newTitle) ? m : `${a}${b.replaceAll(oldTitle, newTitle)}${c}`
+    );
+    next = next.replace(/content="([^"]*)"/gi, (m, val) =>
+      val.includes(newTitle) ? m : `content="${val.replaceAll(oldTitle, newTitle)}"`
+    );
   }
   if (next !== orig) {
     fs.writeFileSync(file, next, "utf8");
