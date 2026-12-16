@@ -17,8 +17,11 @@ SOURCES = {
     "team_amivi": BRAIN_DIR / "team_amivi_1797320266851.jpg",
     "shake_creation": BRAIN_DIR / "shake_creation_chef_1797320255343.jpg",
     "shake_magnum": BRAIN_DIR / "shake_freak_magnum_1797320266324.jpg",
-    "gaufre_nutella": BRAIN_DIR / "gaufre_nutella_1797320257304.jpg",
-    "gaufre_sucre": BRAIN_DIR / "gaufre_sucre_1797320267622.jpg",
+    "gaufre_nutella": REMASTER_DIR / "gaufre-nutella.jpg",
+    "gaufre_sucre": REMASTER_DIR / "gaufre-sucre.jpg",
+    "gaufre_caramel": REMASTER_DIR / "gaufre-caramel.jpg",
+    "gaufre_eclipse_noire": REMASTER_DIR / "gaufre-eclipse-noire.jpg",
+    "gaufre_speculos": REMASTER_DIR / "gaufre-speculos.jpg",
     "fruit_pina": BRAIN_DIR / "fruit_pina_1797320260281.jpg",
     "fruit_fraise": BRAIN_DIR / "fruit_fraise_1797320271244.jpg",
     "shop_box_duo": BRAIN_DIR / "shop_box_duo_1797320262858.jpg",
@@ -38,6 +41,7 @@ SOURCES = {
     "ig_box_5pots": REMASTER_DIR / "box-plateau-5pots.jpg",
     "ig_comptoir": REMASTER_DIR / "comptoir-bambou.jpg",
     "ig_terrasse": REMASTER_DIR / "terrasse-bodega.jpg",
+    "gaufre_choco_mangue": REMASTER_DIR / "gaufre-choco-mangue.jpg",
 }
 
 for k, p in SOURCES.items():
@@ -79,20 +83,20 @@ MAPPINGS = {
 
     # --- Menu: Fruits (4) ---
     "bN8dejDRiuTeQXoYc4bW2MQoY.jpg": ("fruit_pina", None, {}),
-    "8bAAfxLR7QobNNLSW8zAdK0ZFOk.jpg": ("gaufre_nutella", (0.06, 0.06, 0.94, 0.94), {}),
+    "8bAAfxLR7QobNNLSW8zAdK0ZFOk.jpg": ("gaufre_speculos", None, {}),
     "JCy8D5kL14v0kDfk7zzYS5rQjY.jpg": ("trail_mangue", None, {}),
     "oZ0IsDUB4V8jXYjtk26ywTzCEw.jpg": ("evening_bodega", (0.34, 0.56, 0.72, 0.94), {"color": 1.06}),
 
     # --- Menu: Gaufres (10) ---
     "aLB5YG9uShJqCeuePHewBB1Q5rA.jpg": ("gaufre_nutella", None, {}),
     "oddaewlgxPG7My07Ld6NDdDpr2k.jpg": ("gaufre_sucre", None, {}),
-    "VnF7Lx6xbll8MzsGyXBbQqBjZU.jpg": ("gaufre_sucre", (0.08, 0.10, 0.92, 0.92), {"flip": True, "color": 1.1}),
-    "29MxQx27baqrzPqdq9OnSuTGubc.jpg": ("gaufre_nutella", (0.08, 0.10, 0.92, 0.92), {"flip": True}),
+    "VnF7Lx6xbll8MzsGyXBbQqBjZU.jpg": ("gaufre_caramel", None, {}),
+    "29MxQx27baqrzPqdq9OnSuTGubc.jpg": ("gaufre_choco_mangue", None, {}),
     "Cp4M87EoK8GEGBLsuvHhmDwwNs.jpg": ("evening_bodega", (0.34, 0.66, 0.74, 0.98), {"color": 1.06}),
     "ISzbjrWYNavGB8pH1MnMaOCrjKs.jpg": ("fruit_pina", (0.0, 0.14, 1.0, 0.76), {}),
     "ovUMfAGqUth4ldRBCMDOyQYKzs.jpg": ("fruit_fraise", None, {}),
     "UWycMLHCuLkL9XawDNsswrY1pEY.jpg": ("ig_creation_chef", (0.08, 0.10, 0.92, 0.92), {"contrast": 1.04}),
-    "vxZFBNDBLhMFraZseBgpRmb9mqc.jpg": ("gaufre_nutella", (0.10, 0.12, 0.90, 0.90), {"flip": True}),
+    "vxZFBNDBLhMFraZseBgpRmb9mqc.jpg": ("gaufre_eclipse_noire", None, {}),
     "lUpwBVtB6F54scXgG8oTyKs193M.jpg": ("ig_rainbow_shake", None, {"flip": True}),
 
     # --- Menu: Alcoolises +18 (3) ---
