@@ -391,7 +391,7 @@
     (e) => {
       const target = e.target;
       if (!target || !target.closest) return;
-      if (target.closest('[role="dialog"], [data-mh-wa-form="1"]')) return;
+      if (target.closest('[role="dialog"], [data-mh-request-form="1"]')) return;
 
       // 1. Direct "commander" pill inside any Menu or Shop product card
       const cardPill = target.closest(CARD_PILL_SEL);
@@ -415,9 +415,7 @@
       const anchorText = (anchor?.textContent || "").trim();
       const isOrderAnchor =
         !!anchor &&
-        (anchorHref === "#commander" ||
-          (anchorHref.includes("wa.me") && /\bcommander\b/i.test(anchorText)) ||
-          /^commander$/i.test(anchorText));
+        (anchorHref === "#commander" || /^commander$/i.test(anchorText));
       if (isOrderAnchor) {
         e.preventDefault();
         e.stopPropagation();

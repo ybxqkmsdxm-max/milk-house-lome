@@ -21,7 +21,7 @@ body,
 }
 
 /* Keep Hero outline CTA crisp on any background photo across desktop & mobile */
-.framer-KQdZT .framer-1dq3ue1 a[href*="wa.me"] {
+.framer-KQdZT .framer-1dq3ue1 a[href*="#commander"] {
   background-color: rgba(42, 18, 32, 0.72) !important;
   backdrop-filter: blur(4px);
 }
@@ -44,8 +44,8 @@ body,
   backdrop-filter: blur(10px);
 }
 
-.framer-QIFHT a:not([href*="wa.me"]):not(.framer-9lq5jt):not(:has(svg)),
-.framer-QIFHT a:not([href*="wa.me"]):not(.framer-9lq5jt) p,
+.framer-QIFHT a:not([href*="#commander"]):not(.framer-9lq5jt):not(:has(svg)),
+.framer-QIFHT a:not([href*="#commander"]):not(.framer-9lq5jt) p,
 .framer-QIFHT .framer-1ayvv69 p,
 .framer-QIFHT .framer-1ayvv69 a span,
 .framer-QIFHT .framer-1ayvv69 div[style*="Unbounded"] > span:first-of-type,
@@ -360,6 +360,282 @@ body.mh-drawer-open {
   .framer-SBdbi [data-framer-name="Build Your Drink"] {
     padding-top: 4px !important;
     padding-bottom: 32px !important;
+  }
+}
+
+/* #2 CMS Filter Gallery — Milk House Lomé DNA (Compteurs, Recherche, Tri & Rail Mobile) */
+.mh-cfg-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mh-cfg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.mh-cfg-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 280px;
+  min-width: 0;
+  color: #2A1220;
+}
+
+.mh-cfg-search-ico {
+  position: absolute;
+  left: 15px;
+  pointer-events: none;
+  color: #6B2A49;
+}
+
+.mh-cfg-search-input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 38px 0 40px;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: #FFFFFF;
+  color: #2A1220;
+  font-family: 'Familjen Grotesk', 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mh-cfg-search-input::placeholder {
+  color: #7D4460;
+  opacity: 0.85;
+}
+
+.mh-cfg-search-input:focus {
+  box-shadow: 0 3px 0 #FF6EA8;
+}
+
+.mh-cfg-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mh-cfg-clear {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  background: #FFE8F1;
+  color: #2A1220;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mh-cfg-clear:hover {
+  background: #FF6EA8;
+}
+
+.mh-cfg-sort-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: #2A1220;
+}
+
+.mh-cfg-sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  padding: 0 36px 0 16px;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: #FFFFFF;
+  color: #2A1220;
+  font-family: 'Unbounded', 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: lowercase;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mh-cfg-sort-select:hover,
+.mh-cfg-sort-select:focus {
+  background: #FFE8F1;
+}
+
+.mh-cfg-sort-chev {
+  position: absolute;
+  right: 13px;
+  pointer-events: none;
+  color: #2A1220;
+}
+
+.mh-cfg-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.mh-cfg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: #FFFFFF;
+  color: #2A1220;
+  font-family: 'Unbounded', 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: lowercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mh-cfg-chip:hover {
+  background: #FFE8F1;
+  transform: translateY(-1px);
+}
+
+.mh-cfg-chip[aria-pressed="true"] {
+  background: #2A1220;
+  color: #FFE8F1;
+}
+
+.mh-cfg-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #FFE8F1;
+  color: #2A1220;
+  font-family: 'Unbounded', 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.mh-cfg-chip[aria-pressed="true"] .mh-cfg-count {
+  background: #FF6EA8;
+  color: #2A1220;
+}
+
+.mh-cfg-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 44px 20px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  border: 2px solid #2A1220;
+  text-align: center;
+}
+
+.mh-cfg-empty p {
+  margin: 0;
+  font-family: 'Unbounded', 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2A1220;
+}
+
+.mh-cfg-empty-btn {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: #FF6EA8;
+  color: #2A1220;
+  font-family: 'Unbounded', 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+@media (max-width: 809.98px) {
+  .mh-cfg-toolbar {
+    gap: 10px;
+  }
+
+  .mh-cfg-controls {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .mh-cfg-search-input {
+    height: 40px;
+    font-size: 14px;
+    padding: 0 34px 0 36px;
+  }
+
+  .mh-cfg-search-ico {
+    left: 12px;
+  }
+
+  .mh-cfg-sort-wrap {
+    max-width: 148px;
+  }
+
+  .mh-cfg-sort-select {
+    height: 40px;
+    font-size: 11px;
+    padding: 0 30px 0 12px;
+    max-width: 148px;
+    text-overflow: ellipsis;
+  }
+
+  .mh-cfg-sort-chev {
+    right: 10px;
+  }
+
+  .mh-cfg-rail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .mh-cfg-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mh-cfg-chip {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 11.5px;
   }
 }
 

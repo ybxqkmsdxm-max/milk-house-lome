@@ -13,6 +13,7 @@
       "/api/*",
       "/framer/cms/*",
       "/framer/modules/*",
+      "/menu/*",
       "/roastery",
       "/roastery/*",
       "/wholesale",

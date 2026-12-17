@@ -3,10 +3,20 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  normalizeOrder,
+  normalizeRequest,
+  genOrderId,
+  publicOrder,
+  tokensMatch,
+  ORDER_STATUSES,
+} from "./lib/orders.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "site");
 const PORT = Number(process.env.PORT || 4174);
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "mh-admin-local";
+const ORDERS_FILE = path.join(__dirname, ".cache", "orders-local.json");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -24,6 +34,7 @@ const MIME = {
   ".woff2": "font/woff2",
   ".woff": "font/woff",
   ".ttf": "font/ttf",
+  ".otf": "font/otf",
   ".svg": "image/svg+xml",
   ".mp4": "video/mp4",
   ".webm": "video/webm",
@@ -31,11 +42,175 @@ const MIME = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-const WA_URL = "https://wa.me/22870274343?text=Bonjour%20Milk%20House%20Lom%C3%A9%2C%20je%20souhaite%20passer%20une%20commande";
+/* ---------- Stockage local des commandes (.cache/orders-local.json) ---------- */
+
+const readOrders = () => {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(ORDERS_FILE, "utf8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeOrders = (orders) => {
+  fs.mkdirSync(path.dirname(ORDERS_FILE), { recursive: true });
+  fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2));
+};
+
+const readJsonBody = (req) =>
+  new Promise((resolve, reject) => {
+    let raw = "";
+    req.on("data", (chunk) => {
+      raw += chunk;
+      if (raw.length > 65536) {
+        reject(Object.assign(new Error("Requête trop volumineuse."), { status: 413 }));
+        req.destroy();
+      }
+    });
+    req.on("end", () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : null);
+      } catch {
+        reject(Object.assign(new Error("Requête invalide."), { status: 400 }));
+      }
+    });
+    req.on("error", reject);
+  });
+
+const API_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Admin-Token",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+};
+
+const sendJson = (res, data, status = 200) => {
+  res.writeHead(status, API_HEADERS);
+  res.end(JSON.stringify(data));
+};
+
+const getToken = (req) => {
+  const auth = req.headers.authorization || "";
+  if (/^Bearer\s+/i.test(auth)) return auth.replace(/^Bearer\s+/i, "").trim();
+  return String(req.headers["x-admin-token"] || "").trim();
+};
+
+async function handleApi(req, res, u) {
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, API_HEADERS);
+    return res.end();
+  }
+  const cleanPath = u.pathname.replace(/\/+$/, "") || "/";
+
+  try {
+    if (cleanPath === "/api/order" && req.method === "POST") {
+      const body = await readJsonBody(req);
+      const parsed = normalizeOrder(body);
+      if (!parsed.ok) return sendJson(res, { ok: false, error: parsed.error }, 400);
+      const orders = readOrders();
+      let id;
+      do {
+        id = genOrderId("MH");
+      } while (orders.some((o) => o.id === id));
+      const now = new Date().toISOString();
+      const row = { id, created_at: now, updated_at: now, status: "nouvelle", ...parsed.data };
+      orders.unshift(row);
+      writeOrders(orders);
+      console.log(`[commande] ${row.id} · ${row.subject} · ${row.name} · ${row.phone} · ${row.total} FCFA`);
+      return sendJson(
+        res,
+        { ok: true, orderId: row.id, status: row.status, total: row.total, createdAt: row.created_at },
+        201
+      );
+    }
+
+    if (cleanPath === "/api/order" && req.method === "GET") {
+      const id = (u.searchParams.get("id") || "").trim().toUpperCase();
+      if (!/^MH-[A-Z2-9]{6}$/.test(id)) return sendJson(res, { ok: false, error: "Référence invalide." }, 400);
+      const row = readOrders().find((o) => o.id === id);
+      if (!row) return sendJson(res, { ok: false, error: "Commande introuvable." }, 404);
+      return sendJson(res, { ok: true, order: publicOrder(row) });
+    }
+
+    if (cleanPath === "/api/request" && req.method === "POST") {
+      const body = await readJsonBody(req);
+      const parsed = normalizeRequest(body);
+      if (!parsed.ok) return sendJson(res, { ok: false, error: parsed.error }, 400);
+      const orders = readOrders();
+      let id;
+      do {
+        id = genOrderId("DM");
+      } while (orders.some((o) => o.id === id));
+      const now = new Date().toISOString();
+      const row = { id, created_at: now, updated_at: now, status: "nouvelle", ...parsed.data };
+      orders.unshift(row);
+      writeOrders(orders);
+      console.log(`[demande] ${row.id} · ${row.subject} · ${row.name} · ${row.phone}`);
+      return sendJson(res, { ok: true, id: row.id, reference: row.id, createdAt: row.created_at }, 201);
+    }
+
+    if (cleanPath.startsWith("/api/admin/")) {
+      if (!tokensMatch(getToken(req), ADMIN_TOKEN)) {
+        return sendJson(res, { ok: false, error: "Code d'accès invalide." }, 401);
+      }
+
+      if (cleanPath === "/api/admin/orders" && req.method === "GET") {
+        const limitRaw = Number(u.searchParams.get("limit") || 150);
+        const limit = Number.isFinite(limitRaw) ? Math.min(300, Math.max(1, Math.round(limitRaw))) : 150;
+        const orders = readOrders()
+          .slice()
+          .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+          .slice(0, limit);
+        return sendJson(res, { ok: true, orders, serverTime: new Date().toISOString() });
+      }
+
+      if (cleanPath === "/api/admin/update" && req.method === "POST") {
+        const body = await readJsonBody(req);
+        const id = String(body?.id || "").trim().toUpperCase();
+        const status = String(body?.status || "").trim();
+        if (!/^(?:MH|DM)-[A-Z2-9]{6}$/.test(id)) return sendJson(res, { ok: false, error: "Référence invalide." }, 400);
+        if (!ORDER_STATUSES.includes(status)) return sendJson(res, { ok: false, error: "Statut invalide." }, 400);
+        const orders = readOrders();
+        const order = orders.find((o) => o.id === id);
+        if (!order) return sendJson(res, { ok: false, error: "Commande introuvable." }, 404);
+        order.status = status;
+        order.updated_at = new Date().toISOString();
+        writeOrders(orders);
+        return sendJson(res, { ok: true, id, status });
+      }
+
+      if (cleanPath === "/api/admin/delete" && req.method === "POST") {
+        const body = await readJsonBody(req);
+        const id = String(body?.id || "").trim().toUpperCase();
+        if (!/^(?:MH|DM)-[A-Z2-9]{6}$/.test(id)) return sendJson(res, { ok: false, error: "Référence invalide." }, 400);
+        const orders = readOrders();
+        const next = orders.filter((o) => o.id !== id);
+        if (next.length === orders.length) return sendJson(res, { ok: false, error: "Commande introuvable." }, 404);
+        writeOrders(next);
+        return sendJson(res, { ok: true, id, deleted: true });
+      }
+    }
+
+    return sendJson(res, { ok: false, error: "Route inconnue." }, 404);
+  } catch (err) {
+    const status = Number(err?.status) || 500;
+    if (status >= 500) console.error("API error", err);
+    return sendJson(res, { ok: false, error: status < 500 ? err.message : "Erreur serveur, réessayez." }, status);
+  }
+}
+
+/* ---------- Serveur HTTP ---------- */
 
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, `http://127.0.0.1:${PORT}`);
   const clean = decodeURIComponent(u.pathname);
+
+  if (clean.startsWith("/api/")) {
+    handleApi(req, res, u);
+    return;
+  }
 
   // Redirect retired coffee/B2B pages cleanly to Home
   if (/^\/(?:roastery|wholesale)(?:\/|$)/i.test(clean)) {
@@ -51,6 +226,14 @@ const server = http.createServer((req, res) => {
     const htmlCandidate = filePath + ".html";
     if (fs.existsSync(htmlCandidate)) {
       filePath = htmlCandidate;
+    } else if (/^\/menu\/[^/.]+\/?$/i.test(clean)) {
+      const itemTemplate = path.join(ROOT, "menu", "_item", "index.html");
+      if (fs.existsSync(itemTemplate)) {
+        filePath = itemTemplate;
+      } else {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        return res.end("Not found: " + clean);
+      }
     } else {
       const notFound = path.join(ROOT, "404", "index.html");
       if (fs.existsSync(notFound)) {
@@ -90,10 +273,7 @@ const server = http.createServer((req, res) => {
 
   const stat = fs.statSync(filePath);
   const headers = { "Content-Type": ct, "Access-Control-Allow-Origin": "*" };
-  if (
-    clean.startsWith("/fonts/") &&
-    /\.(woff2?|ttf|otf)$/i.test(clean)
-  ) {
+  if (clean.startsWith("/fonts/") && /\.(woff2?|ttf|otf)$/i.test(clean)) {
     headers["Cache-Control"] = "public, max-age=31536000, immutable";
   } else if (clean.startsWith("/framer/") && /\.(jpg|jpeg|png|webp|avif|svg)$/i.test(clean)) {
     headers["Cache-Control"] = "no-cache";
@@ -118,4 +298,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`DOLLOP_CLONE_SERVER_READY http://127.0.0.1:${PORT}/`);
+  console.log(`Espace commandes : http://127.0.0.1:${PORT}/admin  (code local : ${ADMIN_TOKEN})`);
 });

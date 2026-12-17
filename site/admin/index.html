@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF4F8">
+  <title>Commandes — Milk House Lomé</title>
+  <link rel="stylesheet" href="/fonts/gfont-4619617e0b.css">
+  <style>
+    :root {
+      --cream: #FFF4F8;
+      --pink: #FFE8F1;
+      --rose: #FF6EA8;
+      --berry: #B81458;
+      --mint: #7CE8B2;
+      --ink: #2A1220;
+      --bean: #5C3348;
+      --line: #F3C4D8;
+      --white: #FFFFFF;
+      --display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+      --body: 'Familjen Grotesk', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 12% 8%, #FFE3EE 0, transparent 32%), radial-gradient(circle at 88% 0%, #E8FBF1 0, transparent 28%);
+      background-attachment: fixed;
+    }
+    button { font-family: inherit; }
+    [hidden] { display: none !important; }
+
+    /* ---------- Connexion ---------- */
+    .login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .login-card {
+      width: min(420px, 100%);
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 6px 8px 0 var(--ink);
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .brand { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; font-size: 19px; line-height: 1; }
+    .brand span { color: var(--rose); }
+    .brand em { font-style: normal; display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: var(--pink); border: 1.5px solid var(--ink); font-family: var(--body); font-weight: 700; font-size: 11px; letter-spacing: .04em; vertical-align: middle; }
+    .login-card h1 { font-family: var(--display); font-size: 26px; line-height: 1.08; margin: 10px 0 0; letter-spacing: -0.03em; }
+    .muted { color: var(--bean); font-size: 13.5px; margin: 0; }
+    .login-card label { font-family: var(--display); font-weight: 600; font-size: 10px; letter-spacing: .05em; text-transform: lowercase; margin-top: 6px; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus-visible { box-shadow: 0 0 0 3px rgba(255, 110, 168, .45); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+      font-family: var(--display); font-weight: 700; font-size: 11.5px; letter-spacing: .01em;
+      padding: 10px 16px; background: var(--white); color: var(--ink);
+      transition: transform .15s ease, background .15s ease, color .15s ease, opacity .15s ease;
+      min-height: 40px; text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+    .btn:disabled { opacity: .55; cursor: wait; transform: none; }
+    .btn.primary { background: var(--ink); color: var(--white); }
+    .btn.rose { background: var(--mint); color: var(--ink); }
+    .btn.ghost { background: rgba(255, 255, 255, .75); font-size: 10.5px; padding: 8px 12px; min-height: 34px; }
+    .btn.danger { background: var(--white); color: var(--berry); border-color: var(--berry); }
+    .btn.big { padding: 15px 20px; font-size: 13px; }
+    .error { color: var(--berry); font-weight: 600; font-size: 13px; margin: 2px 0 0; }
+
+    /* ---------- Application ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 244, 248, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .live { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; color: var(--bean); margin-right: 2px; }
+    .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); border: 1.5px solid var(--ink); display: inline-block; animation: pulse 2.2s ease-in-out infinite; }
+    .live.off i { background: var(--rose); animation: none; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    main { max-width: 1120px; margin: 0 auto; padding: 18px 16px 80px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat {
+      background: var(--white); border: 2.5px solid var(--ink); border-radius: 20px;
+      padding: 12px 14px; box-shadow: 3px 4px 0 var(--ink); min-width: 0;
+    }
+    .stat b { display: block; font-family: var(--display); font-size: 28px; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; font-weight: 700; font-size: 11.5px; color: var(--bean); margin-top: 5px; }
+    .stat.hot b { color: var(--berry); }
+
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 4px 0 14px; }
+    .tab {
+      border: 2px solid var(--ink); background: var(--white); color: var(--ink);
+      border-radius: 999px; padding: 8px 13px; cursor: pointer;
+      font-family: var(--display); font-weight: 600; font-size: 10.5px;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+    }
+    .tab .count { background: var(--pink); border-radius: 999px; padding: 1px 7px; font-size: 10px; border: 1.5px solid var(--ink); }
+    .tab[aria-selected="true"] { background: var(--ink); color: var(--white); }
+    .tab[aria-selected="true"] .count { background: var(--mint); color: var(--ink); }
+
+    .banner { background: #FFF1C9; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 13px; font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+
+    .list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--bean); padding: 40px 12px; font-size: 15px; }
+    .empty b { display: block; font-family: var(--display); font-size: 20px; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.02em; }
+
+    .card {
+      background: var(--white); border: 2.5px solid var(--ink); border-radius: 22px;
+      box-shadow: 4px 5px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card.is-new { background: #FFFDF4; }
+    .card.is-done { box-shadow: 2px 3px 0 #E6A8C3; border-color: #8B6A7B; opacity: .88; }
+    .card.is-done .code { text-decoration: line-through; text-decoration-thickness: 2px; }
+    .card-head { padding: 12px 14px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 2px dashed var(--line); }
+    .card-id { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .code { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 999px;
+      border: 1.5px solid var(--ink); background: var(--pink); white-space: nowrap;
+    }
+    .badge.livraison { background: #FFF1C9; }
+    .badge.demande { background: #E8F1FF; }
+    .badge.retrait { background: var(--pink); }
+    .status { font-family: var(--display); font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1.5px solid var(--ink); white-space: nowrap; }
+    .status.nouvelle { background: var(--rose); color: var(--ink); }
+    .status.en_preparation { background: #FFE39A; color: var(--ink); }
+    .status.prete { background: var(--mint); color: var(--ink); }
+    .status.livree, .status.traitee { background: var(--pink); color: var(--bean); }
+    .status.annulee { background: #EEE; color: #777; border-color: #999; }
+    .time { font-size: 11.5px; color: var(--bean); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .who { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .who strong { font-size: 17px; font-weight: 700; }
+    .who a { color: var(--berry); font-weight: 700; text-decoration: none; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .who a:hover { text-decoration: underline; }
+    .note { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 14px; }
+    .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .items li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 14px; border-bottom: 1px dotted var(--line); padding-bottom: 6px; }
+    .items li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .items b { font-weight: 700; }
+    .items small { display: block; color: var(--bean); font-size: 12px; }
+    .items .price { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px; }
+    .total span { font-weight: 700; font-size: 12px; color: var(--bean); }
+    .total b { font-family: var(--display); font-size: 19px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .card-actions { padding: 10px 14px 13px; display: flex; gap: 7px; flex-wrap: wrap; border-top: 2px dashed var(--line); background: #FFFBFD; }
+    .card-actions .spacer { flex: 1 1 0; }
+    .card-actions .btn { font-size: 10.5px; padding: 9px 13px; min-height: 36px; }
+
+    @media (max-width: 560px) {
+      .stats { gap: 7px; }
+      .stat { padding: 10px 10px; border-radius: 16px; box-shadow: 2px 3px 0 var(--ink); }
+      .stat b { font-size: 23px; }
+      .stat span { font-size: 10.5px; }
+      .topbar-inner { padding: 10px 12px; }
+      main { padding: 12px 12px 70px; }
+      .brand { font-size: 17px; }
+      .live { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="login" class="login">
+    <form id="login-form" class="login-card" novalidate>
+      <div class="brand">milk house <span>lomé</span></div>
+      <h1>Espace commandes</h1>
+      <p class="muted">Réservé à l'équipe du bar. Les commandes et demandes du site arrivent ici en direct.</p>
+      <label for="token">code d'accès</label>
+      <input id="token" name="token" type="password" autocomplete="current-password" placeholder="••••••••••" required>
+      <button class="btn primary big" type="submit" id="login-btn">entrer</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">milk house <span>lomé</span><em>commandes</em></div>
+        <div class="head-actions">
+          <span id="live" class="live"><i></i><span id="live-text">en direct</span></span>
+          <button id="sound-btn" class="btn ghost" type="button" title="Activer ou couper le son des nouvelles commandes">son : on</button>
+          <button id="notif-btn" class="btn ghost" type="button" hidden>alertes</button>
+          <button id="refresh-btn" class="btn ghost" type="button">actualiser</button>
+          <button id="logout-btn" class="btn ghost" type="button">quitter</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="stats" id="stats" aria-label="Résumé"></section>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Filtrer les commandes"></nav>
+      <p id="banner" class="banner" hidden role="status"></p>
+      <div id="list" class="list" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const TOKEN_KEY = "mh_admin_token_v1";
+      const SEEN_KEY = "mh_admin_seen_v1";
+      const SOUND_KEY = "mh_admin_sound_v1";
+      const POLL_MS = 5000;
+
+      const STATUS_LABELS = {
+        nouvelle: "nouvelle",
+        en_preparation: "en préparation",
+        prete: "prête",
+        livree: "livrée / remise",
+        traitee: "traitée",
+        annulee: "annulée",
+      };
+      const FLOW = {
+        commande: {
+          nouvelle: [["en_preparation", "en préparation"], ["prete", "prête"]],
+          en_preparation: [["prete", "prête"]],
+          prete: [["livree", "remise / livrée"]],
+        },
+        demande: {
+          nouvelle: [["traitee", "traitée"]],
+        },
+      };
+      const TERMINAL = new Set(["livree", "traitee", "annulee"]);
+      const FILTERS = {
+        todo: { label: "à traiter", test: (o) => !TERMINAL.has(o.status) },
+        ready: { label: "prêtes", test: (o) => o.status === "prete" },
+        done: { label: "terminées", test: (o) => TERMINAL.has(o.status) },
+        all: { label: "toutes", test: () => true },
+      };
+
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const fcfa = (n) => `${Math.round(Number(n) || 0).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ")} FCFA`;
+      const fmtTime = (iso) => {
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      };
+      const fmtAgo = (iso) => {
+        const d = new Date(iso).getTime();
+        if (!Number.isFinite(d)) return "";
+        const min = Math.max(0, Math.floor((Date.now() - d) / 60000));
+        if (min < 1) return "à l'instant";
+        if (min < 60) return `il y a ${min} min`;
+        const h = Math.floor(min / 60);
+        if (h < 24) return `il y a ${h} h${min % 60 ? ` ${String(min % 60).padStart(2, "0")}` : ""}`;
+        return new Date(d).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+      };
+      const isToday = (iso) => {
+        const d = new Date(iso);
+        const now = new Date();
+        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+      };
+
+      function h(tag, attrs, ...children) {
+        const el = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v == null || v === false) continue;
+            if (k === "class") el.className = v;
+            else if (k === "on" && typeof v === "object") {
+              for (const [ev, fn] of Object.entries(v)) el.addEventListener(ev, fn);
+            } else el.setAttribute(k, v === true ? "" : String(v));
+          }
+        }
+        for (const child of children.flat(3)) {
+          if (child == null || child === false) continue;
+          el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+        }
+        return el;
+      }
+
+      let token = localStorage.getItem(TOKEN_KEY) || "";
+      let orders = [];
+      let filter = "todo";
+      let soundOn = localStorage.getItem(SOUND_KEY) !== "off";
+      let seen = new Set();
+      try {
+        const raw = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]");
+        if (Array.isArray(raw)) seen = new Set(raw);
+      } catch {}
+      let firstLoad = true;
+      let loading = false;
+      let pollTimer = null;
+      let errorStreak = 0;
+      let audioCtx = null;
+      let titleTimer = null;
+
+      const loginView = $("#login");
+      const appView = $("#app");
+      const loginForm = $("#login-form");
+      const loginError = $("#login-error");
+      const loginBtn = $("#login-btn");
+      const listEl = $("#list");
+      const tabsEl = $("#tabs");
+      const statsEl = $("#stats");
+      const bannerEl = $("#banner");
+      const liveEl = $("#live");
+      const liveText = $("#live-text");
+      const soundBtn = $("#sound-btn");
+      const notifBtn = $("#notif-btn");
+
+      /* ---------- Audio & notifications ---------- */
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        } catch {}
+      }
+
+      function chime() {
+        if (!soundOn) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          [[880, 0], [1320, 0.18], [1760, 0.36]].forEach(([freq, off]) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.0001, now + off);
+            gain.gain.exponentialRampToValueAtTime(0.22, now + off + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.17);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now + off);
+            osc.stop(now + off + 0.2);
+          });
+        } catch {}
+      }
+
+      function syncSoundBtn() {
+        soundBtn.textContent = soundOn ? "son : on" : "son : off";
+        soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+      }
+
+      function syncNotifBtn() {
+        if (!("Notification" in window)) {
+          notifBtn.hidden = true;
+          return;
+        }
+        if (Notification.permission === "granted") {
+          notifBtn.hidden = true;
+          return;
+        }
+        notifBtn.hidden = false;
+        notifBtn.textContent = Notification.permission === "denied" ? "alertes bloquées" : "activer les alertes";
+        notifBtn.disabled = Notification.permission === "denied";
+      }
+
+      function pushNotify(fresh) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        fresh.slice(0, 3).forEach((o) => {
+          try {
+            const body = o.kind === "commande"
+              ? `${o.name} · ${o.subject} · ${fcfa(o.total)} — ${o.phone}`
+              : `${o.name} · ${o.subject} — ${o.phone}`;
+            const n = new Notification(`Nouvelle ${o.kind === "commande" ? "commande" : "demande"} ${o.id}`, { body, tag: o.id });
+            n.onclick = () => { window.focus(); n.close(); };
+          } catch {}
+        });
+      }
+
+      function flashTitle(count) {
+        clearTimeout(titleTimer);
+        document.title = `● (${count}) Commandes — Milk House Lomé`;
+        titleTimer = setTimeout(() => {
+          document.title = "Commandes — Milk House Lomé";
+        }, 15000);
+      }
+
+      /* ---------- Data ---------- */
+      const authHeaders = () => ({ Authorization: `Bearer ${token}` });
+
+      function persistSeen() {
+        const ids = Array.from(seen).slice(-400);
+        seen = new Set(ids);
+        try { localStorage.setItem(SEEN_KEY, JSON.stringify(ids)); } catch {}
+      }
+
+      function showLogin(message) {
+        clearTimeout(pollTimer);
+        pollTimer = null;
+        appView.hidden = true;
+        loginView.hidden = false;
+        loginError.hidden = !message;
+        loginError.textContent = message || "";
+        setTimeout(() => $("#token").focus(), 30);
+      }
+
+      function showApp() {
+        loginView.hidden = true;
+        appView.hidden = false;
+        syncSoundBtn();
+        syncNotifBtn();
+      }
+
+      function logout(message) {
+        token = "";
+        localStorage.removeItem(TOKEN_KEY);
+        orders = [];
+        firstLoad = true;
+        loading = false;
+        errorStreak = 0;
+        clearTimeout(pollTimer);
+        pollTimer = null;
+        document.title = "Commandes — Milk House Lomé";
+        showLogin(message);
+      }
+
+      function setBanner(text, isError) {
+        bannerEl.hidden = !text;
+        bannerEl.textContent = text || "";
+        bannerEl.style.background = isError ? "#FFE1E8" : "#FFF1C9";
+        liveEl.classList.toggle("off", !!isError);
+        liveText.textContent = isError ? "hors ligne" : "en direct";
+      }
+
+      async function loadOrders(force) {
+        if (!token) return false;
+        if (loading && !force) return false;
+        loading = true;
+        try {
+          const res = await fetch("/api/admin/orders", { headers: authHeaders(), cache: "no-store" });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            logout("Session expirée, entrez à nouveau le code d'accès.");
+            return false;
+          }
+          if (!res.ok || !data.ok) throw new Error(data.error || "Erreur serveur");
+          const list = Array.isArray(data.orders) ? data.orders : [];
+          let fresh = [];
+          if (firstLoad) {
+            firstLoad = false;
+            list.forEach((o) => seen.add(o.id));
+            persistSeen();
+          } else {
+            fresh = list.filter((o) => !seen.has(o.id));
+            if (fresh.length) {
+              fresh.forEach((o) => seen.add(o.id));
+              persistSeen();
+            }
+          }
+          orders = list;
+          errorStreak = 0;
+          setBanner("", false);
+          render();
+          if (fresh.length) {
+            chime();
+            pushNotify(fresh);
+            flashTitle(fresh.length);
+          }
+          return true;
+        } catch (err) {
+          errorStreak++;
+          setBanner("Connexion au serveur impossible — nouvel essai automatique…", true);
+          return false;
+        } finally {
+          loading = false;
+          schedulePoll();
+        }
+      }
+
+      function schedulePoll() {
+        clearTimeout(pollTimer);
+        if (!token) return;
+        pollTimer = setTimeout(() => {
+          if (document.hidden) {
+            schedulePoll();
+          } else {
+            loadOrders(false);
+          }
+        }, POLL_MS);
+      }
+
+      async function updateStatus(id, status) {
+        const order = orders.find((o) => o.id === id);
+        if (!order) return;
+        try {
+          const res = await fetch("/api/admin/update", {
+            method: "POST",
+            headers: { ...authHeaders(), "Content-Type": "application/json" },
+            body: JSON.stringify({ id, status }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) return logout("Session expirée, entrez à nouveau le code d'accès.");
+          if (!res.ok || !data.ok) throw new Error(data.error || "Erreur");
+          order.status = status;
+          order.updated_at = new Date().toISOString();
+          render();
+        } catch (err) {
+          alert("Mise à jour impossible : " + (err.message || "réessayez"));
+          loadOrders(true);
+        }
+      }
+
+      async function deleteOrder(id) {
+        if (!confirm(`Supprimer définitivement ${id} ? Cette action est irréversible.`)) return;
+        try {
+          const res = await fetch("/api/admin/delete", {
+            method: "POST",
+            headers: { ...authHeaders(), "Content-Type": "application/json" },
+            body: JSON.stringify({ id }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) return logout("Session expirée, entrez à nouveau le code d'accès.");
+          if (!res.ok || !data.ok) throw new Error(data.error || "Erreur");
+          orders = orders.filter((o) => o.id !== id);
+          render();
+        } catch (err) {
+          alert("Suppression impossible : " + (err.message || "réessayez"));
+        }
+      }
+
+      /* ---------- Rendu ---------- */
+      function renderStats() {
+        const active = orders.filter((o) => !TERMINAL.has(o.status));
+        const ready = orders.filter((o) => o.status === "prete");
+        const doneToday = orders.filter((o) => TERMINAL.has(o.status) && isToday(o.created_at || o.updated_at));
+        const stats = [
+          ["à traiter", active.length, active.length > 0],
+          ["prêtes", ready.length, false],
+          ["terminées aujourd'hui", doneToday.length, false],
+        ];
+        statsEl.replaceChildren(
+          ...stats.map(([label, value, hot]) =>
+            h("div", { class: "stat" + (hot ? " hot" : "") }, h("b", null, value), h("span", null, label))
+          )
+        );
+      }
+
+      function renderTabs() {
+        tabsEl.replaceChildren(
+          ...Object.entries(FILTERS).map(([key, cfg]) => {
+            const count = orders.filter(cfg.test).length;
+            const btn = h(
+              "button",
+              {
+                class: "tab",
+                type: "button",
+                role: "tab",
+                "aria-selected": key === filter ? "true" : "false",
+                on: {
+                  click: () => {
+                    filter = key;
+                    renderTabs();
+                    renderList();
+                  },
+                },
+              },
+              cfg.label,
+              h("span", { class: "count" }, count)
+            );
+            return btn;
+          })
+        );
+      }
+
+      function renderCard(o) {
+        const kind = o.kind === "demande" ? "demande" : o.kind || "commande";
+        const modeClass = o.mode === "livraison" ? "livraison" : o.mode === "demande" ? "demande" : "retrait";
+        const subject = o.subject || (o.mode === "livraison" ? "Livraison Lomé" : o.mode === "demande" ? "Demande" : "Retrait sur place");
+        const terminal = TERMINAL.has(o.status);
+
+        const telHref = "tel:" + String(o.phone || "").replace(/[^\d+]/g, "");
+        const head = h(
+          "div",
+          { class: "card-head" },
+          h(
+            "div",
+            { class: "card-id" },
+            h("span", { class: "code" }, o.id),
+            h("span", { class: "badge " + modeClass }, subject),
+            h("span", { class: "status " + o.status }, STATUS_LABELS[o.status] || o.status)
+          ),
+          h("span", { class: "time", title: new Date(o.created_at).toLocaleString("fr-FR") }, `${fmtTime(o.created_at)} · ${fmtAgo(o.created_at)}`)
+        );
+
+        const body = h(
+          "div",
+          { class: "card-body" },
+          h(
+            "div",
+            { class: "who" },
+            h("strong", null, o.name || "Client"),
+            o.phone ? h("a", { href: telHref, title: "Appeler" }, "☎ " + o.phone) : null
+          ),
+          o.note ? h("p", { class: "note" }, o.note) : null
+        );
+
+        if (kind === "commande" && Array.isArray(o.items) && o.items.length) {
+          body.append(
+            h(
+              "ul",
+              { class: "items" },
+              o.items.map((item) =>
+                h(
+                  "li",
+                  null,
+                  h(
+                    "div",
+                    null,
+                    h("b", null, `${item.qty || 1} × ${item.name}`),
+                    item.detail ? h("small", null, item.detail) : null
+                  ),
+                  h("span", { class: "price" }, fcfa((Number(item.price) || 0) * (Number(item.qty) || 1)))
+                )
+              )
+            ),
+            h("div", { class: "total" }, h("span", null, "total"), h("b", null, fcfa(o.total)))
+          );
+        }
+
+        const flow = FLOW[kind] || FLOW.commande;
+        const actions = h("div", { class: "card-actions" });
+        (flow[o.status] || []).forEach(([next, label]) => {
+          actions.append(
+            h(
+              "button",
+              {
+                class: "btn " + (next === "en_preparation" || next === "traitee" ? "rose" : "primary"),
+                type: "button",
+                on: { click: () => updateStatus(o.id, next) },
+              },
+              label
+            )
+          );
+        });
+        if (!terminal && o.status !== "annulee") {
+          actions.append(
+            h(
+              "button",
+              {
+                class: "btn",
+                type: "button",
+                on: {
+                  click: () => {
+                    if (confirm(`Annuler ${o.id} ?`)) updateStatus(o.id, "annulee");
+                  },
+                },
+              },
+              "annuler"
+            )
+          );
+        }
+        if (terminal && o.status !== "nouvelle") {
+          actions.append(
+            h(
+              "button",
+              {
+                class: "btn",
+                type: "button",
+                on: { click: () => updateStatus(o.id, "nouvelle") },
+              },
+              "rouvrir"
+            )
+          );
+        }
+        actions.append(
+          h("span", { class: "spacer" }),
+          h(
+            "button",
+            {
+              class: "btn danger",
+              type: "button",
+              on: { click: () => deleteOrder(o.id) },
+            },
+            "supprimer"
+          )
+        );
+
+        return h(
+          "article",
+          { class: "card" + (o.status === "nouvelle" ? " is-new" : "") + (terminal ? " is-done" : "") },
+          head,
+          body,
+          actions
+        );
+      }
+
+      function renderList() {
+        const cfg = FILTERS[filter] || FILTERS.todo;
+        const visible = orders.filter(cfg.test);
+        if (!visible.length) {
+          listEl.replaceChildren(
+            h(
+              "div",
+              { class: "empty" },
+              h("b", null, "c'est calme pour l'instant"),
+              filter === "todo" ? "Les nouvelles commandes du site apparaîtront ici automatiquement." : "Aucune commande dans cette vue."
+            )
+          );
+          return;
+        }
+        listEl.replaceChildren(...visible.map(renderCard));
+      }
+
+      function render() {
+        renderStats();
+        renderTabs();
+        renderList();
+      }
+
+      /* ---------- Événements ---------- */
+      loginForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        ensureAudio();
+        const value = $("#token").value.trim();
+        if (!value) {
+          loginError.hidden = false;
+          loginError.textContent = "Entrez le code d'accès.";
+          return;
+        }
+        loginBtn.disabled = true;
+        loginBtn.textContent = "vérification…";
+        const previous = token;
+        token = value;
+        firstLoad = true;
+        const ok = await loadOrders(true);
+        loginBtn.disabled = false;
+        loginBtn.textContent = "entrer";
+        if (ok) {
+          localStorage.setItem(TOKEN_KEY, token);
+          $("#token").value = "";
+          loginError.hidden = true;
+          showApp();
+        } else {
+          token = previous;
+          if (appView.hidden) {
+            loginError.hidden = false;
+            loginError.textContent = "Code d'accès invalide.";
+            firstLoad = true;
+          }
+        }
+      });
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off");
+        syncSoundBtn();
+        if (soundOn) {
+          ensureAudio();
+          chime();
+        }
+      });
+
+      notifBtn.addEventListener("click", async () => {
+        if (!("Notification" in window)) return;
+        try {
+          const perm = await Notification.requestPermission();
+          syncNotifBtn();
+          if (perm === "granted") {
+            new Notification("Alertes activées", { body: "Vous serez prévenu des nouvelles commandes Milk House." });
+          }
+        } catch {}
+        syncNotifBtn();
+      });
+
+      $("#refresh-btn").addEventListener("click", () => loadOrders(true));
+      $("#logout-btn").addEventListener("click", () => logout(""));
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && token) {
+          document.title = "Commandes — Milk House Lomé";
+          loadOrders(false);
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        document.title = "Commandes — Milk House Lomé";
+      });
+
+      /* ---------- Démarrage ---------- */
+      syncSoundBtn();
+      if (token) {
+        showApp();
+        loadOrders(true);
+      } else {
+        showLogin("");
+      }
+    })();
+  </script>
+</body>
+</html>
