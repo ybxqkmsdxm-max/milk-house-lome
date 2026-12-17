@@ -19,5 +19,12 @@
       "/wholesale",
       "/wholesale/*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "milk-house-orders",
+      "database_id": "8e532d4d-66b3-4c2c-acab-658cf6b2f629"
+    }
+  ]
 }
