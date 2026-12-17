@@ -360,7 +360,7 @@
     "+44 161 555 0142": "+228 70 27 43 43",
     "48 seats · dogs welcome": "terrasse La Bodega · sur place & à emporter",
     "\"https://maps.google.com\"":
-      "\"https://www.google.com/maps/search/?api=1&query=6.1711747,1.189189\"",
+      "\"https://www.google.com/maps/dir/?api=1&destination=6.1711747,1.189189\"",
     "dollop little": "livraison express · grand lomé",
     "the takeaway hatch": "commande express en ligne",
     "Unit 4, Stevenson Square, Northern Quarter, Manchester M1 1FB":
@@ -384,11 +384,11 @@
     "mailto:hello@dollop.coffee": "tel:+22870274343",
     "mailto:hello@dollop.coffee?subject=Booking": "/visit",
     "\"https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester\"":
-      "\"https://www.google.com/maps/search/?api=1&query=6.1711747,1.189189\"",
+      "\"https://www.google.com/maps/dir/?api=1&destination=6.1711747,1.189189\"",
     "https://maps.google.com/?q=Blossom+Street+Ancoats+Manchester":
-      "https://www.google.com/maps/search/?api=1&query=6.1711747,1.189189",
+      "https://www.google.com/maps/dir/?api=1&destination=6.1711747,1.189189",
     "https://maps.google.com":
-      "https://www.google.com/maps/search/?api=1&query=6.1711747,1.189189",
+      "https://www.google.com/maps/dir/?api=1&destination=6.1711747,1.189189",
     "we roast on tuesdays and fridays, so your beans are never more than a few days old.":
       "préparés à la minute tous les jours à Avénou au sein de La Bodega, de l’après-midi jusque tard en soirée.",
     "\"https://dollop.coffee/shop\"": "\"/shop\"",
