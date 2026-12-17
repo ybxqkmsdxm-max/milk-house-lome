@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 const ROOT = "C:\\Users\\User\\.gemini\\antigravity\\scratch\\milk-house-lome\\site";
 const MJS_DIR = path.join(ROOT, "framer", "sites", "7LRzesjorz1wolLjjO9TaQ");
 const CONTENT_JS = path.join(ROOT, "framer", "milkhouse-content.js");
-const VER = "mh2026w";
+const VER = "mh2026x";
 
 const SLUG_KEYS = new Set([
   "y2Q4Awl5i",
