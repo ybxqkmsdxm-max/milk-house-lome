@@ -100,6 +100,7 @@
     const els = document.querySelectorAll("h1, h2, h3, h4, p, span, a, li");
     for (const el of els) {
       if (el.children.length > 0 || !el.textContent.trim()) continue;
+      if (el.closest("[data-mh-contrast-skip]")) continue;
       const st = getComputedStyle(el);
       if (st.display === "none" || st.visibility === "hidden") continue;
       const fg = parseRgb(st.color);

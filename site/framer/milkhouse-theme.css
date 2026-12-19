@@ -1177,7 +1177,7 @@ body.mh-drawer-open {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0;
   min-height: 40px;
   padding: 8px 14px;
   border-radius: 999px;
@@ -1207,9 +1207,65 @@ body.mh-drawer-open {
   transform: rotate(-1.2deg);
 }
 
+.mh-cfg2-chip:active,
+.mh-cfg2-top-chip:active,
+.mh-cfg2-seg-opt:active {
+  transform: scale(0.96);
+}
+
+.mh-cfg2-chip:focus-visible,
+.mh-cfg2-top-chip:focus-visible,
+.mh-cfg2-seg-opt:focus-visible,
+.mh-cfg2-clear:focus-visible {
+  outline: 3px solid #FF6EA8;
+  outline-offset: 2px;
+}
+
+/* Framer Marketplace « Filter Chips » : coche animée (largeur + tracé SVG, pathLength=1) */
+.mh-cfg2-check {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 0;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  color: #7CE8B2;
+  transition: width 0.24s cubic-bezier(0.3, 1.4, 0.5, 1), margin 0.24s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.12s ease;
+}
+
+.mh-cfg2-check svg {
+  flex: none;
+  display: block;
+}
+
+.mh-cfg2-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.3s ease 0.06s;
+}
+
+.mh-cfg2-chip.is-active .mh-cfg2-check {
+  width: 14px;
+  margin-left: 6px;
+  opacity: 1;
+}
+
+.mh-cfg2-top-chip.is-active .mh-cfg2-check {
+  width: 14px;
+  margin-right: 6px;
+  opacity: 1;
+}
+
+.mh-cfg2-chip.is-active .mh-cfg2-check path,
+.mh-cfg2-top-chip.is-active .mh-cfg2-check path {
+  stroke-dashoffset: 0;
+}
+
 .mh-cfg2-swatch {
   width: 11px;
   height: 11px;
+  margin-right: 7px;
   border-radius: 999px;
   border: 1.5px solid #2A1220;
   flex-shrink: 0;
@@ -1219,55 +1275,87 @@ body.mh-drawer-open {
   border-color: #FFFFFF;
 }
 
-.mh-cfg2-formats {
+/* Framer Marketplace « Segment Control » adapté DA Milk House (pouce glissant, ressort) */
+.mh-cfg2-seg {
+  width: 100%;
+}
+
+.mh-cfg2-seg-track {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  padding: 4px;
+  background: #FFF4F8;
+  border: 2px solid #2A1220;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #2A1220;
+  box-sizing: border-box;
 }
 
-.mh-cfg2-format {
+.mh-cfg2-seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: #2A1220;
+  box-shadow: 2px 2px 0 #FF6EA8;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.mh-cfg2-seg-opt {
   appearance: none;
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 12px 15px;
-  border-radius: 16px;
-  border: 2px solid #2A1220;
-  background: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
   color: #2A1220;
   cursor: pointer;
-  text-align: left;
-  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, transform 0.14s ease;
 }
 
-.mh-cfg2-format:hover {
-  background: #FFF4F8;
-  transform: translateY(-1px);
+.mh-cfg2-seg-opt:not(.is-active):hover {
+  color: #B81458;
 }
 
-.mh-cfg2-format.is-active {
-  background: #2A1220;
+.mh-cfg2-seg-opt.is-active {
   color: #FFFFFF;
-  box-shadow: 3px 3px 0 #FF6EA8;
 }
 
-.mh-cfg2-format-name {
+.mh-cfg2-seg-name {
   font-family: "Unbounded", sans-serif;
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
   text-transform: lowercase;
+  white-space: nowrap;
 }
 
-.mh-cfg2-format-sub {
+.mh-cfg2-seg-sub {
   font-family: "Familjen Grotesk", sans-serif;
   font-weight: 600;
-  font-size: 13px;
-  color: #3D1A2D;
+  font-size: 12px;
+  line-height: 1.15;
+  color: #7A3D5C;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
-.mh-cfg2-format.is-active .mh-cfg2-format-sub {
+.mh-cfg2-seg-opt.is-active .mh-cfg2-seg-sub {
   color: #FF85B3;
 }
 
@@ -1298,32 +1386,34 @@ body.mh-drawer-open {
 
 .mh-cfg2-clear {
   appearance: none;
-  border: none;
-  background: transparent;
-  padding: 3px 6px;
-  font-family: "Unbounded", sans-serif;
-  font-weight: 700;
-  font-size: 10px;
-  color: #B81458;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  text-transform: lowercase;
-  cursor: pointer;
-}
-
-.mh-cfg2-top-ico {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: #E82E6F;
-  flex-shrink: 0;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: #FFF4F8;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 700;
+  font-size: 9.5px;
+  line-height: 1.1;
+  color: #B81458;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
-.mh-cfg2-top-chip.is-active .mh-cfg2-top-ico {
-  color: #7CE8B2;
+.mh-cfg2-clear:hover {
+  background: #FFE8F1;
+  transform: translateY(-1px);
+}
+
+.mh-cfg2-clear:active {
+  transform: scale(0.96);
 }
 
 .mh-cfg2-top-price {
+  margin-left: 7px;
   font-size: 10.5px;
   font-weight: 700;
   padding: 3px 7px;
@@ -1404,8 +1494,17 @@ body.mh-drawer-open {
 @media (prefers-reduced-motion: reduce) {
   .mh-cfg2-chip,
   .mh-cfg2-top-chip,
-  .mh-cfg2-format {
+  .mh-cfg2-seg-opt,
+  .mh-cfg2-clear,
+  .mh-cfg2-check,
+  .mh-cfg2-check path {
     transition: none !important;
+  }
+
+  .mh-cfg2-chip,
+  .mh-cfg2-top-chip,
+  .mh-cfg2-seg-opt,
+  .mh-cfg2-clear {
     transform: none !important;
   }
 }
@@ -1438,15 +1537,41 @@ body.mh-drawer-open {
     min-height: 38px;
     padding: 7px 12px;
     font-size: 11px;
-    gap: 6px;
   }
 
-  .mh-cfg2-formats {
-    gap: 8px;
+  .mh-cfg2-swatch {
+    margin-right: 6px;
   }
 
-  .mh-cfg2-format {
-    padding: 10px 12px;
+  .mh-cfg2-top-price {
+    margin-left: 6px;
+  }
+
+  .mh-cfg2-chip.is-active .mh-cfg2-check {
+    width: 12px;
+    margin-left: 5px;
+  }
+
+  .mh-cfg2-top-chip.is-active .mh-cfg2-check {
+    width: 12px;
+    margin-right: 5px;
+  }
+
+  .mh-cfg2-seg-thumb {
+    box-shadow: 1.5px 1.5px 0 #FF6EA8;
+  }
+
+  .mh-cfg2-seg-opt {
+    min-height: 44px;
+    padding: 7px 6px;
+  }
+
+  .mh-cfg2-seg-name {
+    font-size: 11px;
+  }
+
+  .mh-cfg2-seg-sub {
+    font-size: 11px;
   }
 
   .mh-cfg2-foot {
@@ -1459,5 +1584,1390 @@ body.mh-drawer-open {
 
   .mh-cfg2-cta-wrap {
     flex: 1 1 100%;
+  }
+}
+
+/* ==========================================================================
+   Milk House Lomé — #7 Pile de promos (Specials Stack)
+   PC (>= 1200px)     : Card Stack Reveal (pile dépliable au survol / clic / clavier)
+   Mobile & tablette  : Swipe Card Stack (drag, clavier, boucle)
+   ========================================================================== */
+
+/* Avant le montage JS : ne jamais montrer l'ancien rendu Framer de la section
+   (flash visible au refresh). La pile n'apparaît que lorsque
+   milkhouse-promos.js ajoute la classe .mh-promos au conteneur. */
+#main [data-framer-name="Specials Stack"]:not(.mh-promos) {
+  display: none !important;
+}
+
+#main .mh-promos {
+  --mh-p-ink: #2A1220;
+  --mh-p-cream: #FFF4F8;
+  --mh-p-pink: #FF6EA8;
+  --mh-p-mint: #7CE8B2;
+  --mh-p-butter: #FFE8F1;
+  --mh-p-bean: #3D1A2D;
+}
+
+/* ----------------------------- PC : Card Stack Reveal ----------------------------- */
+@media (min-width: 1200px) {
+  #main .mh-promos {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 440px;
+    margin: 0 !important;
+    padding: 0 !important;
+    perspective: 500px;
+    transform-style: preserve-3d;
+    isolation: isolate;
+    transition: height 0.5s cubic-bezier(0.22, 0.8, 0.2, 1) !important;
+  }
+
+  #main .mh-promos.is-static {
+    transition: none !important;
+  }
+
+  #main .mh-promos .framer-aa2uun {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 112px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 14px 18px !important;
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "photo title line"
+      "photo desc desc";
+    align-items: center !important;
+    align-content: center !important;
+    justify-items: start;
+    column-gap: 16px;
+    row-gap: 4px;
+    background: #FFFFFF !important;
+    border: 2px solid var(--mh-p-ink) !important;
+    border-radius: 20px !important;
+    box-shadow: 3px 3px 0 var(--mh-p-ink) !important;
+    overflow: hidden !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    backface-visibility: hidden;
+    transform-origin: 50% 50%;
+    will-change: transform, filter, opacity;
+    transition:
+      transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1),
+      filter 0.5s ease,
+      opacity 0.5s ease !important;
+  }
+
+  #main .mh-promos.is-static .framer-aa2uun {
+    transition: none !important;
+  }
+
+  #main .mh-promos .framer-aa2uun:focus-visible {
+    outline: 3px solid var(--mh-p-pink);
+    outline-offset: 4px;
+  }
+
+  /* Photo = vignette carrée à gauche (Photo est enfant direct après hydratation,
+     encore emballée dans .ssr-variant avant) */
+  #main .mh-promos .framer-aa2uun > .ssr-variant,
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Photo"] {
+    grid-area: photo;
+    position: relative !important;
+    width: 72px !important;
+    height: 72px !important;
+    align-self: center;
+    border: 2px solid var(--mh-p-ink);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--mh-p-butter);
+    z-index: 1;
+  }
+
+  #main .mh-promos .framer-aa2uun > .ssr-variant {
+    display: block !important;
+  }
+
+  #main .mh-promos .framer-aa2uun > .ssr-variant > [data-framer-name="Photo"],
+  #main .mh-promos .framer-aa2uun [data-framer-background-image-wrapper] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: inherit;
+  }
+
+  #main .mh-promos .framer-aa2uun img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    pointer-events: none;
+  }
+
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Shade"] {
+    display: none !important;
+  }
+
+  /* Pastille prix / tag */
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Line"] {
+    grid-area: line;
+    justify-self: end;
+    align-self: center;
+    position: relative !important;
+    z-index: 2 !important;
+    margin: 0 !important;
+    padding: 6px 12px !important;
+    background: var(--mh-p-pink) !important;
+    border-radius: 999px !important;
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--mh-p-ink);
+  }
+
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Line"] p {
+    margin: 0 !important;
+    font-family: "Unbounded", "Unbounded Placeholder", sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: var(--mh-p-ink) !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Titre */
+  #main .mh-promos .framer-aa2uun .framer-1gsrdw7 {
+    grid-area: title;
+    align-self: end;
+    justify-self: start;
+    position: relative !important;
+    z-index: 2;
+    width: auto !important;
+    max-width: 100%;
+    min-width: 0;
+    text-align: left !important;
+  }
+
+  #main .mh-promos .framer-aa2uun .framer-1gsrdw7 h2 {
+    margin: 0 !important;
+    font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif !important;
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--mh-p-ink) !important;
+    text-align: left !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Description */
+  #main .mh-promos .framer-aa2uun .framer-uhxlio {
+    grid-area: desc;
+    align-self: start;
+    justify-self: stretch;
+    position: relative !important;
+    z-index: 2;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #main .mh-promos .framer-aa2uun .framer-uhxlio p {
+    margin: 0 !important;
+    font-family: "Familjen Grotesk", "Familjen Grotesk Placeholder", sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.32 !important;
+    letter-spacing: 0 !important;
+    color: rgba(42, 18, 32, 0.78) !important;
+    text-align: left !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Barre d'action sous la pile */
+  #main .mh-promos .mh-promos-ui {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 300;
+    transform: translateZ(0);
+  }
+
+  #main .mh-promos .mh-promos-hint {
+    font-family: "Familjen Grotesk", "Familjen Grotesk Placeholder", sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(42, 18, 32, 0.72);
+    padding-left: 4px;
+  }
+
+  #main .mh-promos .mh-promos-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    margin: 0;
+    border: 2px solid var(--mh-p-ink);
+    border-radius: 999px;
+    background: var(--mh-p-pink);
+    color: var(--mh-p-ink);
+    font-family: "Unbounded", "Unbounded Placeholder", sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: lowercase;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--mh-p-ink);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      background-color 0.18s ease;
+  }
+
+  #main .mh-promos .mh-promos-toggle:hover {
+    background: var(--mh-p-cream);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--mh-p-ink);
+  }
+
+  #main .mh-promos .mh-promos-toggle:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--mh-p-ink);
+  }
+
+  #main .mh-promos .mh-promos-toggle:focus-visible {
+    outline: 3px solid var(--mh-p-mint);
+    outline-offset: 3px;
+  }
+
+  #main .mh-promos .mh-promos-chevron {
+    display: block;
+    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+
+  #main .mh-promos .mh-promos-toggle[aria-expanded="true"] .mh-promos-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+/* ----------------------------- Mobile & tablette : Swipe Card Stack ----------------------------- */
+@media (max-width: 1199.98px) {
+  #main .mh-promos {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 552px;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    perspective: none !important;
+  }
+
+  #main .mh-promos .mh-promos-ui {
+    display: none !important;
+  }
+
+  #main .mh-promos .framer-aa2uun {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    margin: 0 auto !important;
+    width: min(100%, 400px) !important;
+    max-width: 400px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 5;
+    padding: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    background: var(--mh-p-ink) !important;
+    border: 2.5px solid var(--mh-p-ink) !important;
+    border-radius: 28px !important;
+    box-shadow: 6px 6px 0 var(--mh-p-ink) !important;
+    overflow: hidden !important;
+    text-decoration: none !important;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: grab;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+
+  #main .mh-promos .framer-aa2uun.is-dragging {
+    cursor: grabbing;
+  }
+
+  #main .mh-promos .framer-aa2uun:focus-visible {
+    outline: 3px solid var(--mh-p-mint);
+    outline-offset: 4px;
+  }
+
+  /* Photo plein cadre */
+  #main .mh-promos .framer-aa2uun > .ssr-variant,
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Photo"] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 25px;
+    overflow: hidden;
+    background: var(--mh-p-bean);
+    z-index: 0;
+  }
+
+  #main .mh-promos .framer-aa2uun > .ssr-variant {
+    display: block !important;
+  }
+
+  #main .mh-promos .framer-aa2uun > .ssr-variant > [data-framer-name="Photo"] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  #main .mh-promos .framer-aa2uun img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    pointer-events: none;
+  }
+
+  /* Voile bas pour la lisibilité du titre et de la description */
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Shade"] {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(27, 10, 20, 0.08) 0%,
+      rgba(27, 10, 20, 0.12) 36%,
+      rgba(27, 10, 20, 0.72) 72%,
+      #1B0A14 100%
+    ) !important;
+    pointer-events: none;
+  }
+
+  /* Pastille prix / tag en haut à gauche */
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Line"] {
+    position: absolute !important;
+    top: 20px;
+    left: 20px;
+    z-index: 3 !important;
+    margin: 0 !important;
+    padding: 8px 14px !important;
+    background: var(--mh-p-pink) !important;
+    border-radius: 999px !important;
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--mh-p-ink);
+  }
+
+  #main .mh-promos .framer-aa2uun > [data-framer-name="Line"] p {
+    margin: 0 !important;
+    font-family: "Unbounded", "Unbounded Placeholder", sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: var(--mh-p-ink) !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Titre */
+  #main .mh-promos .framer-aa2uun .framer-1gsrdw7 {
+    position: relative !important;
+    z-index: 2;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    text-align: left !important;
+  }
+
+  #main .mh-promos .framer-aa2uun .framer-1gsrdw7 h2 {
+    margin: 0 !important;
+    font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif !important;
+    font-size: 40px !important;
+    font-weight: 400 !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--mh-p-pink) !important;
+    text-align: left !important;
+    text-shadow: 0 2px 0 rgba(27, 10, 20, 0.4);
+  }
+
+  /* Description */
+  #main .mh-promos .framer-aa2uun .framer-uhxlio {
+    position: relative !important;
+    z-index: 2;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #main .mh-promos .framer-aa2uun .framer-uhxlio p {
+    margin: 0 !important;
+    font-family: "Familjen Grotesk", "Familjen Grotesk Placeholder", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.36 !important;
+    letter-spacing: 0 !important;
+    color: var(--mh-p-cream) !important;
+    text-align: left !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+}
+
+/* ----------------------------- Mouvement réduit ----------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-promos,
+  #main .mh-promos .framer-aa2uun,
+  #main .mh-promos .mh-promos-toggle,
+  #main .mh-promos .mh-promos-chevron {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Milk House Lomé — #13 Galerie Instagram mobile (carrousel + lightbox)
+   Mobile & tablette (< 1200px) uniquement : l'éventail Framer devient un
+   carrousel horizontal à snap, tap sur une photo = lightbox plein écran.
+   Desktop : éventail d'origine inchangé. (Patterns Marketplace
+   « CMS Scroll Gallery » + « CMS Gallery Lightbox », DA du clone conservée.)
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  /* Avant montage JS : ne jamais montrer l'ancien éventail au refresh. */
+  #main section[data-framer-name="Instagram"]:not(.mh-gallery) {
+    display: none !important;
+  }
+
+  #main .mh-gallery [data-framer-name="Inner"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #main .mh-gallery [data-framer-name="Fan Stage"] {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding: 10px 22px 20px;
+    scrollbar-width: none;
+  }
+
+  #main .mh-gallery [data-framer-name="Fan Stage"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  #main .mh-gallery [data-framer-name="Photo Card"],
+  #main .mh-gallery [data-framer-name="Front Card"] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    flex: 0 0 min(78%, 340px);
+    width: min(78%, 340px) !important;
+    height: auto !important;
+    aspect-ratio: 3 / 4;
+    transform: none !important;
+    scroll-snap-align: center;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #main .mh-gallery [data-framer-name="Photo Card"]:focus-visible,
+  #main .mh-gallery [data-framer-name="Front Card"]:focus-visible {
+    outline: 3px solid #FF6EA8;
+    outline-offset: 3px;
+  }
+}
+
+/* Lightbox plein écran (mobile) */
+.mh-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: rgba(42, 18, 32, 0.94);
+  padding: 56px 14px 20px;
+}
+
+.mh-lightbox[hidden] {
+  display: none !important;
+}
+
+.mh-lightbox-figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+}
+
+.mh-lightbox-figure img {
+  display: block;
+  max-width: 94vw;
+  max-height: 84dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  border: 2px solid #FFF4F8;
+}
+
+.mh-lightbox-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: #FFFFFF;
+  color: #2A1220;
+  box-shadow: 3px 3px 0 #2A1220;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mh-lightbox-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #2A1220;
+}
+
+.mh-lightbox-btn:focus-visible {
+  outline: 3px solid #FF6EA8;
+  outline-offset: 3px;
+}
+
+.mh-lightbox-close {
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: 12px;
+}
+
+.mh-lightbox-prev {
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mh-lightbox-prev:active {
+  transform: translateY(-50%) translateX(2px);
+}
+
+.mh-lightbox-next {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mh-lightbox-next:active {
+  transform: translateY(-50%) translateX(-2px);
+}
+
+/* ==========================================================================
+   Milk House Lomé — #14 Avis clients : Pinboard (PC) + pile de cartes (mobile)
+   PC (>= 1200px)     : notes punaisées déplaçables (adapté de
+                        « Testimonial Pinboard »).
+   Mobile & tablette  : pile de cartes feuilletable (adapté de
+                        « Testimonial Card Pro »).
+   ========================================================================== */
+
+/* Avant montage JS : ne jamais montrer l'ancien empilement au refresh. */
+#main section[data-framer-name="Reviews"]:not(.mh-reviews) {
+  display: none !important;
+}
+
+#main .mh-reviews {
+  --mh-r-ink: #2A1220;
+  --mh-r-pink: #FF6EA8;
+}
+
+#main .mh-reviews [data-framer-name="Bubbles"] {
+  position: relative;
+}
+
+#main .mh-reviews [data-framer-name="Left Bubbles"],
+#main .mh-reviews [data-framer-name="Right Bubbles"] {
+  display: contents !important;
+}
+
+/* Punaise des notes (PC, visible aussi sous les cartes de la pile au repos) */
+#main .mh-reviews--pin [data-framer-name="Bubble"]::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 42%),
+    var(--mh-pin, #FF3B30);
+  box-shadow: 0 3px 6px rgba(42, 18, 32, 0.35), inset 0 -3px 5px rgba(42, 18, 32, 0.25);
+  z-index: 5;
+  pointer-events: none;
+}
+
+@media (min-width: 1200px) {
+  #main .mh-reviews--pin [data-framer-name="Bubbles"] {
+    height: 640px;
+  }
+
+  #main .mh-reviews--pin [data-framer-name="Bubble"] {
+    position: absolute;
+    width: clamp(300px, 30%, 380px);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #main .mh-reviews--pin [data-framer-name="Bubbles"].is-animating [data-framer-name="Bubble"] {
+    transition: left 0.5s cubic-bezier(.22, 1, .36, 1), top 0.5s cubic-bezier(.22, 1, .36, 1), transform 0.5s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  #main .mh-reviews--pin [data-framer-name="Bubble"].is-dragging {
+    cursor: grabbing;
+  }
+}
+
+
+@media (max-width: 1199.98px) {
+  #main .mh-reviews--stack [data-framer-name="Bubbles"] {
+    height: 400px;
+  }
+
+  #main .mh-reviews--stack [data-framer-name="Bubble"] {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(84%, 340px);
+    min-height: 250px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.45s cubic-bezier(.22, 1, .36, 1), opacity 0.3s ease;
+    will-change: transform;
+  }
+
+  #main .mh-reviews--stack [data-framer-name="Bubble"][data-mh-depth="1"] {
+    background: #FFE8F1 !important;
+  }
+
+  #main .mh-reviews--stack [data-framer-name="Bubble"][data-mh-depth="2"] {
+    background: #DFF7E8 !important;
+  }
+
+  #main .mh-reviews--stack [data-framer-name="Bubble"][data-mh-depth="3"] {
+    background: #FFF3C9 !important;
+  }
+
+  #main .mh-reviews--stack [data-framer-name="Bubble"]:focus-visible {
+    outline: 3px solid #FF6EA8;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-reviews--stack [data-framer-name="Bubble"],
+  #main .mh-reviews--pin [data-framer-name="Bubbles"].is-animating [data-framer-name="Bubble"] {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- #14 couches conformes aux sources web-clonées (remplacent le stack v1) --- */
+
+/* Citation en haut, auteur en bas (les deux sources : quote puis meta). */
+#main .mh-reviews [data-framer-name="Bubble"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#main .mh-reviews [data-framer-name="Bubble"] > [data-framer-name="Who"] {
+  order: 2;
+}
+
+#main .mh-reviews [data-framer-name="Bubble"] > :not([data-framer-name="Who"]) {
+  order: 1;
+}
+
+/* Pinboard PC : panneau plus haut (2 rangées de notes 286px), outils en pill bas-droite. */
+@media (min-width: 1200px) {
+  #main .mh-reviews--pin [data-framer-name="Bubbles"] {
+    height: 720px;
+  }
+
+  #main .mh-reviews--pin [data-framer-name="Bubble"] {
+    padding-top: 36px;
+  }
+
+  #main .mh-reviews--pin [data-framer-name="Bubble"] > :not([data-framer-name="Who"]) p {
+    font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif !important;
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+    color: #1D1B16 !important;
+  }
+
+}
+
+/* Card Pro mobile : carrousel snap conforme (256x320, rayon 28, gap 16, padding 40). */
+@media (max-width: 1199.98px) {
+  #main .mh-reviews--carousel [data-framer-name="Bubbles"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 40px 8px;
+    scrollbar-width: none;
+  }
+
+  #main .mh-reviews--carousel [data-framer-name="Bubbles"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  #main .mh-reviews--carousel [data-framer-name="Bubble"] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    flex: 0 0 auto;
+    width: min(256px, 76vw);
+    height: 320px;
+    margin: 0 !important;
+    padding: 29px;
+    border-radius: 28px;
+    scroll-snap-align: center;
+    cursor: default;
+  }
+
+  #main .mh-reviews--carousel [data-framer-name="Bubble"] > :not([data-framer-name="Who"]) p {
+    font-family: "Familjen Grotesk", "Familjen Grotesk Placeholder", sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    color: #2A1220 !important;
+  }
+}
+
+/* ==========================================================================
+   Milk House Lomé — #15 Équipe : Lanyard (PC) + Aisol Lineup (mobile)
+   Web-clone des previews Marketplace (sources RECON/lanyard-src et
+   RECON/aisol-src) : badges suspendus physiques sur PC, file de cartes
+   avec chips départements sur mobile. DA Milk House conservée.
+   ========================================================================== */
+
+/* Avant montage JS : ne jamais montrer l'ancien défilement au refresh. */
+#main section[data-framer-name="Crew"]:not(.mh-crew) {
+  display: none !important;
+}
+
+#main .mh-crew [data-framer-name="Crew Ticker"] {
+  display: none !important;
+}
+
+/* Framer réinjecte ses doublons ticker dans le stage quand la section
+   devient visible : ce sont des enfants directs sans badge ni data-on,
+   on ne les affiche jamais (les membres sont en badge ou ont data-on). */
+#main .mh-crew--lanyard [data-framer-name="Crew List"] > [data-framer-name="Crew Card"] {
+  display: none !important;
+}
+
+#main .mh-crew--lineup [data-framer-name="Crew List"] > [data-framer-name="Crew Card"]:not([data-on]) {
+  display: none !important;
+}
+
+#main .mh-crew [data-framer-name="Crew List"] {
+  position: relative;
+  width: 100%;
+  flex: none;
+}
+
+/* Citation masquée sur les cartes (visible dans le détail / au dos du badge). */
+#main .mh-crew--lanyard [data-framer-name="Crew Card"] > div:not([data-framer-name]),
+#main .mh-crew--lineup [data-framer-name="Crew Card"] > div:not([data-framer-name]) {
+  display: none !important;
+}
+
+/* ---------- PC : Lanyard (badges suspendus) ---------- */
+@media (min-width: 1200px) {
+  #main .mh-crew--lanyard [data-framer-name="Crew List"] {
+    overflow: visible;
+  }
+
+  #main .mh-lanyard-item {
+    position: absolute;
+    top: 18px;
+    transform-origin: 50% 0;
+    perspective: 900px;
+    transition: opacity 0.4s ease;
+  }
+
+  #main .mh-lanyard-strap {
+    width: 14px;
+    margin: 0 auto;
+    border-left: 2px solid #2A1220;
+    border-right: 2px solid #2A1220;
+    background: repeating-linear-gradient(180deg, #FF6EA8 0 10px, #FF8FBE 10px 20px);
+    transform-origin: 50% 0;
+  }
+
+  #main .mh-lanyard-clip {
+    width: 24px;
+    height: 16px;
+    margin: -2px auto 0;
+    position: relative;
+    z-index: 6;
+    background: linear-gradient(180deg, #E8E8E8, #9A9A9A);
+    border: 2px solid #2A1220;
+    border-radius: 5px;
+  }
+
+  #main .mh-lanyard-badge {
+    position: relative;
+    margin: 4px auto 0;
+    transform-style: preserve-3d;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  #main .mh-lanyard-badge.is-dragging,
+  #main .mh-lanyard-front.is-dragging {
+    cursor: grabbing;
+  }
+
+  #main .mh-lanyard-front {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: 2px solid #2A1220;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 5px 6px 0 #2A1220;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Pastille nom : bas du badge, contenue dans la carte (à gauche du bouton flip). */
+  #main .mh-crew--lanyard [data-framer-name="Name Tag"] {
+    position: absolute;
+    left: 10px;
+    right: auto;
+    bottom: 10px;
+    width: fit-content;
+    max-width: calc(100% - 64px);
+    min-width: 0;
+    flex: 0 1 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 244, 248, 0.92);
+    color: #2A1220;
+    z-index: 3;
+  }
+
+  #main .mh-crew--lanyard [data-framer-name="Name Tag"] > div {
+    flex: none;
+    min-width: 0;
+  }
+
+  /* Rôle masqué sur la face avant : illisible tronqué à 122px, il est au dos du badge. */
+  #main .mh-crew--lanyard [data-framer-name="Name Tag"] > div:nth-of-type(2) {
+    display: none;
+  }
+
+  #main .mh-crew--lanyard [data-framer-name="Name Tag"] p {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #main .mh-lanyard-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #FFF4F8;
+    border: 2px solid #2A1220;
+    border-radius: 18px;
+    box-shadow: 5px 6px 0 #2A1220;
+    padding: 40px 18px 52px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #1D1B16;
+    text-align: left;
+  }
+
+  #main .mh-lanyard-back::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    width: 26%;
+    height: 10px;
+    border-radius: 999px;
+    background: #2A1220;
+    opacity: 0.25;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+
+  #main .mh-lanyard-back-quote {
+    margin: 0;
+    font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif;
+    font-size: 19px;
+    line-height: 1.3;
+    flex: 1 1 auto;
+  }
+
+  #main .mh-lanyard-back-name {
+    margin: 10px 0 0;
+    font-family: "Familjen Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  #main .mh-lanyard-back-role {
+    margin: 2px 0 0;
+    font-family: "Familjen Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(29, 27, 22, 0.62);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  #main .mh-lanyard-flip {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 2px solid #2A1220;
+    background: #FFFFFF;
+    color: #2A1220;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 7;
+    box-shadow: 2px 2px 0 #2A1220;
+  }
+
+  #main .mh-lanyard-flip:focus-visible {
+    outline: 3px solid #FF6EA8;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Mobile : Aisol Lineup (chips + file + détail) ---------- */
+#main .mh-lineup-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 16px 14px;
+}
+
+#main .mh-lineup-chip {
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: #FFF4F8;
+  color: #2A1220;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#main .mh-lineup-chip[aria-pressed="true"] {
+  background: #2A1220;
+  color: #FFF4F8;
+}
+
+#main .mh-lineup-chip[aria-pressed="true"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #FF6EA8;
+  flex: none;
+}
+
+#main .mh-lineup-n {
+  opacity: 0.65;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#main .mh-lineup-chip[aria-pressed="true"] .mh-lineup-n {
+  opacity: 0.72;
+}
+
+@media (max-width: 1199.98px) {
+  #main .mh-crew--lineup [data-framer-name="Crew List"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding: 32px 16px 40px;
+    gap: 0;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"] {
+    position: relative !important;
+    flex: 0 0 auto;
+    width: 72px;
+    height: 272px;
+    margin: 0 0 0 -18px !important;
+    padding: 0 !important;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #FFF4F8;
+    color: #2A1220;
+    cursor: pointer;
+    scroll-snap-align: center;
+    box-shadow: 0 0 0 3px #2A1220, 0 16px 24px -16px rgba(0, 0, 0, 0.38);
+    transform-origin: 50% 100%;
+    transform: translateY(0) scale(0.95) !important;
+    filter: saturate(0.45);
+    transition:
+      width 0.4s cubic-bezier(.2, .7, .2, 1),
+      margin 0.4s cubic-bezier(.2, .7, .2, 1),
+      transform 0.4s cubic-bezier(.2, .7, .2, 1),
+      filter 0.4s cubic-bezier(.2, .7, .2, 1),
+      opacity 0.4s cubic-bezier(.2, .7, .2, 1),
+      box-shadow 0.4s cubic-bezier(.2, .7, .2, 1),
+      visibility 0s linear 0s;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"]:first-of-type {
+    margin-left: 0 !important;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"][data-on="f"] {
+    width: 211px;
+    transform: translateY(-16px) scale(1) !important;
+    filter: saturate(1);
+    box-shadow: 0 0 0 3px #2A1220, 0 24px 32px -18px rgba(0, 0, 0, 0.42);
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"][data-on="o"] {
+    width: 0 !important;
+    margin-left: 0 !important;
+    transform: translateY(12px) scale(0.9) !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      width 0.4s cubic-bezier(.4, 0, .6, 1),
+      margin 0.4s cubic-bezier(.4, 0, .6, 1),
+      transform 0.4s cubic-bezier(.4, 0, .6, 1),
+      filter 0.4s cubic-bezier(.4, 0, .6, 1),
+      opacity 0.4s cubic-bezier(.4, 0, .6, 1),
+      box-shadow 0.4s cubic-bezier(.4, 0, .6, 1),
+      visibility 0s linear 0.4s;
+  }
+
+  /* Name Tag en pill bas de carte (source : .tl-tag). */
+  #main .mh-crew--lineup [data-framer-name="Name Tag"] {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 244, 248, 0.92);
+    color: #2A1220;
+    text-align: center;
+    z-index: 3;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Name Tag"] p {
+    margin: 0;
+    font-family: "Familjen Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"][data-on="b"] [data-framer-name="Name Tag"] > div:nth-of-type(2) {
+    display: none;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"]:focus-visible {
+    outline: 2px solid #FFF4F8;
+    outline-offset: 3px;
+  }
+
+  #main .mh-lineup-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 640px;
+    margin: -16px auto 0;
+    padding: 0 16px 26px;
+    text-align: center;
+    color: #FFF4F8;
+  }
+
+  #main .mh-lineup-detail.is-in {
+    animation: mh-lineup-in 0.4s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  @keyframes mh-lineup-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  #main .mh-lineup-name {
+    margin: 0;
+    font-family: "Unbounded", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  #main .mh-lineup-role {
+    margin: 0;
+    font-family: "Familjen Grotesk", sans-serif;
+    font-size: 14px;
+    color: #E6A8C3;
+  }
+
+  #main .mh-lineup-bio {
+    margin: 4px 0 0;
+    font-family: "Familjen Grotesk", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255, 244, 248, 0.88);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}
+
+/* Tablette dans le mode mobile : dimensions « larges » de la source. */
+@media (min-width: 761px) and (max-width: 1199.98px) {
+  #main .mh-crew--lineup [data-framer-name="Crew Card"] {
+    width: 112px;
+    height: 320px;
+    margin-left: -24px !important;
+    border-radius: 20px;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"]:first-of-type {
+    margin-left: 0 !important;
+  }
+
+  #main .mh-crew--lineup [data-framer-name="Crew Card"][data-on="f"] {
+    width: 264px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-crew--lineup [data-framer-name="Crew Card"],
+  #main .mh-lineup-detail.is-in {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Milk House Lomé — Process 4 étapes : stepper animé au scroll
+   Adapté de « Progress Steps » (Framer Marketplace, #1) : ligne de progression
+   verticale par étape qui se remplit au scroll, pastille aux couleurs de la
+   pill, étape suivante légèrement grisée tant qu'elle n'est pas atteinte.
+   ========================================================================== */
+
+#main .mh-steps-grid {
+  --mh-s-ink: #2A1220;
+  --mh-s-pink: #FF6EA8;
+}
+
+#main .mh-step {
+  position: relative !important;
+}
+
+#main .mh-step-line {
+  position: absolute;
+  left: -14px;
+  width: 4px;
+  border-radius: 999px;
+  background: rgba(42, 18, 32, 0.14);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#main .mh-step-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mh-s-pink);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+#main .mh-step-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mh-step-dot, #FF6EA8);
+  border: 2px solid var(--mh-s-ink);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#main .mh-step h3,
+#main .mh-step p.framer-styles-preset-x5tan5,
+#main .mh-step [data-framer-name="Tag"],
+#main .mh-step [data-framer-name="Tag"] > div {
+  transition: opacity 0.45s ease, filter 0.45s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+
+/* Étape pas encore atteinte : légèrement grisée (titres en grand corps, inchangés en contraste effectif) */
+#main .mh-step--todo h3 {
+  opacity: 0.55;
+}
+
+#main .mh-step--todo p.framer-styles-preset-x5tan5 {
+  opacity: 0.68;
+}
+
+#main .mh-step--todo [data-framer-name="Tag"] {
+  filter: saturate(0.45);
+}
+
+#main .mh-step--todo [data-framer-name="Tag"] > div {
+  opacity: 0.72;
+}
+
+/* Étape en cours de remplissage */
+#main .mh-step--active .mh-step-dot {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+/* Étape terminée : pastille pleine taille + pill « tamponnée » façon ardoise Milk House */
+#main .mh-step--done .mh-step-dot {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+#main .mh-step--done [data-framer-name="Tag"] {
+  transform: rotate(-2deg) scale(1.06) !important;
+  box-shadow: 3px 3px 0 var(--mh-s-ink);
+}
+
+@media (max-width: 1199.98px) {
+  #main .mh-step-line {
+    left: -9px;
+    width: 3px;
+  }
+
+  #main .mh-step-dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* ----------------------------- Mouvement réduit : stepper ----------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-steps-grid .mh-step-line,
+  #main .mh-steps-grid .mh-step-dot,
+  #main .mh-steps-grid h3,
+  #main .mh-steps-grid p.framer-styles-preset-x5tan5,
+  #main .mh-steps-grid [data-framer-name="Tag"],
+  #main .mh-steps-grid [data-framer-name="Tag"] > div {
+    transition-duration: 0.01ms !important;
   }
 }
