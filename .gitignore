@@ -7,6 +7,7 @@ RECON/
 _archive/
 .cache/
 site/_review/
+site/_shots/
 
 # Wrangler & secrets
 .wrangler/

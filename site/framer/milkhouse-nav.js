@@ -463,6 +463,50 @@
     true
   );
 
+  /* --- Logo Milk House : nav (desktop + mobile) et footer --- */
+  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026ac";
+  const syncBrandLogos = () => {
+    document.querySelectorAll('[data-framer-name="Brand"]').forEach((brand) => {
+      // Nav PC : déployée = texte seul ; repliée = le texte part et le
+      // logo prend sa place (animation gérée en CSS via .mh-nav-collapsed).
+      if (brand.closest('nav[data-framer-name="Desktop"]')) {
+        const leafPc = brand.querySelector("p");
+        if (leafPc && !leafPc.querySelector(".mh-brand-text")) {
+          const txtPc = leafPc.textContent.trim();
+          if (txtPc) {
+            leafPc.innerHTML = "";
+            const spanPc = document.createElement("span");
+            spanPc.className = "mh-brand-text";
+            spanPc.textContent = txtPc;
+            const imgPc = document.createElement("img");
+            imgPc.className = "mh-brand-logo-only";
+            imgPc.src = LOGO_SRC;
+            imgPc.alt = "";
+            leafPc.append(spanPc, imgPc);
+          }
+        }
+        return;
+      }
+      const leaf = brand.querySelector("p");
+      if (!leaf || leaf.querySelector("img.mh-brand-logo")) return;
+      leaf.innerHTML = "";
+      const img = document.createElement("img");
+      img.className = "mh-brand-logo";
+      img.src = LOGO_SRC;
+      img.alt = "";
+      leaf.appendChild(img);
+      brand.setAttribute("aria-label", "Milk House Lomé — accueil");
+    });
+    const copyright = document.querySelector('[data-framer-name="Copyright"] > div:first-child');
+    if (copyright && !copyright.querySelector("img.mh-footer-logo")) {
+      const img = document.createElement("img");
+      img.className = "mh-footer-logo";
+      img.src = LOGO_SRC;
+      img.alt = "Milk House Lomé";
+      copyright.insertBefore(img, copyright.firstChild);
+    }
+  };
+
   /* --- Mobile Sticky Bottom Commander Bar --- */
   const syncMobileStickyBar = () => {
     if (!document.body) return;
@@ -546,7 +590,11 @@
 
     const isMobile = window.innerWidth <= 809;
     const modalOpen =
-      !!document.querySelector('[role="dialog"]') || !!document.querySelector(".framer-QIFHT.framer-v-3m3g2g");
+      !!document.querySelector(".framer-QIFHT.framer-v-3m3g2g") ||
+      [...document.querySelectorAll('[role="dialog"]')].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
+      });
     document.body.classList.toggle("mh-has-sticky-bar", isMobile);
     bar.classList.toggle("mh-hidden", !isMobile || modalOpen);
 
@@ -575,6 +623,7 @@
   window.addEventListener("milkhouse:basket", syncMobileStickyBar);
   window.addEventListener("resize", syncMobileStickyBar, { passive: true });
   setInterval(() => {
+    syncBrandLogos();
     const bar = document.getElementById("mh-mobile-sticky-bar");
     if (bar || window.innerWidth <= 809) syncMobileStickyBar();
   }, 500);
@@ -585,11 +634,40 @@
       () => {
         attachNavObserver();
         syncMobileStickyBar();
+        syncBrandLogos();
       },
       { once: true }
     );
   } else {
     attachNavObserver();
     syncMobileStickyBar();
+    syncBrandLogos();
+  }
+
+  /* Nav desktop : repli au scroll descendant (logo seul à gauche),
+     redéploiement au scroll ascendant. */
+  {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScrollNav = () => {
+      const y = window.scrollY;
+      if (y < 140) document.documentElement.classList.remove("mh-nav-collapsed");
+      else if (y > lastY + 4) document.documentElement.classList.add("mh-nav-collapsed");
+      else if (y < lastY - 4) document.documentElement.classList.remove("mh-nav-collapsed");
+      lastY = y;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            onScrollNav();
+            ticking = false;
+          });
+        }
+      },
+      { passive: true }
+    );
   }
 })();

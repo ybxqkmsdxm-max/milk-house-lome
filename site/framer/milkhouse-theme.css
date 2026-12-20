@@ -2859,6 +2859,1125 @@ body.mh-drawer-open {
 }
 
 /* ==========================================================================
+   Milk House Lomé — #17 Communauté : Wire Grid Board (PC) + Sticker Board (mobile)
+   Web-clone des previews Marketplace (source réelle des bundles RECON/wireboard-src
+   et RECON/sticker-src) : tuiles épinglées sur grille cuivre en PC, stickers
+   die-cut déplaçables (peel/lift/lean/slap) en mobile. DA Milk House conservée.
+   ========================================================================== */
+
+/* Avant montage JS : ne jamais montrer l'ancien board au refresh. */
+#main section[data-framer-name="Community Board"]:not(.mh-community) {
+  display: none !important;
+}
+
+#main .mh-community--wire .mh-sticker-board,
+#main .mh-community--wire [data-framer-name="Grid"],
+#main .mh-community--stickers .mh-wire-board,
+#main .mh-community--stickers [data-framer-name="Grid"] {
+  display: none !important;
+}
+
+/* ---------- PC : Wire Grid Board (cartes accrochées par punaise) ---------- */
+@media (min-width: 1200px) {
+  #main .mh-wire-board {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    background-color: #F5F1EA;
+    background-image:
+      linear-gradient(rgba(192, 133, 82, 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(192, 133, 82, 0.5) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: 16px 16px;
+    border: 1px solid #C08552;
+    border-radius: 16px;
+  }
+
+  #main .mh-wire-wrap {
+    position: absolute;
+    width: 300px;
+    height: 384px;
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+    transition:
+      rotate 0.45s cubic-bezier(.2, 1.6, .35, 1),
+      filter 0.35s ease;
+  }
+
+  #main .mh-wire-wrap:hover {
+    rotate: -1.6deg;
+    filter: drop-shadow(0 10px 18px rgba(42, 18, 32, 0.28));
+  }
+
+  #main .mh-wire-board > div:nth-of-type(2n):hover {
+    rotate: 1.6deg;
+  }
+
+  #main .mh-wire-item {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 24px 24px;
+    text-decoration: none;
+  }
+
+  #main .mh-wire-item [data-framer-name="Latest"] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  #main .mh-wire-item [data-framer-name="Post Line"] {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  #main .mh-wire-item > div:not([data-framer-name]) {
+    margin-top: auto;
+  }
+
+  #main .mh-wire-item h2 {
+    margin: 0;
+    font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif;
+    font-size: 44px !important;
+    line-height: 1;
+  }
+
+  #main .mh-wire-pin {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #EFC08F, #C08552 55%, #8F5F33);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    z-index: 5;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Mobile : Sticker Board (die-cut déplaçables) ---------- */
+#main .mh-sticker-board {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  overflow: hidden;
+}
+
+#main .mh-sticker {
+  position: absolute;
+  display: block;
+  text-decoration: none;
+  cursor: grab;
+  touch-action: none;
+  perspective: 600px;
+  will-change: transform, left, top;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#main .mh-sticker-tilt {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+#main .mh-sticker--pill .mh-sticker-tilt {
+  border-radius: 999px;
+}
+
+#main .mh-sticker--rect .mh-sticker-tilt {
+  border-radius: 12px;
+}
+
+#main .mh-sticker--cat.mh-sticker--rect .mh-sticker-tilt {
+  border-radius: 14px;
+}
+
+#main .mh-sticker-face {
+  display: block;
+  padding: 10px 16px;
+  border: 4px solid #FFFFFF;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#main .mh-sticker--pill .mh-sticker-face {
+  border-radius: 999px;
+}
+
+#main .mh-sticker--rect .mh-sticker-face {
+  border-radius: 12px;
+}
+
+#main .mh-sticker--cat .mh-sticker-face {
+  font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  padding: 12px 24px;
+  white-space: nowrap;
+}
+
+#main .mh-sticker--cat.mh-sticker--rect .mh-sticker-face {
+  border-radius: 14px;
+}
+
+#main .mh-sticker-peel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(100% 0%, 100% 0%, 100% 0%);
+}
+
+#main .mh-sticker:focus-visible {
+  outline: 3px solid #2A1220;
+  outline-offset: 3px;
+}
+
+@media (min-width: 761px) and (max-width: 1199.98px) {
+  #main .mh-sticker-board {
+    height: 560px;
+  }
+
+  #main .mh-sticker--cat .mh-sticker-face {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-wire-wrap {
+    transition: none !important;
+  }
+
+  #main .mh-wire-wrap:hover,
+  #main .mh-wire-board > div:nth-of-type(2n):hover {
+    rotate: none;
+  }
+}
+
+/* ==========================================================================
+   Milk House Lomé — #18 Réservation : Tactile Forms (PC, pot smoothie) + Tear-Off (mobile)
+   Web-clone des previews Marketplace (sources RECON/tactile-src et RECON/tearoff-src) :
+   en PC, blender tactile qui se remplit avec la progression du formulaire ;
+   en mobile, bloc de feuilles à déchirer (110px) + créneaux. Le formulaire
+   /api/request existant est conservé intact, seuls les styles changent.
+   ========================================================================== */
+
+#main section[data-framer-name="Book"]:not(.mh-reservation) {
+  display: none !important;
+}
+
+/* Section réservation toujours visible sur la home : les glacières sont
+   sur la page en permanence, le papier sort au choix d'un compartiment. */
+
+/* Lien injecté dans l'état vide du drawer panier */
+#main .mh-cart-special-link {
+  display: inline-block;
+  margin-top: 14px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2A1220;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+#main .mh-cart-special-link:hover {
+  color: #B81458;
+}
+
+/* Tear-off retiré de l'expérience : le smoothie tactile sert en desktop ET mobile. */
+#main .mh-reservation .mh-tear {
+  display: none !important;
+}
+
+#main .mh-book-row {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+#main .mh-book-row form {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Carte infos « une envie de… » supprimée : la section formulaire
+   (blender + champs) prend toute la largeur, en plus grand. */
+#main .mh-reservation [data-framer-name="Info Card"] {
+  display: none !important;
+}
+
+@media (min-width: 1200px) {
+  #main .mh-reservation .mh-pot-wrap {
+    flex-basis: 340px;
+    width: 340px;
+  }
+
+  #main .mh-reservation .mh-pot-pct {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  #main .mh-book-row {
+    flex-direction: column;
+  }
+
+  #main .mh-reservation .mh-pot-wrap {
+    width: 230px;
+    flex-basis: 230px;
+    margin-inline: auto;
+  }
+}
+
+/* Champs tactiles (écrasent les styles inline de milkhouse-forms.js) */
+#main .mh-reservation form input,
+#main .mh-reservation form textarea {
+  border: 3px solid #2A1220 !important;
+  border-radius: 16px !important;
+  padding: 15px 18px !important;
+  font-size: 16px !important;
+  box-shadow: 0 4px 0 #2A1220;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#main .mh-reservation form input:focus,
+#main .mh-reservation form textarea:focus {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #2A1220;
+  outline: none;
+}
+
+#main .mh-reservation form button[type="button"] {
+  border-width: 3px !important;
+  padding: 11px 17px !important;
+  font-size: 12px !important;
+  box-shadow: 0 4px 0 #2A1220;
+}
+
+#main .mh-reservation form button[type="button"][aria-pressed="true"] {
+  transform: translateY(3px) rotate(-1.5deg) !important;
+  box-shadow: 0 1px 0 #2A1220;
+}
+
+#main .mh-reservation form button[type="submit"] {
+  box-shadow: 0 6px 0 #FF6EA8;
+}
+
+/* Sélecteur d'heure desktop : pills tactiles par demi-heures.
+   Le champ texte reste dans le DOM (synchronisé, envoyé tel quel),
+   masqué uniquement en mode tactile ; en mobile il reste visible
+   sous le tear-off comme retour de la sélection. */
+#main .mh-reservation form input[placeholder*="18h30"] {
+  display: none !important;
+}
+
+#main .mh-time-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#main .mh-time-pill {
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 3px solid #2A1220;
+  background: #FFFFFF;
+  color: #2A1220;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2A1220;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+#main .mh-time-pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2A1220;
+}
+
+#main .mh-time-pill[aria-pressed="true"] {
+  background: #2A1220;
+  color: #FF85B3;
+  transform: translateY(3px) rotate(-1deg);
+  box-shadow: 0 1px 0 #2A1220;
+}
+
+#main .mh-time-pill:focus-visible {
+  outline: 3px solid #2A1220;
+  outline-offset: 2px;
+}
+
+#main .mh-reservation form button[type="submit"]:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 2px 0 #FF6EA8;
+}
+
+/* ---------- PC : casiers tactiles — clone fidèle du premier objet (.tf-ph) ----------
+   DOM + CSS d'origine extraits de la preview (RECON/tactile-clone), contenus
+   adaptés ensuite (3 casiers = nos 3 types, champs réels dans le papier). */
+#main .mh-reservation--tearoff .mh-cubby-cabinet {
+  display: none !important;
+}
+
+@media (min-width: 1200px) {
+  #main .mh-reservation--tactile .mh-pot-wrap {
+    display: none !important;
+  }
+}
+
+#main .mh-cubby-cabinet {
+  position: relative;
+  width: 100%;
+}
+
+/* Le fond vert de la scène source devient transparent (carte rose du site). */
+#main .mh-cubby-cabinet .tf-ph,
+#main .mh-cubby-cabinet .ph-stage {
+  background: transparent !important;
+}
+
+#main .mh-cubby-cabinet .ph-stage {
+  min-height: 0;
+  padding: 6px 0 26px;
+}
+
+/* Une seule rangée de casiers : le papier chevauche moins pour laisser
+   les plaques laiton visibles. */
+#main .mh-reservation--tactile .ph-note {
+  margin-top: -12px;
+}
+
+/* Papier plus large sur desktop (source : 520px). */
+/* Le vrai formulaire vit dans le papier du clone en desktop (voir JS) :
+   aucune règle de masquage ici, il doit rester visible et fonctionnel. */
+
+/* Formulaire réel dans le papier : rangées façon source, champs branchés sur
+   les inputs existants (envoi /api/request inchangé). */
+#main .mh-reservation--tactile .mh-typefield-hidden {
+  display: none !important;
+}
+
+#main .mh-reservation--tactile .tf-ph form {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+#main .mh-reservation--tactile .tf-ph form span {
+  color: #8A3324 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+}
+
+#main .mh-reservation--tactile .tf-ph form input,
+#main .mh-reservation--tactile .tf-ph form textarea {
+  border: none !important;
+  border-bottom: 1px solid rgba(142, 59, 34, 0.32) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 10px 4px 8px !important;
+  font-size: 17px !important;
+}
+
+#main .mh-reservation--tactile .tf-ph form input:focus,
+#main .mh-reservation--tactile .tf-ph form textarea:focus {
+  transform: none !important;
+  box-shadow: none !important;
+  border-bottom-color: #B07A12 !important;
+}
+
+#main .mh-reservation--tactile .tf-ph form textarea {
+  background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(142, 59, 34, 0.32) 27px 28px) !important;
+  line-height: 28px;
+}
+
+#main .mh-reservation--tactile .tf-ph form button[type="submit"] {
+  background:
+    linear-gradient(100deg, rgba(255, 255, 235, 0) 35%, rgba(255, 252, 228, 0.55) 48%, rgba(255, 255, 235, 0) 60%) -160% 0 / 260% 100% no-repeat,
+    linear-gradient(#F6E3A0, #DDB862 30%, #C39A45 62%, #A57E2E) !important;
+  border: 1px solid #7C5B1D !important;
+  border-radius: 7px !important;
+  color: #4A2F08 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 226, 0.9), inset 0 -2px 0 rgba(90, 60, 10, 0.25), 0 2px 0 #6E5019, 0 7px 14px rgba(60, 38, 0, 0.32) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.16em;
+  font-weight: 800 !important;
+}
+
+#main .mh-reservation--tactile .tf-ph form button[type="submit"]:active {
+  transform: translateY(2px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 226, 0.9), 0 0 0 #6E5019, 0 3px 8px rgba(60, 38, 0, 0.32) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-cubby-cabinet .ph-bre {
+    animation: none !important;
+  }
+}
+
+/* Meuble glacière généré (SVG asset) intégré dans la copie */
+#main .mh-freezer-wrap {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#main .mh-freezer-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#main .mh-landed-paper {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Focus des compartiments SVG : pas de cadre noir natif autour du <g>,
+   halo rose seulement en navigation clavier. */
+#main .mh-freezer-cell {
+  outline: none;
+}
+
+#main .mh-freezer-cell:focus-visible .mh-freezer-lid {
+  filter: drop-shadow(0 0 7px #FF6EA8);
+}
+
+/* Nav desktop repliable au scroll : descendant = logo seul à gauche,
+   ascendant = barre complète (voir milkhouse-nav.js). */
+@media (min-width: 1200px) {
+  nav[data-framer-name="Desktop"] [data-framer-name="Bar"] {
+    width: calc(100% - 40px) !important;
+    max-width: 1385px;
+    margin: 0 20px;
+    transition: width 0.45s cubic-bezier(.3, .7, .3, 1);
+  }
+
+  nav[data-framer-name="Desktop"] [data-framer-name="Links"],
+  nav[data-framer-name="Desktop"] [data-framer-name="Actions"] {
+    overflow: hidden;
+    transition:
+      width 0.45s cubic-bezier(.3, .7, .3, 1),
+      opacity 0.25s ease;
+  }
+
+  nav[data-framer-name="Desktop"] [data-framer-name="Links"] { width: 413px; }
+  nav[data-framer-name="Desktop"] [data-framer-name="Actions"] { width: 231px; }
+
+  html.mh-nav-collapsed nav[data-framer-name="Desktop"] [data-framer-name="Bar"] {
+    width: 100px !important;
+    justify-content: center !important;
+  }
+
+  html.mh-nav-collapsed nav[data-framer-name="Desktop"] [data-framer-name="Links"],
+  html.mh-nav-collapsed nav[data-framer-name="Desktop"] [data-framer-name="Actions"] {
+    width: 0 !important;
+    min-width: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav[data-framer-name="Desktop"] [data-framer-name="Bar"],
+  nav[data-framer-name="Desktop"] [data-framer-name="Links"],
+  nav[data-framer-name="Desktop"] [data-framer-name="Actions"],
+  nav[data-framer-name="Desktop"] .mh-brand-text,
+  nav[data-framer-name="Desktop"] .mh-brand-logo-only {
+    transition: none !important;
+  }
+}
+
+/* Papier adapté : vrais champs dans le clone, heure en pop-up (rien sur le papier). */
+#main .mh-reservation--tactile .ph-done {
+  display: none !important;
+}
+
+#main .mh-reservation--tactile .ph-head {
+  align-items: center;
+}
+
+/* Le papier sort seulement quand un compartiment est choisi (voir JS). */
+#main .mh-reservation--tactile .ph-note {
+  transition:
+    opacity 0.55s ease,
+    transform 0.65s cubic-bezier(.2, .9, .25, 1),
+    visibility 0s;
+}
+
+#main .mh-reservation--tactile .ph-note.mh-paper-hidden {
+  display: none !important;
+}
+
+#main .mh-reservation--tactile .ph-note.mh-paper-entering {
+  opacity: 0;
+  visibility: hidden;
+  transform: rotate(var(--r0)) translateY(54px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-reservation--tactile .ph-note {
+    transition: none !important;
+  }
+}
+
+/* Verrou panier : type (Livraison) et texte de commande généré figés. */
+#main .mh-cart-locked .mh-freezer-cell {
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#main .mh-cart-locked .mh-freezer-cell:not(.is-open) {
+  opacity: 0.55;
+}
+
+#main .mh-reservation--tactile .ph-brand {
+  display: block;
+  line-height: 0;
+}
+
+#main .mh-paper-logo {
+  display: block;
+  height: 92px;
+  width: auto;
+  max-width: 130px;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 3px 5px rgba(42, 18, 32, 0.28));
+}
+
+/* Logo Milk House : nav, footer, barre sticky mobile (voir milkhouse-nav.js) */
+#main .mh-brand-logo {
+  display: block;
+  width: auto;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 2px 4px rgba(42, 18, 32, 0.25));
+}
+
+#main nav[data-framer-name="Desktop"] .mh-brand-logo {
+  height: 48px;
+}
+
+/* Nav PC : déployée = texte seul ; repliée = le texte s'efface en glissant
+   et le logo (plus grand) pop à sa place. */
+#main nav[data-framer-name="Desktop"] [data-framer-name="Brand"] p {
+  display: flex;
+  align-items: center;
+}
+
+#main nav[data-framer-name="Desktop"] .mh-brand-text {
+  display: inline-block;
+  max-width: 220px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    max-width 0.45s cubic-bezier(.3, .7, .3, 1),
+    opacity 0.25s ease,
+    transform 0.35s ease;
+}
+
+#main nav[data-framer-name="Desktop"] .mh-brand-logo-only {
+  width: 0;
+  height: 54px;
+  flex: none;
+  opacity: 0;
+  transform: rotate(10deg) scale(0.4);
+  filter: drop-shadow(0 3px 6px rgba(42, 18, 32, 0.3));
+  transition:
+    width 0.45s cubic-bezier(.3, .7, .3, 1),
+    opacity 0.3s ease 0.05s,
+    transform 0.5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-text {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-logo-only {
+  width: 37px;
+  opacity: 1;
+  transform: rotate(-4deg) scale(1);
+}
+
+#main nav[data-framer-name="Phone"] .mh-brand-logo {
+  height: 40px;
+}
+
+#main [data-framer-name="Footer Bottom"] {
+  height: auto !important;
+  min-height: 48px;
+  align-items: center;
+}
+
+#main .mh-footer-logo {
+  display: inline-block;
+  height: 32px !important;
+  width: 22px !important;
+  margin-right: 12px;
+  vertical-align: middle;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 2px 4px rgba(42, 18, 32, 0.3));
+}
+
+#main .mh-reservation--tactile .mh-fields-row {
+  display: flex;
+  flex-direction: column;
+}
+
+#main .mh-heure-row {
+  display: none;
+}
+
+#main .mh-reservation--tactile .mh-heure-row {
+  display: grid;
+  position: relative;
+  z-index: 35;
+}
+
+#main .mh-reservation--tactile .ph-msg {
+  position: relative;
+  z-index: 1;
+}
+
+#main .mh-reservation--tactile .mh-timewrap-hidden {
+  display: none !important;
+}
+
+#main .mh-heure-trigger {
+  position: relative;
+  z-index: 36;
+  width: 100%;
+  min-height: 44px;
+  background: none;
+  border: none;
+  padding: 0 4px 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#main .mh-heure-pop[hidden] {
+  display: none !important;
+}
+
+#main .mh-heure-pop {
+  position: absolute;
+  left: 104px;
+  top: calc(100% - 4px);
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  min-width: 330px;
+  padding: 14px;
+  background: #FBF6EA;
+  border: 2px solid #2A1220;
+  border-radius: 14px;
+  box-shadow: 0 18px 34px rgba(42, 18, 32, 0.35);
+}
+
+#main .mh-heure-slot {
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: #FFFFFF;
+  color: #2A1220;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #2A1220;
+}
+
+#main .mh-heure-slot:hover {
+  background: #FFE8F1;
+}
+
+#main .mh-heure-slot[aria-pressed="true"] {
+  background: #2A1220;
+  color: #FF85B3;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #2A1220;
+}
+
+#main .mh-heure-trigger:focus-visible,
+#main .mh-heure-slot:focus-visible {
+  outline: 3px solid #B0563A;
+  outline-offset: 2px;
+}
+
+/* Pot smoothie (PC) */
+#main .mh-pot-wrap {
+  flex: 0 0 200px;
+  width: 200px;
+  text-align: center;
+}
+
+#main .mh-pot-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+#main .mh-pot-dial {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#main .mh-wave-slide {
+  animation: mh-wave-slide 2.2s linear infinite;
+}
+
+@keyframes mh-wave-slide {
+  to { transform: translateX(-30px); }
+}
+
+#main .mh-bubble {
+  animation: mh-rise 2.8s linear infinite;
+}
+
+#main .mh-bubble.b2 { animation-duration: 2.1s; animation-delay: 0.7s; }
+#main .mh-bubble.b3 { animation-duration: 3.4s; animation-delay: 1.3s; }
+#main .mh-bubble.b4 { animation-duration: 1.9s; animation-delay: 0.3s; }
+#main .mh-bubble.b5 { animation-duration: 2.5s; animation-delay: 1.8s; }
+
+@keyframes mh-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.85; }
+  100% { transform: translateY(-150px); opacity: 0; }
+}
+
+#main .mh-pot-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  color: #2A1220;
+}
+
+#main .mh-pot-pct {
+  font-family: "Unbounded", sans-serif;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+#main .mh-pot-label {
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Mixage à l'envoi : le bol seul vibre sur sa base fixe, vortex en plan
+   écrasé (perspective de la surface), vague amplifiée, cadran qui oscille
+   au maximum, mousse qui monte — puis retombée amortie à l'arrêt. */
+#main .mh-vortex {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-vortex {
+  opacity: 1;
+}
+
+#main .mh-vortex-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mh-spin 0.8s linear infinite;
+}
+
+@keyframes mh-spin {
+  to { transform: rotate(360deg); }
+}
+
+#main .mh-jar-shake {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-jar-shake {
+  animation: mh-jar-shake 0.12s linear infinite;
+}
+
+@keyframes mh-jar-shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(1.2px, -1px) rotate(0.5deg); }
+  50% { transform: translate(-1.4px, 0.6px) rotate(-0.6deg); }
+  75% { transform: translate(1px, 0.8px) rotate(0.35deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* La molette est pilotée par le moteur procédural (aiguille #knob line),
+   pas de rotation CSS sur le groupe .mh-pot-dial pour éviter le doublon. */
+
+#main .mh-pot-wrap.is-mixing .mh-bubble {
+  animation-duration: 0.9s;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-wave-slide {
+  animation-duration: 0.55s;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-wave {
+  animation: mh-wave-bob 0.45s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes mh-wave-bob {
+  from { transform: scaleY(0.7); }
+  to { transform: scaleY(1.7); }
+}
+
+#main .mh-pot-wrap.is-settling .mh-wave {
+  animation: mh-wave-settle 0.7s ease-out 1;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes mh-wave-settle {
+  0% { transform: scaleY(1.6); }
+  45% { transform: scaleY(0.78); }
+  70% { transform: scaleY(1.18); }
+  100% { transform: scaleY(1); }
+}
+
+#main .mh-foam {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-foam {
+  opacity: 0.9;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-pot-led {
+  animation: mh-ledblink 0.5s steps(2) infinite;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-btn-pulse rect {
+  fill: #FF6EA8;
+}
+
+#main .mh-pot-wrap.is-mixing .mh-btn-pulse text {
+  fill: #2A1220;
+}
+
+@keyframes mh-ledblink {
+  50% { opacity: 0.25; }
+}
+
+/* Tear-off (mobile) */
+#main .mh-tear {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+#main .mh-tear-binding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2A1220;
+  color: #FFF4F8;
+  border-radius: 14px 14px 0 0;
+  padding: 12px 16px;
+}
+
+#main .mh-tear-month {
+  font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif;
+  font-size: 17px;
+  text-transform: capitalize;
+}
+
+#main .mh-tear-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+#main .mh-tear-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 244, 248, 0.5);
+  background: transparent;
+  color: #FFF4F8;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+#main .mh-tear-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#main .mh-tear-stage {
+  position: relative;
+  perspective: 700px;
+}
+
+#main .mh-tear-underlay,
+#main .mh-tear-sheet {
+  padding: 18px 20px 16px;
+}
+
+#main .mh-tear-underlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+#main .mh-tear-sheet {
+  position: relative;
+  border-radius: 0 0 14px 14px;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 50% 0;
+  box-shadow: 0 14px 24px -12px rgba(42, 18, 32, 0.45);
+  /* bord déchiré en bas */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 97.5% 100%, 95% calc(100% - 7px), 92.5% 100%, 90% calc(100% - 7px), 87.5% 100%, 85% calc(100% - 7px), 82.5% 100%, 80% calc(100% - 7px), 77.5% 100%, 75% calc(100% - 7px), 72.5% 100%, 70% calc(100% - 7px), 67.5% 100%, 65% calc(100% - 7px), 62.5% 100%, 60% calc(100% - 7px), 57.5% 100%, 55% calc(100% - 7px), 52.5% 100%, 50% calc(100% - 7px), 47.5% 100%, 45% calc(100% - 7px), 42.5% 100%, 40% calc(100% - 7px), 37.5% 100%, 35% calc(100% - 7px), 32.5% 100%, 30% calc(100% - 7px), 27.5% 100%, 25% calc(100% - 7px), 22.5% 100%, 20% calc(100% - 7px), 17.5% 100%, 15% calc(100% - 7px), 12.5% 100%, 10% calc(100% - 7px), 7.5% 100%, 5% calc(100% - 7px), 2.5% 100%, 0 calc(100% - 7px));
+}
+
+#main .mh-tear-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#main .mh-tear-dayline {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+#main .mh-tear-day {
+  font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif;
+  font-size: 76px;
+  line-height: 1;
+}
+
+#main .mh-tear-monthname {
+  font-family: "Darumadrop One", "Darumadrop One Placeholder", sans-serif;
+  font-size: 24px;
+  font-style: italic;
+  text-transform: capitalize;
+}
+
+#main .mh-tear-slotslabel {
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+#main .mh-tear-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#main .mh-tear-slot {
+  flex: 1 1 30%;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 2px solid #2A1220;
+  background: transparent;
+  color: inherit;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+#main .mh-tear-sheet[data-dark="true"] .mh-tear-slot {
+  border-color: #FFF4F8;
+}
+
+#main .mh-tear-slot[aria-pressed="true"] {
+  background: #2A1220;
+  color: #FF85B3;
+  border-color: #2A1220;
+}
+
+#main .mh-tear-pullhint {
+  margin-top: 12px;
+  text-align: right;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#main .mh-tear-curlshade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(42, 18, 32, 0.35));
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main .mh-wave-slide,
+  #main .mh-bubble,
+  #main .mh-vortex-spin,
+  #main .mh-pot-wrap.is-mixing .mh-jar-shake,
+  #main .mh-pot-wrap.is-mixing .mh-wave,
+  #main .mh-pot-wrap.is-settling .mh-wave,
+  #main .mh-pot-wrap.is-mixing .mh-pot-dial,
+  #main .mh-pot-wrap.is-mixing .mh-pot-led {
+    animation: none !important;
+  }
+
+  #main .mh-reservation form input,
+  #main .mh-reservation form textarea,
+  #main .mh-reservation form button[type="button"] {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
    Milk House Lomé — Process 4 étapes : stepper animé au scroll
    Adapté de « Progress Steps » (Framer Marketplace, #1) : ligne de progression
    verticale par étape qui se remplit au scroll, pastille aux couleurs de la
