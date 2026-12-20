@@ -3391,6 +3391,8 @@ body.mh-drawer-open {
   html.mh-nav-collapsed nav[data-framer-name="Desktop"] [data-framer-name="Bar"] {
     width: 100px !important;
     justify-content: center !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
 
   html.mh-nav-collapsed nav[data-framer-name="Desktop"] [data-framer-name="Links"],
@@ -3399,6 +3401,9 @@ body.mh-drawer-open {
     min-width: 0 !important;
     opacity: 0;
     pointer-events: none;
+    /* Rétractation instantanée en replié : sinon ils débordent de la pilule
+       pendant la transition et décentrent le logo. Le fondu reste. */
+    transition: opacity 0.25s ease !important;
   }
 }
 
