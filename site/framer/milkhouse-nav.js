@@ -318,16 +318,38 @@
 
   const isDetailPage = () => /^\/(?:menu|shop)\/[^/]+\/?$/.test(location.pathname);
 
-  const navigateToMenu = () => {
-    const navMenuLink = document.querySelector(
-      'nav.framer-QIFHT a[href$="/menu"], nav.framer-QIFHT a[href="./menu"], nav.framer-QIFHT a[href="../menu"]'
-    );
-    if (navMenuLink) {
-      navMenuLink.click();
-    } else {
-      window.location.assign("/menu");
+  // « Commander » (panier vide) -> les glacières de la page d'accueil (#book).
+  const goToBook = () => {
+    const onHome = location.pathname === "/" || location.pathname === "/index.html";
+    if (onHome) {
+      const book = document.getElementById("book");
+      if (book) {
+        book.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+        return;
+      }
     }
+    window.location.assign("/#book");
   };
+
+  // Arrivée depuis une autre page via « commander » (/#book) : le routeur
+  // remet le scroll en haut quelques secondes après le chargement, on
+  // recentre sur les glacières (saut instantané) jusqu'à ce qu'il y soit.
+  if (location.hash === "#book") {
+    const scrollToBookHash = () => {
+      const book = document.getElementById("book");
+      if (!book) return;
+      const r = book.getBoundingClientRect();
+      if (r.top > window.innerHeight * 1.5 || r.top < -200) {
+        book.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    };
+    for (const delay of [700, 1600, 2800, 4200, 5800, 7600]) {
+      window.setTimeout(scrollToBookHash, delay);
+    }
+  }
 
   const extractProductCardData = (cardEl) => {
     const titleEl = cardEl.querySelector("h2, h3, h1");
@@ -440,7 +462,7 @@
         if (getBasketCount() > 0) {
           openBasketDrawer();
         } else {
-          navigateToMenu();
+          goToBook();
         }
         return;
       }
@@ -464,7 +486,7 @@
   );
 
   /* --- Logo Milk House : nav (desktop + mobile) et footer --- */
-  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026af";
+  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026ag";
   const syncBrandLogos = () => {
     document.querySelectorAll('[data-framer-name="Brand"]').forEach((brand) => {
       // Nav PC : déployée = texte seul ; repliée = le texte part et le
@@ -577,7 +599,7 @@
         if (getBasketCount() > 0) {
           openBasketDrawer();
         } else {
-          navigateToMenu();
+          goToBook();
         }
       });
 
