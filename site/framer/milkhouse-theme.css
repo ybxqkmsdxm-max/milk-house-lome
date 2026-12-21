@@ -3310,6 +3310,20 @@ body.mh-drawer-open {
   border-bottom-color: #B07A12 !important;
 }
 
+/* Pas de boîte carrée autour des champs du papier au focus :
+   seul le soulignement doré de la ligne (clone) signale le focus. */
+#main .mh-reservation--tactile .tf-ph form input:focus,
+#main .mh-reservation--tactile .tf-ph form textarea:focus,
+#main .mh-reservation--tactile .tf-ph form input:focus-visible,
+#main .mh-reservation--tactile .tf-ph form textarea:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  border-top-color: transparent !important;
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+  box-shadow: none !important;
+}
+
 #main .mh-reservation--tactile .tf-ph form textarea {
   background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(142, 59, 34, 0.32) 27px 28px) !important;
   line-height: 28px;
