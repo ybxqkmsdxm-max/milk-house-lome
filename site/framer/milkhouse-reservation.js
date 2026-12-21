@@ -1350,7 +1350,34 @@
       }
       if (deptEl) deptEl.value = CUB_NAMES[i] || "";
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026ae")
+    /* Clic direct sur Commande express / Livraison, avant toute sélection et
+       sans être passé par le panier : panier vide -> menu, panier plein ->
+       ouverture directe du panier. Réservation groupe : jamais de renvoi. */
+    function handleCellPick(i) {
+      const noteEl = cabinet.querySelector(".ph-note");
+      const paperHidden = noteEl && noteEl.classList.contains("mh-paper-hidden");
+      if (paperHidden && (i === 0 || i === 1) && !pendingNameFocus && !cartLocked) {
+        let count = 0;
+        try {
+          const c = window.__mhCartApi && window.__mhCartApi.count();
+          if (typeof c === "number") count = c;
+        } catch (_) {}
+        if (!count) {
+          try {
+            const arr = JSON.parse(localStorage.getItem("milkhouse_basket_v1") || "[]");
+            if (Array.isArray(arr)) count = arr.reduce((s, it) => s + (Number(it && it.qty) || 1), 0);
+          } catch (_) {}
+        }
+        if (count > 0) {
+          try { window.__mhCartApi && window.__mhCartApi.open(); } catch (_) {}
+        } else {
+          window.location.href = "/menu";
+        }
+        return;
+      }
+      selectCubby(i);
+    }
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026af")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1366,11 +1393,11 @@
           cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
           cell.setAttribute("aria-pressed", "false");
           cell.setAttribute("aria-label", CUB_NAMES[i] || "");
-          cell.addEventListener("click", () => selectCubby(i));
+          cell.addEventListener("click", () => handleCellPick(i));
           cell.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              selectCubby(i);
+              handleCellPick(i);
             }
           });
         });
@@ -1398,7 +1425,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ae";
+        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026af";
         logoImg.alt = "Milk House Lomé";
         brandEl.innerHTML = "";
         brandEl.appendChild(logoImg);
