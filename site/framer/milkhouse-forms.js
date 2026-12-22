@@ -328,6 +328,14 @@
               throw new Error((data && data.error) || "L'envoi a échoué, réessayez.");
             }
             showSuccess(data.reference || data.id || "", who, phone);
+            // Commande passée depuis le panier : vider le panier après envoi.
+            if (/Ma commande\s*:/i.test(details)) {
+              window.dispatchEvent(
+                new CustomEvent("milkhouse:order-sent", {
+                  detail: { reference: data.reference || data.id || "" },
+                })
+              );
+            }
           } catch (err) {
             setBusy(false);
             showError(

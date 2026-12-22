@@ -3069,11 +3069,11 @@ body.mh-drawer-open {
 }
 
 /* ==========================================================================
-   Milk House Lomé — #18 Réservation : Tactile Forms (PC, pot smoothie) + Tear-Off (mobile)
-   Web-clone des previews Marketplace (sources RECON/tactile-src et RECON/tearoff-src) :
-   en PC, blender tactile qui se remplit avec la progression du formulaire ;
-   en mobile, bloc de feuilles à déchirer (110px) + créneaux. Le formulaire
-   /api/request existant est conservé intact, seuls les styles changent.
+   Milk House Lomé — #18 Réservation : glacière à casiers + papier (tous écrans)
+   Web-clone de la preview Marketplace Tactile Forms (RECON/tactile-src) :
+   le meuble glacière (SVG) et sa feuille de commande sont utilisés en PC
+   comme en mobile/tablette. Le formulaire /api/request existant est conservé
+   intact, seuls les styles changent.
    ========================================================================== */
 
 #main section[data-framer-name="Book"]:not(.mh-reservation) {
@@ -3242,10 +3242,9 @@ body.mh-drawer-open {
   display: none !important;
 }
 
-@media (min-width: 1200px) {
-  #main .mh-reservation--tactile .mh-pot-wrap {
-    display: none !important;
-  }
+/* Le blender n'est plus affiché : la glacière à casiers sert partout. */
+#main .mh-reservation--tactile .mh-pot-wrap {
+  display: none !important;
 }
 
 #main .mh-cubby-cabinet {
@@ -3366,6 +3365,14 @@ body.mh-drawer-open {
   height: auto;
 }
 
+/* Plaques laiton et libellés sont dessinés au-dessus des casiers : ils
+   laissent le clic passer au compartiment situé dessous (sinon un clic au
+   centre d'un casier, sur sa plaque, ne faisait rien). */
+#main .mh-freezer-wrap svg > use[href="#blankPlate"],
+#main .mh-freezer-wrap svg > text {
+  pointer-events: none;
+}
+
 #main .mh-landed-paper {
   transform-box: fill-box;
   transform-origin: center;
@@ -3433,6 +3440,13 @@ body.mh-drawer-open {
 
 /* Papier adapté : vrais champs dans le clone, heure en pop-up (rien sur le papier). */
 #main .mh-reservation--tactile .ph-done {
+  display: none !important;
+}
+
+/* Le conteneur de succès (créé par milkhouse-forms.js) porte un display:flex
+   inline : sans cette règle, l'attribut hidden ne le masque pas et une boîte
+   blanche vide restait visible sous le bouton Envoyer. */
+#main .mh-reservation--tactile .tf-ph form [hidden] {
   display: none !important;
 }
 
@@ -3602,6 +3616,50 @@ html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-logo-only 
   cursor: pointer;
 }
 
+/* Le déclencheur et les créneaux d'heure vivent dans le formulaire : ils ne
+   doivent pas hériter du style « bouton pilule » des anciens types de
+   demande (bordure 3px, ombre noire 4px, padding 11px 17px). */
+#main .mh-reservation--tactile .tf-ph form button.mh-heure-trigger {
+  border: none !important;
+  padding: 0 4px 11px !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-size: 17px !important;
+}
+
+#main .mh-reservation--tactile .tf-ph form button.mh-heure-trigger.ph-hint {
+  color: #8F836F;
+  font-style: italic;
+}
+
+#main .mh-reservation--tactile .tf-ph form .mh-heure-slot {
+  min-height: 40px;
+  padding: 8px 10px !important;
+  border: 2px solid #2A1220 !important;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #2A1220;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 13px !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 0 #2A1220 !important;
+  transform: none;
+  cursor: pointer;
+}
+
+#main .mh-reservation--tactile .tf-ph form .mh-heure-slot:hover {
+  background: #FFE8F1;
+}
+
+#main .mh-reservation--tactile .tf-ph form .mh-heure-slot[aria-pressed="true"] {
+  background: #2A1220;
+  color: #FF85B3;
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 #2A1220 !important;
+}
+
 #main .mh-heure-pop[hidden] {
   display: none !important;
 }
@@ -3652,6 +3710,52 @@ html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-logo-only 
 #main .mh-heure-slot:focus-visible {
   outline: 3px solid #B0563A;
   outline-offset: 2px;
+}
+
+/* ---------- Mobile/tablette : glacière + papier adaptés ---------- */
+@media (max-width: 1199.98px) {
+  #main .mh-reservation .mh-cubby-cabinet {
+    width: 100%;
+  }
+
+  /* « Téléphone » tient dans la colonne des libellés (66px du clone trop
+     courts pour le mot français, il était coupé en « TÉLÉPHO… »). */
+  #main .mh-reservation--tactile .tf-ph .ph-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+
+  #main .mh-reservation--tactile .tf-ph .ph-for .ph-err {
+    left: 80px;
+  }
+
+  #main .mh-reservation--tactile .tf-ph .ph-forv,
+  #main .mh-reservation--tactile .tf-ph form button.mh-heure-trigger {
+    font-size: 16px !important;
+  }
+
+  /* La feuille sort juste sous le meuble, sans le grand vide du clone. */
+  #main .mh-reservation--tactile .ph-note {
+    margin-top: -6px;
+    width: calc(100% - 6px);
+  }
+
+  /* Le pop-up d'heure doit tenir dans la largeur du papier (sinon il est
+     rogné par l'overflow du stage du clone). */
+  #main .mh-reservation--tactile .mh-heure-pop {
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px;
+  }
+
+  #main .mh-reservation--tactile .mh-heure-slot {
+    min-height: 34px;
+    padding: 6px 2px;
+    font-size: 11px;
+  }
 }
 
 /* Pot smoothie (PC) */

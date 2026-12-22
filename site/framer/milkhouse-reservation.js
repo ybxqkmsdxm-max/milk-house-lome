@@ -1296,6 +1296,16 @@
     let cartLocked = false;
     let lockedOrderText = "";
     let orderGuardAttached = false;
+    // Le textarea « Message » grandit avec son contenu : en arrivée panier,
+    // le pré-remplissage (plusieurs lignes) doit rester entièrement lisible.
+    const fitMsgHeight = () => {
+      const inp = findInputs();
+      const ta = inp && inp.msg;
+      if (!ta || !ta.closest(".ph-msg")) return;
+      if (!ta.offsetWidth) return;
+      ta.style.height = "auto";
+      ta.style.height = `${Math.max(94, Math.min(320, ta.scrollHeight + 2))}px`;
+    };
     function revealPaper(note) {
       const el = note || cabinet.querySelector(".ph-note");
       if (!el || !el.classList.contains("mh-paper-hidden")) return;
@@ -1307,6 +1317,7 @@
         void el.offsetWidth;
         requestAnimationFrame(() => {
           el.classList.remove("mh-paper-entering");
+          fitMsgHeight();
           if (pendingNameFocus) {
             pendingNameFocus = false;
             // Arrivée via le panier : le focus nom suit la sortie du papier
@@ -1349,6 +1360,10 @@
         forValueEl.classList.remove("ph-hint");
       }
       if (deptEl) deptEl.value = CUB_NAMES[i] || "";
+      // Le champ « type » du formulaire est masqué dans le papier : on
+      // synchronise sa pastille pour que /api/request reçoive le bon type.
+      const typeBtn = form.querySelector(`button[data-val="${CUB_NAMES[i]}"]`);
+      if (typeBtn) typeBtn.click();
     }
     /* Clic direct sur Commande express / Livraison, avant toute sélection et
        sans être passé par le panier : panier vide -> menu, panier plein ->
@@ -1377,7 +1392,7 @@
       }
       selectCubby(i);
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026ag")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026ah")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1425,7 +1440,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ag";
+        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ah";
         logoImg.alt = "Milk House Lomé";
         brandEl.innerHTML = "";
         brandEl.appendChild(logoImg);
@@ -1659,7 +1674,10 @@
     row.append(potWrap, tear, form);
     row.insertBefore(cabinet, form);
 
-    const onFormEvent = () => computeFill();
+    const onFormEvent = () => {
+      fitMsgHeight();
+      computeFill();
+    };
     form.addEventListener("input", onFormEvent);
     form.addEventListener("click", onFormEvent);
     form.addEventListener("change", onFormEvent);
@@ -1780,20 +1798,15 @@
 
     let mode = "";
     const applyMode = () => {
-      const desktop = MQ_DESKTOP.matches;
-      const next = desktop ? "tactile" : "tearoff";
+      // Glacière (casiers + papier) sur tous les écrans : le blender n'est
+      // plus affiché. Le clone Tactile gère déjà son responsive (container
+      // queries < 700px / < 390px) pour la feuille de papier.
+      const next = "tactile";
       if (mode === next) return;
       mode = next;
-      section.classList.toggle("mh-reservation--tactile", desktop);
-      section.classList.toggle("mh-reservation--tearoff", !desktop);
-      // Desktop : le formulaire vit dans le papier du clone.
-      // Mobile : il revient dans la rangée (smoothie).
-      if (desktop) {
-        if (phFieldsEl && form.parentElement !== phFieldsEl) phFieldsEl.appendChild(form);
-      } else {
-        renderTear();
-        if (form.parentElement !== row) row.appendChild(form);
-      }
+      section.classList.toggle("mh-reservation--tactile", true);
+      section.classList.toggle("mh-reservation--tearoff", false);
+      if (phFieldsEl && form.parentElement !== phFieldsEl) phFieldsEl.appendChild(form);
       computeFill();
     };
     MQ_DESKTOP.addEventListener("change", applyMode);
@@ -1802,6 +1815,25 @@
     renderFill();
     // Lien externe vers le formulaire (#demande) : on révèle la section.
     if (window.location.hash === "#demande") revealSection(true);
+    // Arrivée via « valider ma commande » depuis une autre page : le panier
+    // est conservé et le drapeau sessionStorage déclenche le pont ici.
+    let cartArrival = false;
+    try {
+      cartArrival = sessionStorage.getItem("mh_cart_checkout") === "1";
+      if (cartArrival) sessionStorage.removeItem("mh_cart_checkout");
+    } catch (_) {}
+    if (cartArrival && prefillFromBasket()) {
+      revealSection(true, 1, true);
+    }
+
+    // Commande panier envoyée : on déverrouille les glacières pour une
+    // éventuelle nouvelle commande sans recharger la page.
+    const onOrderSent = () => {
+      cartLocked = false;
+      lockedOrderText = "";
+      section.classList.remove("mh-cart-locked");
+    };
+    window.addEventListener("milkhouse:order-sent", onOrderSent);
 
     return () => {
       cancelAnimationFrame(fillRaf);
@@ -1810,6 +1842,7 @@
       MQ_DESKTOP.removeEventListener("change", applyMode);
       form.removeEventListener("submit", onSubmitMix, true);
       document.removeEventListener("click", onDrawerValidate, true);
+      window.removeEventListener("milkhouse:order-sent", onOrderSent);
       if (stampTimer) window.clearInterval(stampTimer);
       window.clearInterval(specialPoll);
       form.removeEventListener("input", onFormEvent);

@@ -220,6 +220,45 @@
     window.dispatchEvent(new CustomEvent("milkhouse:basket-open"));
   };
 
+  /* Pont panier → glacières : « valider ma commande » sur une page sans
+     formulaire de réservation (menu, fiche produit, boutique…) conserve le
+     panier, renvoie à l'accueil (#book) et laisse milkhouse-reservation.js
+     pré-remplir la demande + verrouiller Livraison à l'arrivée. */
+  const BOOK_SECTION_SEL = 'section[data-framer-name="Book"]';
+  const CART_BRIDGE_FLAG = "mh_cart_checkout";
+
+  const bridgeCartToBooking = () => {
+    if (getBasketCount() <= 0) return false;
+    const onHome = location.pathname === "/" || location.pathname === "/index.html";
+    try {
+      sessionStorage.setItem(CART_BRIDGE_FLAG, "1");
+    } catch (_) {}
+    if (onHome) {
+      try { history.replaceState(null, "", "/#book"); } catch (_) {}
+      location.reload();
+    } else {
+      location.assign("/#book");
+    }
+    return true;
+  };
+
+  window.addEventListener("milkhouse:validate-cart", () => {
+    if (document.querySelector(BOOK_SECTION_SEL + ".mh-reservation")) return;
+    bridgeCartToBooking();
+  });
+
+  // Commande issue du panier envoyée : on vide le panier (sinon il reste
+  // affiché à chaque relance du navigateur).
+  window.addEventListener("milkhouse:order-sent", () => {
+    try {
+      localStorage.setItem(BASKET_KEY, "[]");
+    } catch (_) {}
+    try {
+      sessionStorage.removeItem(CART_BRIDGE_FLAG);
+    } catch (_) {}
+    window.dispatchEvent(new CustomEvent("milkhouse:basket"));
+  });
+
   const findVisibleCartTarget = () => {
     const btns = Array.from(document.querySelectorAll('button[aria-label^="Ouvrir le panier"]'));
     for (const b of btns) {
@@ -414,6 +453,22 @@
     (e) => {
       const target = e.target;
       if (!target || !target.closest) return;
+
+      // 0. « valider ma commande » du drawer panier. Sur l'accueil, le pont
+      // milkhouse-reservation.js (capture sur document) s'en charge ; ailleurs
+      // on intercepte ici avant le checkout résiduel du bundle.
+      const validateBtn = target.closest('aside[role="dialog"] button');
+      if (validateBtn && validateBtn.textContent.trim().toLowerCase() === "valider ma commande") {
+        if (document.querySelector(BOOK_SECTION_SEL + ".mh-reservation")) return;
+        if (getBasketCount() > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          bridgeCartToBooking();
+        }
+        return;
+      }
+
       if (target.closest('[role="dialog"], [data-mh-request-form="1"]')) return;
 
       // 1. Direct "commander" pill inside any Menu or Shop product card
@@ -486,7 +541,7 @@
   );
 
   /* --- Logo Milk House : nav (desktop + mobile) et footer --- */
-  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026ag";
+  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026ah";
   const syncBrandLogos = () => {
     document.querySelectorAll('[data-framer-name="Brand"]').forEach((brand) => {
       // Nav PC : déployée = texte seul ; repliée = le texte part et le
