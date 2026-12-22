@@ -1173,6 +1173,7 @@
 .tf-ph .ph-msg textarea{display:block;width:100%;height:94px;margin:0;padding:2px 4px 0;border:0;border-radius:0;outline:none;resize:none;overflow:auto;box-shadow:none;-webkit-appearance:none;appearance:none;
   font:400 17px/30px fpCourier,"Courier New",monospace;letter-spacing:normal;color:var(--ink);caret-color:#B23A26;
   background:transparent linear-gradient(rgba(142,59,34,0) 29px,rgba(142,59,34,.32) 29px) 0 2px/100% 30px local}
+.tf-ph .ph-msg textarea[readonly]{caret-color:transparent;cursor:default}
 .tf-ph .ph-msg:focus-within{box-shadow:none}
 .tf-ph .ph-err{position:absolute;right:2px;bottom:13px;font:700 14px/1 fpCourier,"Courier New",monospace;color:var(--err);white-space:nowrap;pointer-events:none;
   opacity:0;transform:translateY(3px) rotate(-1.5deg);transition:opacity .2s ease,transform .2s ease}
@@ -1345,8 +1346,8 @@
         });
       }, 550);
     }
-    function selectCubby(i) {
-      if (cartLocked) return;
+    function selectCubby(i, force) {
+      if (cartLocked && !force) return;
       selectedCubby = i;
       // Le papier ne sort que quand un type de demande est choisi.
       revealPaper();
@@ -1364,6 +1365,14 @@
       // synchronise sa pastille pour que /api/request reçoive le bon type.
       const typeBtn = form.querySelector(`button[data-val="${CUB_NAMES[i]}"]`);
       if (typeBtn) typeBtn.click();
+    }
+    function unlockOrderField() {
+      const inp = findInputs();
+      if (!inp || !inp.msg) return;
+      inp.msg.readOnly = false;
+      inp.msg.removeAttribute("aria-readonly");
+      inp.msg.classList.remove("ph-msg-locked");
+      inp.msg.removeAttribute("title");
     }
     /* Clic direct sur Commande express / Livraison, avant toute sélection et
        sans être passé par le panier : panier vide -> menu, panier plein ->
@@ -1392,7 +1401,7 @@
       }
       selectCubby(i);
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026ai")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026aj")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1440,7 +1449,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ai";
+        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026aj";
         logoImg.alt = "Milk House Lomé";
         brandEl.innerHTML = "";
         brandEl.appendChild(logoImg);
@@ -1663,6 +1672,7 @@
           doneEl.style.opacity = "";
         }
         cabinet.querySelectorAll(".ph-fields input, .ph-fields textarea").forEach((el) => { el.value = ""; });
+        unlockOrderField();
       });
     }
 
@@ -1716,41 +1726,39 @@
       section.classList.add("is-revealed");
       pendingNameFocus = true;
       section.scrollIntoView({ behavior: instant || reduced() ? "auto" : "smooth", block: "start" });
-      if (typeof cubbyIdx !== "number") return;
-      window.setTimeout(() => {
-        const cell =
-          section.querySelectorAll(".mh-freezer-cell")[cubbyIdx] ||
-          section.querySelectorAll(".ph-cub")[cubbyIdx];
-        if (cell && cell.classList.contains("mh-freezer-cell")) {
-          cell.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-        } else {
-          selectCubby(cubbyIdx);
-        }
-        if (locked) {
-          // Verrouillage APRÈS la sélection : type figé + texte de commande
-          // généré non modifiable (ajout de précision possible à la fin).
-          cartLocked = true;
-          section.classList.add("mh-cart-locked");
-          const inp = findInputs();
-          if (inp && inp.msg) {
-            lockedOrderText = inp.msg.value.trimEnd();
-            if (!orderGuardAttached && lockedOrderText) {
-              orderGuardAttached = true;
-              inp.msg.addEventListener("input", () => {
-                if (!cartLocked || !lockedOrderText) return;
-                if (!inp.msg.value.startsWith(lockedOrderText)) {
-                  const suffix =
-                    inp.msg.value.length > lockedOrderText.length
-                      ? inp.msg.value.slice(lockedOrderText.length)
-                      : "";
-                  inp.msg.value = lockedOrderText + suffix;
-                  const end = inp.msg.value.length;
-                  try { inp.msg.setSelectionRange(end, end); } catch (_) {}
-                }
-              });
-            }
+      if (locked) {
+        // Verrouillage IMMÉDIAT (avant toute interaction possible) : type figé
+        // sur Livraison + commande issue du panier strictement non modifiable.
+        cartLocked = true;
+        section.classList.add("mh-cart-locked");
+        const inp = findInputs();
+        if (inp && inp.msg) {
+          lockedOrderText = inp.msg.value.trimEnd();
+          inp.msg.readOnly = true;
+          inp.msg.setAttribute("aria-readonly", "true");
+          inp.msg.classList.add("ph-msg-locked");
+          inp.msg.title = "Commande issue du panier — non modifiable";
+          if (!orderGuardAttached && lockedOrderText) {
+            orderGuardAttached = true;
+            inp.msg.addEventListener("input", () => {
+              if (!cartLocked || !lockedOrderText) return;
+              if (!inp.msg.value.startsWith(lockedOrderText)) {
+                const suffix =
+                  inp.msg.value.length > lockedOrderText.length
+                    ? inp.msg.value.slice(lockedOrderText.length)
+                    : "";
+                inp.msg.value = lockedOrderText + suffix;
+                const end = inp.msg.value.length;
+                try { inp.msg.setSelectionRange(end, end); } catch (_) {}
+              }
+            });
           }
         }
+      }
+      if (typeof cubbyIdx !== "number") return;
+      window.setTimeout(() => {
+        // Sélection programmée : on force malgré le verrouillage immédiat.
+        selectCubby(cubbyIdx, true);
       }, 900);
     };
     const onDrawerValidate = (e) => {
@@ -1832,6 +1840,7 @@
       cartLocked = false;
       lockedOrderText = "";
       section.classList.remove("mh-cart-locked");
+      unlockOrderField();
     };
     window.addEventListener("milkhouse:order-sent", onOrderSent);
 
