@@ -1,7 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <path d="M46 6 L41 24" stroke="#7CE8B2" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M23 30 C23 20 57 20 57 30 Z" fill="#FFFFFF" stroke="#2A1220" stroke-width="3"/>
-  <circle cx="40" cy="18" r="5" fill="#E82E6F" stroke="#2A1220" stroke-width="2.5"/>
-  <path d="M25 30 H55 L49 70 A4 4 0 0 1 45 73 H35 A4 4 0 0 1 31 70 Z" fill="#FF6EA8" stroke="#2A1220" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M29 44 Q40 49 51 44" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<defs>
+  <radialGradient id="glass" cx="28%" cy="20%" r="85%">
+    <stop stop-color="#fff" stop-opacity=".42"/>
+    <stop offset=".35" stop-color="#fff" stop-opacity=".08"/>
+    <stop offset=".75" stop-color="#E82E6F" stop-opacity=".13"/>
+    <stop offset="1" stop-color="#2A1220" stop-opacity=".34"/>
+  </radialGradient>
+  <linearGradient id="cream" x2=".8" y2="1">
+    <stop stop-color="#fff"/>
+    <stop offset=".32" stop-color="#FFF4F8"/>
+    <stop offset=".7" stop-color="#FFB5D0"/>
+    <stop offset="1" stop-color="#E82E6F"/>
+  </linearGradient>
+  <linearGradient id="raspberry" x2=".8" y2="1">
+    <stop stop-color="#FF9CBD"/>
+    <stop offset=".25" stop-color="#FF6EA8"/>
+    <stop offset=".6" stop-color="#E82E6F"/>
+    <stop offset="1" stop-color="#94183F"/>
+  </linearGradient>
+  <linearGradient id="straw" x2="1">
+    <stop stop-color="#319F75"/>
+    <stop offset=".3" stop-color="#C4FFE0"/>
+    <stop offset=".65" stop-color="#7CE8B2"/>
+    <stop offset="1" stop-color="#319F75"/>
+  </linearGradient>
+  <radialGradient id="cherry" cx="30%" cy="22%" r="75%">
+    <stop stop-color="#FFB2CA"/>
+    <stop offset=".18" stop-color="#FF6EA8"/>
+    <stop offset=".55" stop-color="#E82E6F"/>
+    <stop offset="1" stop-color="#791533"/>
+  </radialGradient>
+  <linearGradient id="reflection" x2="1">
+    <stop stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".45" stop-color="#fff" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="shadow">
+    <stop stop-color="#6C1738" stop-opacity=".36"/>
+    <stop offset="1" stop-color="#6C1738" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="cupClip">
+    <path d="M36 52 Q80 56 124 52 L113 132 Q111 139 103 139 H57 Q49 139 47 132Z"/>
+  </clipPath>
+</defs>
+<ellipse cx="80" cy="145" rx="42" ry="7" fill="url(#shadow)"/>
+<ellipse cx="80" cy="143" rx="27" ry="2.5" fill="#E82E6F" opacity=".12"/>
+<g>
+  <path d="M91 62 L104 8 Q106 4 110 6 Q113 8 111 12 L98 66Z" fill="url(#straw)"/>
+  <path d="M105 8 Q107 5 110 7 L111 11 L107 13Z" fill="#E0FFEC"/>
+  <path d="M105 15 L94 59" stroke="#fff" stroke-width="2" opacity=".65"/>
+  <path d="M111 15 L100 57" stroke="#319F75" stroke-width="1" opacity=".35"/>
+</g>
+<g>
+  <path d="M41 59 Q33 48 44 42 Q39 31 52 28 Q54 17 66 23 Q74 12 82 22 Q96 12 102 28 Q117 25 116 39 Q128 47 117 60Z" fill="url(#cream)"/>
+  <path d="M46 45 Q51 37 60 39 Q57 28 68 29 Q76 20 82 31 Q91 23 97 34 Q108 29 110 42 Q117 45 113 52" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+  <path d="M52 50 Q67 43 80 49 Q96 41 111 49" fill="none" stroke="#FFB5D0" stroke-width="3" opacity=".6"/>
+  <ellipse cx="73" cy="34" rx="9" ry="4" fill="#fff" opacity=".38"/>
+</g>
+<!-- shadow cast by sauce crown on the glass -->
+<path d="M40 57 Q48 52 56 56 Q65 50 73 56 Q83 51 92 55 Q103 48 111 55 Q119 52 124 55 Q117 66 113 69 Q111 80 105 73 Q100 69 97 78 Q93 85 88 73 Q83 67 78 77 Q73 86 69 72 Q64 65 58 74 Q52 81 49 67 Q42 66 40 57Z" fill="#8D173E" opacity=".26"/>
+<path d="M38 51 Q47 44 55 49 Q64 42 72 49 Q82 43 91 48 Q103 40 111 48 Q119 44 124 52 Q117 62 113 65 Q111 75 105 69 Q100 65 97 74 Q93 80 88 69 Q83 63 78 73 Q73 81 69 68 Q64 61 58 70 Q52 76 49 63 Q40 62 38 51Z" fill="url(#raspberry)"/>
+<path d="M43 51 Q55 54 64 50 Q76 56 87 50 Q102 55 117 50" fill="none" stroke="#FFB4CE" stroke-width="2.5" opacity=".9"/>
+<path d="M51 56 Q55 60 53 67 Q52 72 55 73" fill="none" stroke="#94183F" stroke-width="1.6" opacity=".5"/>
+<path d="M96 54 Q102 59 100 68 Q98 74 102 76" fill="none" stroke="#94183F" stroke-width="1.5" opacity=".45"/>
+<g clip-path="url(#cupClip)">
+  <path d="M35 53 Q80 58 125 53 L114 140 H46Z" fill="url(#glass)"/>
+  <!-- wall thickness: lit left wall, shaded right wall -->
+  <path d="M40 58 Q38 96 47 135 L53 135 Q45 96 47 61Z" fill="#fff" opacity=".2"/>
+  <path d="M121 58 Q123 96 114 135 L108 135 Q116 96 114 61Z" fill="#52102A" opacity=".16"/>
+  <path d="M39 66 Q37 100 45 133" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/>
+  <path d="M122 62 Q124 100 115 134" fill="none" stroke="#7A173E" stroke-width="1.4" opacity=".35"/>
+  <path d="M39 72 Q80 75 121 72 L114 139 H46Z" fill="#FF6EA8" opacity=".17"/>
+  <path d="M40 80 Q80 83 119 80 L115 139 H46Z" fill="#FFF4F8" opacity=".28"/>
+  <path d="M42 85 Q80 88 118 85 L114 139 H46Z" fill="#E82E6F" opacity=".12"/>
+  <path d="M46 91 Q64 94 80 92 Q101 96 116 91" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+  <path d="M48 108 Q79 111 113 108" fill="none" stroke="#fff" stroke-width="1" opacity=".3"/>
+  <path d="M52 118 Q79 121 110 118" fill="none" stroke="#E82E6F" stroke-width="1.2" opacity=".25"/>
+  <path d="M49 65 Q47 91 52 130" stroke="#fff" stroke-width="5" opacity=".48" fill="none"/>
+  <path d="M56 72 Q54 102 58 132" stroke="#fff" stroke-width="1.5" opacity=".8" fill="none"/>
+  <path d="M108 69 Q112 95 106 132" stroke="#FFB5D0" stroke-width="3" opacity=".5" fill="none"/>
+  <path d="M65 75 Q63 91 65 102" stroke="#fff" stroke-width="1" opacity=".45" fill="none"/>
+  <ellipse cx="81" cy="137" rx="29" ry="3" fill="#FFF4F8" opacity=".35"/>
+</g>
+<path d="M36 52 Q80 58 124 52" fill="none" stroke="#fff" stroke-width="3" opacity=".95"/>
+<path d="M37 55 Q80 61 123 55" fill="none" stroke="#E82E6F" stroke-width="1.2" opacity=".32"/>
+<path d="M47 133 Q80 140 113 133" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>
+<path d="M49 137 Q80 143 111 137" fill="none" stroke="#FFB5D0" stroke-width="2" opacity=".6"/>
+<g>
+  <path d="M77 27 Q78 13 89 9 Q96 7 99 12" fill="none" stroke="#319F75" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M79 27 Q81 14 90 11" fill="none" stroke="#B8FFD8" stroke-width="1" opacity=".8"/>
+  <ellipse cx="74" cy="33" rx="9" ry="3.5" fill="#B93A66" opacity=".32"/>
+  <ellipse cx="73" cy="26" rx="10" ry="9" fill="url(#cherry)"/>
+  <ellipse cx="69" cy="22" rx="3.5" ry="2" fill="#fff" opacity=".85" transform="rotate(-30 69 22)"/>
+  <ellipse cx="78" cy="29" rx="2.2" ry="3.6" fill="#FF9DC0" opacity=".3" transform="rotate(-25 78 29)"/>
+  <ellipse cx="78" cy="30" rx="2.5" ry="4" fill="#8D173E" opacity=".25"/>
+</g>
+<g fill="#fff">
+  <ellipse cx="53" cy="83" rx="1.8" ry="3" opacity=".85"/>
+  <ellipse cx="60" cy="100" rx="1.3" ry="2.2" opacity=".7"/>
+  <ellipse cx="104" cy="89" rx="2" ry="2.8" opacity=".8"/>
+  <ellipse cx="99" cy="116" rx="1.5" ry="2.3" opacity=".75"/>
+  <ellipse cx="64" cy="125" rx="1.1" ry="1.6" opacity=".7"/>
+  <ellipse cx="110" cy="105" rx="1" ry="1.5" opacity=".8"/>
+</g>
+<g fill="#FF6EA8" opacity=".3">
+  <circle cx="55" cy="86" r="1"/>
+  <circle cx="106" cy="92" r=".8"/>
+  <circle cx="101" cy="119" r=".8"/>
+</g>
 </svg>

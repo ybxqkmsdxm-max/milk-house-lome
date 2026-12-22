@@ -1,6 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <circle cx="40" cy="27" r="15" fill="#7CE8B2" stroke="#2A1220" stroke-width="3"/>
-  <circle cx="33" cy="24" r="3" fill="#FFFFFF" opacity="0.6"/>
-  <path d="M27 38 H53 L40 73 Z" fill="#FF6EA8" stroke="#2A1220" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M32 46 L46 53 M35 56 L43 60" stroke="#2A1220" stroke-width="2.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<defs>
+  <radialGradient id="mintIce" cx="31%" cy="22%" r="78%">
+    <stop stop-color="#FFFFFF"/>
+    <stop offset=".22" stop-color="#DFFFF0"/>
+    <stop offset=".48" stop-color="#7CE8B2"/>
+    <stop offset=".78" stop-color="#42BB8A"/>
+    <stop offset="1" stop-color="#217D61"/>
+  </radialGradient>
+  <linearGradient id="waffle" x2=".8" y2="1">
+    <stop stop-color="#FFE0A7"/>
+    <stop offset=".2" stop-color="#E9B66D"/>
+    <stop offset=".48" stop-color="#C98945"/>
+    <stop offset=".75" stop-color="#A75D32"/>
+    <stop offset="1" stop-color="#65351F"/>
+  </linearGradient>
+  <linearGradient id="waffleLight" x2="1" y2="1">
+    <stop stop-color="#FFF0C7"/>
+    <stop offset=".5" stop-color="#E7AE68"/>
+    <stop offset="1" stop-color="#9A552D"/>
+  </linearGradient>
+  <radialGradient id="melt" cx="30%" cy="20%" r="80%">
+    <stop stop-color="#EDFFF6"/>
+    <stop offset=".4" stop-color="#7CE8B2"/>
+    <stop offset="1" stop-color="#329C70"/>
+  </radialGradient>
+  <radialGradient id="shadow">
+    <stop stop-color="#4B1C32" stop-opacity=".4"/>
+    <stop offset="1" stop-color="#4B1C32" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="coneClip">
+    <path d="M36 80 L124 80 L82 151 Q80 155 78 151Z"/>
+  </clipPath>
+</defs>
+<ellipse cx="81" cy="151" rx="37" ry="7" fill="url(#shadow)"/>
+<path d="M36 80 L124 80 L82 151 Q80 155 78 151Z" fill="url(#waffle)"/>
+<g clip-path="url(#coneClip)">
+  <path d="M37 80 L123 80 L82 155 L78 155Z" fill="url(#waffleLight)" opacity=".25"/>
+  <g stroke="#7D4428" stroke-width="3" opacity=".72" fill="none">
+    <path d="M28 75 L91 165 M44 69 L108 159 M62 67 L124 145 M80 65 L139 130 M99 65 L145 110 M19 96 L91 163 M34 83 L105 155 M54 78 L118 142"/>
+    <path d="M130 75 L65 165 M113 69 L48 155 M96 67 L32 145 M78 65 L17 130 M59 65 L13 110"/>
+  </g>
+  <g stroke="#FFD89A" stroke-width="1.7" opacity=".85" fill="none">
+    <path d="M29 75 L92 165 M45 69 L109 159 M63 67 L125 145 M81 65 L140 130 M100 65 L146 110 M131 75 L66 165 M114 69 L49 155 M97 67 L33 145 M79 65 L18 130"/>
+  </g>
+  <g fill="#63341F" opacity=".27">
+    <path d="M44 89 L53 102 L62 90Z"/>
+    <path d="M64 89 L73 102 L82 89Z"/>
+    <path d="M84 89 L93 102 L102 89Z"/>
+    <path d="M104 89 L113 102 L122 89Z"/>
+    <path d="M55 111 L64 124 L73 111Z"/>
+    <path d="M75 111 L84 124 L93 111Z"/>
+    <path d="M95 111 L104 124 L113 111Z"/>
+    <path d="M66 132 L75 145 L84 132Z"/>
+    <path d="M86 132 L95 145 L104 132Z"/>
+  </g>
+  <path d="M42 83 L80 151" stroke="#FFE5B5" stroke-width="4" opacity=".35"/>
+  <path d="M116 85 L82 150" stroke="#67351F" stroke-width="3" opacity=".35"/>
+</g>
+<path d="M36 80 Q80 74 124 80 Q82 88 36 80Z" fill="#C88745"/>
+<path d="M38 79 Q80 73 122 79" fill="none" stroke="#FFE4B5" stroke-width="2.5"/>
+<path d="M42 82 Q80 88 118 82" fill="none" stroke="#754126" stroke-width="1.5" opacity=".6"/>
+<!-- shadow cast by the scoop on the wafer -->
+<path d="M40 85 Q80 90 120 84 L113 101 Q80 107 48 100Z" fill="#4A2014" opacity=".28"/>
+<!-- scoop: rounded dome with a spoon ridge -->
+<path d="M30 72 C24 59 31 45 45 41 C47 27 64 19 80 24 C94 17 114 23 121 37 C135 43 139 59 131 71 C127 83 113 88 101 84 C95 91 81 93 72 86 C59 90 42 86 36 78 C32 76 31 74 30 72Z" fill="url(#mintIce)"/>
+<!-- underside shading crescent -->
+<path d="M34 74 Q48 86 68 82 Q81 90 96 82 Q114 86 130 69 Q125 86 104 89 Q80 97 56 89 Q40 85 34 74Z" fill="#1B6B52" opacity=".38"/>
+<!-- lit crest of the scoop -->
+<path d="M36 56 Q36 44 48 39 Q53 29 66 30 Q77 20 90 28 Q102 23 112 35 Q126 39 128 50" fill="none" stroke="#fff" stroke-width="3.2" opacity=".7" stroke-linecap="round"/>
+<!-- spoon ridge across the front -->
+<path d="M40 57 Q58 47 80 50 Q100 53 119 45" fill="none" stroke="#2C986C" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+<path d="M42 55 Q60 45 80 48 Q100 51 118 43" fill="none" stroke="#E8FFF3" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+<path d="M42 70 Q56 62 70 66 Q86 71 100 64 Q114 58 125 64" fill="none" stroke="#D6FFEA" stroke-width="2.2" opacity=".4" stroke-linecap="round"/>
+<ellipse cx="62" cy="38" rx="14" ry="5" fill="#fff" opacity=".26" transform="rotate(-25 62 38)"/>
+<path d="M46 46 Q51 38 59 37" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+<path d="M110 40 Q121 48 119 60" fill="none" stroke="#2C986C" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+<path d="M112 42 Q119 49 117 58" fill="none" stroke="#9FF5CF" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>
+<path d="M49 78 Q55 83 59 91 Q62 99 69 96 Q74 92 72 85 Q75 80 80 84 Q84 89 82 98 Q80 105 87 104 Q95 102 94 91 Q96 85 102 85 Q109 84 111 78" fill="url(#melt)"/>
+<path d="M58 84 Q65 90 68 95" fill="none" stroke="#E8FFF3" stroke-width="2" opacity=".7"/>
+<path d="M84 89 Q87 96 85 101" fill="none" stroke="#D0FFEA" stroke-width="1.8" opacity=".7"/>
+<ellipse cx="96" cy="88" rx="5" ry="2" fill="#fff" opacity=".35"/>
+<g fill="#fff">
+  <circle cx="45" cy="54" r="1.4" opacity=".7"/>
+  <circle cx="57" cy="29" r="1.2" opacity=".65"/>
+  <circle cx="95" cy="34" r="1.3" opacity=".8"/>
+  <circle cx="116" cy="58" r="1.4" opacity=".65"/>
+  <circle cx="103" cy="72" r="1" opacity=".7"/>
+  <circle cx="69" cy="61" r="1" opacity=".6"/>
+</g>
+<g fill="#319F75" opacity=".3">
+  <circle cx="43" cy="66" r="1"/>
+  <circle cx="73" cy="32" r="1.2"/>
+  <circle cx="106" cy="49" r=".9"/>
+  <circle cx="90" cy="73" r="1.1"/>
+</g>
+<path d="M34 70 Q43 80 54 80" fill="none" stroke="#E9FFF3" stroke-width="2" opacity=".65"/>
+<path d="M113 72 Q123 67 124 59" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+<path d="M77 148 L81 155 L85 148" fill="#67351F" opacity=".65"/>
+<path d="M79 149 L81 153" stroke="#F5C982" stroke-width="1.5" opacity=".7"/>
 </svg>

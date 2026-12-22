@@ -1,5 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <circle cx="40" cy="40" r="24" fill="#2A1220" stroke="#FF6EA8" stroke-width="3"/>
-  <circle cx="40" cy="40" r="16" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="4 4"/>
-  <circle cx="40" cy="40" r="8" fill="#FFF4F8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<defs>
+  <radialGradient id="dough" cx="32%" cy="20%" r="80%">
+    <stop stop-color="#FFF0D2"/>
+    <stop offset=".25" stop-color="#EFC18C"/>
+    <stop offset=".58" stop-color="#C98245"/>
+    <stop offset=".82" stop-color="#9D512F"/>
+    <stop offset="1" stop-color="#632C24"/>
+  </radialGradient>
+  <linearGradient id="side" x2="0" y2="1">
+    <stop stop-color="#F5D5A6"/>
+    <stop offset=".25" stop-color="#D99A5D"/>
+    <stop offset=".65" stop-color="#A65A36"/>
+    <stop offset="1" stop-color="#57251F"/>
+  </linearGradient>
+  <linearGradient id="icing" x2=".75" y2="1">
+    <stop stop-color="#FFB9D1"/>
+    <stop offset=".22" stop-color="#FF6EA8"/>
+    <stop offset=".55" stop-color="#E82E6F"/>
+    <stop offset=".82" stop-color="#C51C58"/>
+    <stop offset="1" stop-color="#811638"/>
+  </linearGradient>
+  <radialGradient id="cookie" cx="28%" cy="20%" r="80%">
+    <stop stop-color="#7A5045"/>
+    <stop offset=".35" stop-color="#452B29"/>
+    <stop offset="1" stop-color="#1B1015"/>
+  </radialGradient>
+  <linearGradient id="hole" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#150910"/>
+    <stop offset=".42" stop-color="#34131C"/>
+    <stop offset=".78" stop-color="#63291F"/>
+    <stop offset="1" stop-color="#8E4A2D"/>
+  </linearGradient>
+
+  <radialGradient id="shadow">
+    <stop stop-color="#5B1A36" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#5B1A36" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="donutClip">
+    <path d="M17 83 C17 48 45 26 81 26 C118 26 144 50 144 82 C144 117 117 140 80 140 C43 140 17 116 17 83Z"/>
+  </clipPath>
+</defs>
+<ellipse cx="81" cy="145" rx="54" ry="8" fill="url(#shadow)"/>
+<path d="M17 83 C17 48 45 26 81 26 C118 26 144 50 144 82 C144 117 117 140 80 140 C43 140 17 116 17 83Z
+M57 83 C57 68 67 59 81 59 C96 59 105 69 105 83 C105 98 95 107 81 107 C67 107 57 97 57 83Z"
+fill="url(#dough)" fill-rule="evenodd"/>
+<path d="M18 83 C17 111 42 139 80 140 C117 141 143 117 144 83 Q140 113 111 124 Q80 136 48 123 Q23 111 18 83Z" fill="url(#side)" opacity=".88"/>
+<path d="M29 108 Q48 132 80 133 Q119 134 135 106" fill="none" stroke="#F2C58F" stroke-width="3" opacity=".48"/>
+<g fill="#8E4A2D" opacity=".42">
+  <ellipse cx="32" cy="83" rx="2" ry="1.1"/>
+  <ellipse cx="43" cy="51" rx="1.8" ry="1.2"/>
+  <ellipse cx="59" cy="38" rx="1.3" ry="1"/>
+  <ellipse cx="111" cy="42" rx="2" ry="1.3"/>
+  <ellipse cx="130" cy="65" rx="1.8" ry="1.1"/>
+  <ellipse cx="126" cy="101" rx="2.1" ry="1.2"/>
+  <ellipse cx="102" cy="127" rx="1.5" ry="1"/>
+  <ellipse cx="49" cy="122" rx="2" ry="1"/>
+  <ellipse cx="25" cy="96" rx="1.2" ry="1"/>
+</g>
+<g fill="#FFF0D2" opacity=".65">
+  <circle cx="39" cy="67" r="1.1"/>
+  <circle cx="64" cy="33" r="1"/>
+  <circle cx="117" cy="54" r="1.3"/>
+  <circle cx="132" cy="85" r="1"/>
+  <circle cx="107" cy="116" r="1.2"/>
+  <circle cx="55" cy="128" r=".9"/>
+</g>
+<g clip-path="url(#donutClip)">
+  <path d="M16 76 Q21 49 44 39 Q65 22 92 30 Q121 31 139 55 Q149 72 140 88
+  Q136 98 130 89 Q126 82 122 98 Q118 111 112 100 Q107 90 101 101 Q96 112 90 101
+  Q84 91 78 99 Q71 110 66 97 Q62 86 55 95 Q49 104 45 92 Q41 81 34 89 Q27 96 24 83Z"
+  fill="url(#icing)"/>
+  <path d="M28 65 Q43 40 70 36 Q101 26 125 50" fill="none" stroke="#FFD5E4" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <path d="M38 55 Q57 40 77 41" fill="none" stroke="#fff" stroke-width="2" opacity=".72"/>
+  <path d="M109 48 Q124 55 130 68" fill="none" stroke="#FFB5D0" stroke-width="2.5" opacity=".7"/>
+  <path d="M45 79 Q61 68 78 75 Q102 65 121 76" fill="none" stroke="#B71E52" stroke-width="2" opacity=".25"/>
+  <ellipse cx="87" cy="49" rx="21" ry="5" fill="#fff" opacity=".12"/>
+</g>
+<path d="M55 82 Q56 64 70 59 Q86 54 99 63 Q107 71 107 83 Q106 100 93 108 Q79 114 67 107 Q56 100 55 82Z" fill="#8B452B" opacity=".55"/>
+<path d="M57 76 Q61 62 75 58 Q88 55 99 62" fill="none" stroke="#FBE3C0" stroke-width="2.6" opacity=".9" stroke-linecap="round"/>
+<path d="M60 86 Q62 99 74 105 Q88 111 99 104" fill="none" stroke="#5C2419" stroke-width="2.4" opacity=".65" stroke-linecap="round"/>
+<ellipse cx="81" cy="82" rx="20" ry="21" fill="url(#hole)"/>
+<ellipse cx="81" cy="82" rx="20" ry="21" fill="none" stroke="#1B0B12" stroke-width="1.2" opacity=".35"/>
+<path d="M68 94 Q76 102 88 101" fill="none" stroke="#C07A4D" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+<ellipse cx="82" cy="83" rx="13" ry="14" fill="#0F0509" opacity=".42"/>
+<g>
+  <ellipse cx="52" cy="63" rx="10" ry="5" fill="#5A0E2A" opacity=".38"/>
+  <path d="M41 57 Q42 50 48 48 Q56 47 60 53 Q62 60 55 64 Q47 66 42 62Z" fill="url(#cookie)"/>
+  <path d="M44 59 Q48 63 55 62 Q59 59 58 55 Q53 60 47 60Z" fill="#12080C" opacity=".55"/>
+  <path d="M44 53 Q48 50 54 50" fill="none" stroke="#C49A8B" stroke-width="1.3" opacity=".7" stroke-linecap="round"/>
+  <circle cx="50" cy="57" r="1.4" fill="#1A0D12"/>
+
+  <ellipse cx="82" cy="43" rx="10" ry="5" fill="#5A0E2A" opacity=".35"/>
+  <path d="M72 35 Q75 28 83 28 Q91 29 93 36 Q92 43 85 45 Q76 45 72 40Z" fill="url(#cookie)"/>
+  <path d="M74 38 Q80 43 89 40 Q91 37 89 34 Q83 39 77 38Z" fill="#12080C" opacity=".5"/>
+  <path d="M75 33 Q80 31 85 32" fill="none" stroke="#C49A8B" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>
+
+  <ellipse cx="119" cy="65" rx="10" ry="5" fill="#5A0E2A" opacity=".38"/>
+  <path d="M109 58 Q112 52 120 52 Q127 54 128 60 Q127 68 119 69 Q111 68 109 63Z" fill="url(#cookie)"/>
+  <path d="M112 62 Q117 67 124 64 Q127 61 124 59 Q118 63 113 62Z" fill="#12080C" opacity=".5"/>
+  <path d="M112 57 Q116 54 121 55" fill="none" stroke="#C49A8B" stroke-width="1.2" opacity=".6" stroke-linecap="round"/>
+
+  <ellipse cx="105" cy="100" rx="9" ry="5" fill="#5A0E2A" opacity=".35"/>
+  <path d="M96 93 Q100 86 107 87 Q114 89 114 96 Q112 103 105 104 Q97 103 96 93Z" fill="url(#cookie)"/>
+  <path d="M99 97 Q103 102 110 99 Q112 96 110 94 Q104 98 100 97Z" fill="#12080C" opacity=".5"/>
+  <path d="M99 92 Q104 89 108 91" fill="none" stroke="#C49A8B" stroke-width="1.1" opacity=".55" stroke-linecap="round"/>
+
+  <ellipse cx="55" cy="109" rx="9" ry="5" fill="#5A0E2A" opacity=".35"/>
+  <path d="M46 103 Q49 97 56 97 Q63 98 63 104 Q62 111 55 113 Q48 112 46 107Z" fill="url(#cookie)"/>
+  <path d="M49 106 Q53 110 59 108 Q61 105 59 103 Q54 107 50 106Z" fill="#12080C" opacity=".5"/>
+  <path d="M49 101 Q53 99 57 100" fill="none" stroke="#C49A8B" stroke-width="1.1" opacity=".55" stroke-linecap="round"/>
+
+  <ellipse cx="84" cy="124" rx="9" ry="4.5" fill="#5A0E2A" opacity=".32"/>
+  <path d="M75 117 Q79 111 86 112 Q93 114 92 120 Q91 127 84 128 Q76 126 75 121Z" fill="url(#cookie)"/>
+  <path d="M78 120 Q82 125 88 122 Q90 120 88 118 Q83 121 79 120Z" fill="#12080C" opacity=".5"/>
+</g>
+<g fill="#2A1220">
+  <circle cx="63" cy="53" r="1.6"/>
+  <circle cx="66" cy="57" r="1"/>
+  <circle cx="95" cy="40" r="1.4"/>
+  <circle cx="103" cy="48" r="1.2"/>
+  <circle cx="119" cy="76" r="1.5"/>
+  <circle cx="36" cy="89" r="1.1"/>
+  <circle cx="68" cy="111" r="1.2"/>
+  <circle cx="91" cy="110" r="1.4"/>
+  <circle cx="115" cy="108" r="1"/>
+  <circle cx="39" cy="75" r=".9"/>
+</g>
+<g fill="#8C5B4E" opacity=".75">
+  <circle cx="58" cy="47" r="1.2"/>
+  <circle cx="69" cy="47" r=".8"/>
+  <circle cx="105" cy="36" r="1"/>
+  <circle cx="131" cy="76" r="1.2"/>
+  <circle cx="94" cy="128" r=".9"/>
+  <circle cx="35" cy="111" r="1"/>
+</g>
+<path d="M35 69 Q43 54 55 50" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<path d="M93 36 Q108 37 117 47" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<ellipse cx="61" cy="43" rx="4" ry="1.5" fill="#fff" opacity=".35" transform="rotate(-24 61 43)"/>
 </svg>
