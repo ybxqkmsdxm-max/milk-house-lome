@@ -1587,6 +1587,153 @@ body.mh-drawer-open {
   }
 }
 
+/* --- #20b Suppléments en cartes add-on (grille 2 colonnes desktop / 1 colonne mobile) --- */
+.mh-cfg2-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mh-cfg2-top-chip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 11px;
+  min-height: 62px;
+  padding: 10px 12px 10px 13px;
+  border-radius: 16px;
+  border: 2px solid #2A1220;
+  background: #FFF4F8;
+  color: #2A1220;
+  text-align: left;
+  box-shadow: 0 0 0 transparent;
+  transform: none;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
+}
+
+.mh-cfg2-top-grid > .mh-cfg2-top-chip:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.mh-cfg2-top-chip:hover {
+  background: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 2px 3px 0 #2A1220;
+}
+
+.mh-cfg2-top-chip > span:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+
+.mh-cfg2-top-desc {
+  grid-column: 2;
+  grid-row: 2;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.22;
+  letter-spacing: 0;
+  color: #7A3D5C;
+  text-transform: none;
+}
+
+.mh-cfg2-top-chip .mh-cfg2-check {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 1;
+  justify-content: center;
+  border: 2px solid #2A1220;
+  border-radius: 8px;
+  background: #FFE8F1;
+  color: #2A1220;
+  box-shadow: inset 0 0 0 2px #FFF4F8;
+  transition: background-color 0.16s ease;
+}
+
+.mh-cfg2-top-chip .mh-cfg2-top-price {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  margin-left: 0;
+  padding: 6px 10px;
+  border: 2px solid #2A1220;
+  border-radius: 999px;
+  background: #FFE8F1;
+  color: #2A1220;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 2px 2px 0 #2A1220;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-cfg2-top-chip.is-active {
+  background: #2A1220;
+  color: #FFFFFF;
+  box-shadow: 4px 4px 0 #FF6EA8;
+  transform: translate(-1px, -1px) rotate(-0.6deg);
+}
+
+.mh-cfg2-top-chip.is-active:hover {
+  background: #2A1220;
+}
+
+.mh-cfg2-top-chip.is-active .mh-cfg2-top-desc {
+  color: #FFDCEB;
+}
+
+.mh-cfg2-top-chip.is-active .mh-cfg2-top-price {
+  background: #FF6EA8;
+  color: #2A1220;
+  box-shadow: none;
+}
+
+.mh-cfg2-top-chip.is-active .mh-cfg2-check {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 1;
+  background: #7CE8B2;
+  color: #2A1220;
+  border-color: #2A1220;
+}
+
+.mh-cfg2-top-chip.is-active .mh-cfg2-check path {
+  stroke-dashoffset: 0;
+}
+
+.mh-cfg2-top-chip.is-active:active {
+  transform: translate(-1px, -1px) rotate(-0.6deg) scale(0.97);
+}
+
+@media (max-width: 809.98px) {
+  .mh-cfg2-top-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mh-cfg2-top-chip {
+    min-height: 56px;
+    padding: 9px 10px;
+  }
+
+  .mh-cfg2-top-grid > .mh-cfg2-top-chip:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
 /* ==========================================================================
    Milk House Lomé — #7 Pile de promos (Specials Stack)
    PC (>= 1200px)     : Card Stack Reveal (pile dépliable au survol / clic / clavier)
