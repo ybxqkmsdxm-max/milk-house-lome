@@ -541,7 +541,7 @@
   );
 
   /* --- Logo Milk House : nav (desktop + mobile) et footer --- */
-  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026ao";
+  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026ap";
   const syncBrandLogos = () => {
     document.querySelectorAll('[data-framer-name="Brand"]').forEach((brand) => {
       // Nav PC : déployée = texte seul ; repliée = le texte part et le

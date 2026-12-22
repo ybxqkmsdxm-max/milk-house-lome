@@ -1501,7 +1501,7 @@
       }
       selectCubby(i);
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026ao")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026ap")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1549,7 +1549,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ao";
+        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ap";
         logoImg.alt = "Milk House Lomé";
         brandEl.replaceChildren();
         brandEl.appendChild(logoImg);

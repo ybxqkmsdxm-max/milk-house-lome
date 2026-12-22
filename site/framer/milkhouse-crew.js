@@ -1,7 +1,7 @@
 /* Milk House Lomé — #15 Équipe : Lanyard (PC) + Aisol Lineup (mobile)
  * Web-clone des previews Marketplace (source réelle des bundles) :
  *  - PC (>= 1200px)     : « Lanyard Team » — badges suspendus à un cordon,
- *    pendule physique (gravité 2600, amortissement 0.85, clamp ±1.25 rad),
+ *    pendule physique (gravité 2600, amortissement 2.4, clamp ±1.25 rad),
  *    drag élastique, poussée au passage de la souris, flip 3D au clic.
  *  - Mobile & tablette  : « Aisol Team Lineup » — chips départements avec
  *    compteurs, file de cartes (112px en attente, 264px en avant, overlap
@@ -20,7 +20,7 @@
 
   // --- Source Lanyard : constantes physiques + hash FNV des longueurs ---
   const GRAV = 2600;
-  const DAMP = 0.85;
+  const DAMP = 2.4;
   const MAX_THETA = 1.25;
   const HEADROOM = 18;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -196,7 +196,7 @@
       for (const it of lanyardItems) {
         it.item.style.transform = `rotate(${it.th}rad)`;
         it.strap.style.height = it.len * it.s + "px";
-        const tilt = clamp(-it.om * 7, -22, 22);
+        const tilt = clamp(-it.om * 4, -12, 12);
         it.badge.style.transform = `rotateY(${(it.f * 180 + tilt).toFixed(2)}deg)`;
       }
     };
@@ -214,10 +214,12 @@
           const len = Math.max(40, it.len || 120);
           if (!dragState || dragState.item !== it) {
             const breeze = !calm
-              ? 0.55 * Math.sin(t * 0.9 + i * 1.31) + 0.35 * Math.sin(t * 0.37 + i * 2.07)
+              ? 0.34 * Math.sin(t * 0.9 + i * 1.31) + 0.2 * Math.sin(t * 0.37 + i * 2.07)
               : 0;
             const acc = -(GRAV / len) * Math.sin(it.th) - DAMP * it.om + breeze;
             it.om += acc * h;
+            // Balancement d'ambiance plafonné (le drag garde toute son amplitude).
+            if (!dragState || dragState.item !== it) it.om = clamp(it.om, -1.5, 1.5);
             it.th = clamp(it.th + it.om * h, -MAX_THETA, MAX_THETA);
           }
           // Ressort du flip : raideur 170, amortissement 2*sqrt(170)*0.72.
@@ -276,12 +278,12 @@
         const now = performance.now();
         // vélocité approximée par les événements successifs
         const vx = (e.movementX || 0) / 16;
-        if (Math.abs(vx) > 0.05) {
+        if (Math.abs(vx) > 0.08) {
           for (const it of lanyardItems) {
             const r = it.badge.getBoundingClientRect();
             if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
               const len = Math.max(40, it.len || 120);
-              it.om = clamp(it.om + vx * 0.9 * (150 / len), -6, 6);
+              it.om = clamp(it.om + vx * 0.12 * (150 / len), -0.8, 0.8);
             }
           }
         }
@@ -313,7 +315,7 @@
       it.member.card.classList.remove("is-dragging");
       dragState = null;
       if (wasMoved) {
-        it.om = clamp(it.om, -9, 9);
+        it.om = clamp(it.om, -2.5, 2.5);
       } else if (e.type === "pointerup") {
         it.fTarget = it.fTarget ? 0 : 1;
       }
