@@ -33,7 +33,7 @@
   const buildRequestForm = (form) => {
     form.removeAttribute("action");
     form.removeAttribute("method");
-    form.innerHTML = "";
+    form.replaceChildren();
     Object.assign(form.style, {
       display: "flex",
       flexDirection: "column",

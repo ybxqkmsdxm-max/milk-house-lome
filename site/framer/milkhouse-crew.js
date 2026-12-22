@@ -340,7 +340,7 @@
     }
     const chipButtons = [];
     const buildChips = () => {
-      chipsEl.innerHTML = "";
+      chipsEl.replaceChildren();
       chipButtons.length = 0;
       const allBtn = document.createElement("button");
       allBtn.type = "button";
@@ -368,7 +368,7 @@
       lineupFilter ? members.filter((m) => m.dept === lineupFilter) : members.slice();
 
     const renderDetail = (m) => {
-      detailEl.innerHTML = "";
+      detailEl.replaceChildren();
       if (!m) return;
       const name = document.createElement("p");
       name.className = "mh-lineup-name";
@@ -389,7 +389,7 @@
       if (mode !== "lineup") return;
       const filtered = filteredMembers();
       if (!filtered.length) {
-        detailEl.innerHTML = "";
+        detailEl.replaceChildren();
         return;
       }
       if (!filtered.includes(members[lineupFront])) lineupFront = members.indexOf(filtered[0]);

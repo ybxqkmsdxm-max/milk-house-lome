@@ -541,7 +541,7 @@
   );
 
   /* --- Logo Milk House : nav (desktop + mobile) et footer --- */
-  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026an";
+  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026ao";
   const syncBrandLogos = () => {
     document.querySelectorAll('[data-framer-name="Brand"]').forEach((brand) => {
       // Nav PC : déployée = texte seul ; repliée = le texte part et le
@@ -551,7 +551,7 @@
         if (leafPc && !leafPc.querySelector(".mh-brand-text")) {
           const txtPc = leafPc.textContent.trim();
           if (txtPc) {
-            leafPc.innerHTML = "";
+            leafPc.replaceChildren();
             const spanPc = document.createElement("span");
             spanPc.className = "mh-brand-text";
             spanPc.textContent = txtPc;
@@ -566,7 +566,7 @@
       }
       const leaf = brand.querySelector("p");
       if (!leaf || leaf.querySelector("img.mh-brand-logo")) return;
-      leaf.innerHTML = "";
+      leaf.replaceChildren();
       const img = document.createElement("img");
       img.className = "mh-brand-logo";
       img.src = LOGO_SRC;
