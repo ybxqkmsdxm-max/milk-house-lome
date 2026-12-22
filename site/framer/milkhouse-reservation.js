@@ -50,7 +50,7 @@
       time:
         form.querySelector('input[placeholder*="18h30"]') ||
         [...form.querySelectorAll('input[type="text"]')].pop(),
-      msg: form.querySelector("textarea"),
+      msg: form.querySelector("textarea:not(.mh-order-note)"),
     });
 
     /* ================= PC : pot smoothie tactile ================= */
@@ -1174,6 +1174,15 @@
   font:400 17px/30px fpCourier,"Courier New",monospace;letter-spacing:normal;color:var(--ink);caret-color:#B23A26;
   background:transparent linear-gradient(rgba(142,59,34,0) 29px,rgba(142,59,34,.32) 29px) 0 2px/100% 30px local}
 .tf-ph .ph-msg textarea[readonly]{caret-color:transparent;cursor:default}
+.tf-ph .ph-msg.mh-order-mode textarea.ph-msg-locked{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;overflow:hidden;pointer-events:none}
+.tf-ph .mh-order-ui{display:block;min-width:0}
+.tf-ph .mh-order-lock{display:block;width:100%;padding:2px 4px 0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;cursor:default;
+  font:400 17px/30px fpCourier,"Courier New",monospace;letter-spacing:normal;color:var(--ink);
+  background:transparent linear-gradient(rgba(142,59,34,0) 29px,rgba(142,59,34,.32) 29px) 0 2px/100% 30px local}
+.tf-ph .mh-order-note-lab{display:block;margin-top:10px;font:800 11.5px/1 fpArchivo,"Arial Narrow",Arial,sans-serif;font-stretch:80%;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.tf-ph .ph-msg textarea.mh-order-note{display:block;width:100%;height:34px;min-height:34px;margin:0;padding:2px 4px 0;border:0;border-bottom:1px solid rgba(142,59,34,.32);border-radius:0;outline:none;resize:none;overflow:hidden;box-shadow:none;-webkit-appearance:none;appearance:none;
+  font:400 17px/30px fpCourier,"Courier New",monospace;letter-spacing:normal;color:var(--ink);caret-color:#B23A26;background:transparent}
+.tf-ph .ph-msg textarea.mh-order-note::placeholder{color:#8F836F;font-style:italic}
 .tf-ph .ph-msg:focus-within{box-shadow:none}
 .tf-ph .ph-err{position:absolute;right:2px;bottom:13px;font:700 14px/1 fpCourier,"Courier New",monospace;color:var(--err);white-space:nowrap;pointer-events:none;
   opacity:0;transform:translateY(3px) rotate(-1.5deg);transition:opacity .2s ease,transform .2s ease}
@@ -1303,9 +1312,67 @@
       const inp = findInputs();
       const ta = inp && inp.msg;
       if (!ta || !ta.closest(".ph-msg")) return;
+      if (cartLocked) {
+        // Commande verrouillée : le vrai textarea est masqué (il ne sert qu'à
+        // l'envoi) ; c'est le champ « Précision » facultatif qui grandit.
+        const pn = section.querySelector(".mh-order-note");
+        if (pn && pn.offsetWidth) {
+          pn.style.height = "auto";
+          pn.style.height = `${Math.max(34, Math.min(180, pn.scrollHeight + 2))}px`;
+        }
+        return;
+      }
       if (!ta.offsetWidth) return;
       ta.style.height = "auto";
       ta.style.height = `${Math.max(94, Math.min(320, ta.scrollHeight + 2))}px`;
+    };
+    /* Commande issue du panier : bloc figé (texte non éditable, rendu en dur
+       hors champ de saisie) + champ séparé « Précision (facultatif) ».
+       Le vrai textarea du formulaire reste dans le DOM, masqué, et reçoit le
+       texte complet (commande + précision) pour l'envoi /api/request. */
+    const lockOrderField = (text) => {
+      const inp = findInputs();
+      if (!inp || !inp.msg) return;
+      const wrap = inp.msg.closest(".ph-msg") || inp.msg.parentElement;
+      inp.msg.readOnly = true;
+      inp.msg.tabIndex = -1;
+      inp.msg.setAttribute("aria-readonly", "true");
+      inp.msg.setAttribute("aria-hidden", "true");
+      inp.msg.classList.add("ph-msg-locked");
+      inp.msg.title = "Commande issue du panier — non modifiable";
+      let ui = wrap.querySelector(".mh-order-ui");
+      if (!ui) {
+        ui = document.createElement("div");
+        ui.className = "mh-order-ui";
+        const lock = document.createElement("div");
+        lock.className = "mh-order-lock";
+        lock.setAttribute("aria-label", "Commande issue du panier, non modifiable");
+        const lab = document.createElement("label");
+        lab.className = "mh-order-note-lab";
+        lab.htmlFor = "mh-order-note";
+        lab.textContent = "Précision (facultatif)";
+        const pn = document.createElement("textarea");
+        pn.id = "mh-order-note";
+        pn.className = "mh-order-note";
+        pn.rows = 1;
+        pn.maxLength = 600;
+        pn.placeholder = "adresse, heure, allergies…";
+        pn.setAttribute("aria-label", "Précision (facultatif)");
+        ui.append(lock, lab, pn);
+        wrap.insertBefore(ui, inp.msg);
+        pn.addEventListener("input", () => {
+          if (!cartLocked || !lockedOrderText) return;
+          const extra = pn.value.trim();
+          inp.msg.value = extra ? `${lockedOrderText}\n\nPrécision : ${extra}` : lockedOrderText;
+          computeFill();
+          fitMsgHeight();
+        });
+      }
+      ui.querySelector(".mh-order-lock").textContent = text;
+      const pn = ui.querySelector(".mh-order-note");
+      if (pn) pn.value = "";
+      inp.msg.value = text;
+      wrap.classList.add("mh-order-mode");
     };
     function revealPaper(note) {
       const el = note || cabinet.querySelector(".ph-note");
@@ -1370,9 +1437,17 @@
       const inp = findInputs();
       if (!inp || !inp.msg) return;
       inp.msg.readOnly = false;
+      inp.msg.removeAttribute("tabindex");
       inp.msg.removeAttribute("aria-readonly");
+      inp.msg.removeAttribute("aria-hidden");
       inp.msg.classList.remove("ph-msg-locked");
       inp.msg.removeAttribute("title");
+      const wrap = inp.msg.closest(".ph-msg") || inp.msg.parentElement;
+      if (wrap) {
+        wrap.classList.remove("mh-order-mode");
+        wrap.querySelectorAll(".mh-order-ui").forEach((el) => el.remove());
+      }
+      inp.msg.style.height = "";
     }
     /* Clic direct sur Commande express / Livraison, avant toute sélection et
        sans être passé par le panier : panier vide -> menu, panier plein ->
@@ -1401,7 +1476,7 @@
       }
       selectCubby(i);
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026aj")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026ak")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1449,7 +1524,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026aj";
+        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ak";
         logoImg.alt = "Milk House Lomé";
         brandEl.innerHTML = "";
         brandEl.appendChild(logoImg);
@@ -1734,10 +1809,7 @@
         const inp = findInputs();
         if (inp && inp.msg) {
           lockedOrderText = inp.msg.value.trimEnd();
-          inp.msg.readOnly = true;
-          inp.msg.setAttribute("aria-readonly", "true");
-          inp.msg.classList.add("ph-msg-locked");
-          inp.msg.title = "Commande issue du panier — non modifiable";
+          lockOrderField(lockedOrderText);
           if (!orderGuardAttached && lockedOrderText) {
             orderGuardAttached = true;
             inp.msg.addEventListener("input", () => {
