@@ -3456,6 +3456,32 @@ body.mh-drawer-open {
   border-bottom-color: #B07A12 !important;
 }
 
+/* Autofill navigateur (Chrome/Edge) : le fond bleu est peint par l'agent
+   utilisateur par-dessus le papier. Un inset box-shadow crème le recouvre
+   (le UA ne surcharge pas box-shadow), avec une spécificité supérieure au
+   « box-shadow: none !important » des champs du papier. */
+#main .mh-reservation--tactile .tf-ph form input:-webkit-autofill,
+#main .mh-reservation--tactile .tf-ph form input:-webkit-autofill:hover,
+#main .mh-reservation--tactile .tf-ph form input:-webkit-autofill:focus,
+#main .mh-reservation--tactile .tf-ph form input:-webkit-autofill:active,
+#main .mh-reservation--tactile .tf-ph form input:autofill,
+#main .mh-reservation--tactile .tf-ph form input:autofill:hover,
+#main .mh-reservation--tactile .tf-ph form input:autofill:focus,
+#main .mh-reservation--tactile .tf-ph form textarea:-webkit-autofill,
+#main .mh-reservation--tactile .tf-ph form textarea:-webkit-autofill:hover,
+#main .mh-reservation--tactile .tf-ph form textarea:-webkit-autofill:focus,
+#main .mh-reservation--tactile .tf-ph form textarea:autofill,
+#main .mh-reservation--tactile .tf-ph form textarea:autofill:hover,
+#main .mh-reservation--tactile .tf-ph form textarea:autofill:focus {
+  -webkit-text-fill-color: #1D2130 !important;
+  color: #1D2130 !important;
+  caret-color: #B23A26 !important;
+  background-color: transparent !important;
+  -webkit-box-shadow: inset 0 0 0 1000px #FBF6EA !important;
+  box-shadow: inset 0 0 0 1000px #FBF6EA !important;
+  transition: background-color 0s 999999s, color 0s 999999s !important;
+}
+
 /* Pas de boîte carrée autour des champs du papier au focus :
    seul le soulignement doré de la ligne (clone) signale le focus. */
 #main .mh-reservation--tactile .tf-ph form input:focus,
