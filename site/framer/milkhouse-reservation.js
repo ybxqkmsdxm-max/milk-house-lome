@@ -1175,10 +1175,19 @@
   background:transparent linear-gradient(rgba(142,59,34,0) 29px,rgba(142,59,34,.32) 29px) 0 2px/100% 30px local}
 .tf-ph .ph-msg textarea[readonly]{caret-color:transparent;cursor:default}
 .tf-ph .ph-msg.mh-order-mode textarea.ph-msg-locked{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;overflow:hidden;pointer-events:none}
-.tf-ph .mh-order-ui{display:block;min-width:0}
-.tf-ph .mh-order-lock{display:block;width:100%;padding:2px 4px 0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;cursor:default;
+.tf-ph .mh-order-ui{display:block;min-width:0;max-width:100%}
+.tf-ph .ph-msg{min-width:0;max-width:100%}
+.tf-ph #demande{width:100%;min-width:0;max-width:100%}
+.tf-ph #demande > *{min-width:0;max-width:100%}
+.tf-ph .mh-order-lock{display:block;width:100%;max-width:100%;min-width:0;padding:2px 4px 0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;cursor:default;
   font:400 17px/30px fpCourier,"Courier New",monospace;letter-spacing:normal;color:var(--ink);
   background:transparent linear-gradient(rgba(142,59,34,0) 29px,rgba(142,59,34,.32) 29px) 0 2px/100% 30px local}
+.tf-ph .mh-order-lock .mh-orow{display:flex;align-items:baseline;gap:8px;height:30px;line-height:30px;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap}
+.tf-ph .mh-order-lock .mh-otext{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tf-ph .mh-order-lock .mh-oprice{flex:none;white-space:nowrap}
+.tf-ph .mh-order-lock .mh-omore{display:block;font-style:italic;color:#8F836F;overflow:hidden;text-overflow:ellipsis}
+.tf-ph .mh-order-lock .mh-ototal{font-weight:800}
+.tf-ph .mh-order-lock .mh-ototal .mh-oprice{color:#B23A26}
 .tf-ph .mh-order-note-lab{display:block;margin-top:10px;font:800 11.5px/1 fpArchivo,"Arial Narrow",Arial,sans-serif;font-stretch:80%;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
 .tf-ph .ph-msg textarea.mh-order-note{display:block;width:100%;height:34px;min-height:34px;margin:0;padding:2px 4px 0;border:0;border-bottom:1px solid rgba(142,59,34,.32);border-radius:0;outline:none;resize:none;overflow:hidden;box-shadow:none;-webkit-appearance:none;appearance:none;
   font:400 17px/30px fpCourier,"Courier New",monospace;letter-spacing:normal;color:var(--ink);caret-color:#B23A26;background:transparent}
@@ -1330,6 +1339,55 @@
        hors champ de saisie) + champ séparé « Précision (facultatif) ».
        Le vrai textarea du formulaire reste dans le DOM, masqué, et reçoit le
        texte complet (commande + précision) pour l'envoi /api/request. */
+    /* Affichage compact de la commande figée : si le détail est long, on ne
+       montre que le début de chaque ligne (ellipsis) et les 2 premiers
+       articles, mais le PRIX TOTAL reste toujours visible. Le texte complet
+       reste dans le textarea masqué pour l'envoi /api/request. */
+    const renderOrderLock = (lock, text) => {
+      lock.textContent = "";
+      const all = String(text || "").split("\n");
+      const headIdx = all.findIndex((l) => /^Ma commande\s*:/i.test(l.trim()));
+      const totalIdx = all.map((l) => /^Total\s*:/i.test(l.trim())).lastIndexOf(true);
+      if (headIdx === -1 || totalIdx <= headIdx) {
+        lock.textContent = text;
+        return;
+      }
+      const addRow = (cls, label, price) => {
+        const row = document.createElement("div");
+        row.className = `mh-orow${cls ? ` ${cls}` : ""}`;
+        const t = document.createElement("span");
+        t.className = "mh-otext";
+        t.textContent = label;
+        row.append(t);
+        if (price) {
+          const p = document.createElement("span");
+          p.className = "mh-oprice";
+          p.textContent = price;
+          row.append(p);
+        }
+        lock.append(row);
+        return row;
+      };
+      // Message éventuel saisi avant l'arrivée du panier (cas rare) : aperçu.
+      const pre = all.slice(0, headIdx).join(" ").trim();
+      if (pre) addRow("mh-omore", pre, "");
+      addRow("mh-ohead", all[headIdx].trim(), "");
+      const items = all.slice(headIdx + 1, totalIdx).map((l) => l.trim()).filter(Boolean);
+      const splitLine = (line) => {
+        const k = line.lastIndexOf(" — ");
+        if (k === -1) return [line, ""];
+        return [line.slice(0, k), line.slice(k + 3)];
+      };
+      const MAX_ITEMS = 2;
+      items.slice(0, MAX_ITEMS).forEach((line) => {
+        const [label, price] = splitLine(line);
+        addRow("mh-oitem", label, price);
+      });
+      const hidden = items.length - MAX_ITEMS;
+      if (hidden > 0) addRow("mh-omore", `… + ${hidden} autre${hidden > 1 ? "s" : ""} article${hidden > 1 ? "s" : ""}`, "");
+      const totalLine = all[totalIdx].trim().replace(/^Total\s*:\s*/i, "");
+      addRow("mh-ototal", "Total :", totalLine);
+    };
     const lockOrderField = (text) => {
       const inp = findInputs();
       if (!inp || !inp.msg) return;
@@ -1368,7 +1426,8 @@
           fitMsgHeight();
         });
       }
-      ui.querySelector(".mh-order-lock").textContent = text;
+      const lock = ui.querySelector(".mh-order-lock");
+      if (lock) renderOrderLock(lock, text);
       const pn = ui.querySelector(".mh-order-note");
       if (pn) pn.value = "";
       inp.msg.value = text;
@@ -1476,7 +1535,7 @@
       }
       selectCubby(i);
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026ak")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026al")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1524,7 +1583,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026ak";
+        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026al";
         logoImg.alt = "Milk House Lomé";
         brandEl.innerHTML = "";
         brandEl.appendChild(logoImg);
