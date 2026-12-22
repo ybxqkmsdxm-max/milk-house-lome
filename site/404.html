@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page introuvable — Milk House Lomé</title>
+  <link href="/framer/images/milkhouse-favicon.svg?v=mh2026ap" rel="icon" type="image/svg+xml">
+  <link rel="stylesheet" href="/framer/milkhouse-theme.css?v=mh2026ap">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: #FFF4F8;
+      color: #2A1220;
+      font-family: "Familjen Grotesk", "Inter", system-ui, sans-serif;
+      text-align: center;
+    }
+    main { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .logo { display: block; width: 112px; height: auto; }
+    .code {
+      margin: 6px 0 0;
+      font-family: "Unbounded", "Arial Black", sans-serif;
+      font-weight: 900;
+      font-size: clamp(88px, 26vw, 150px);
+      line-height: 0.9;
+      color: #FF6EA8;
+      -webkit-text-stroke: 2.5px #2A1220;
+      text-shadow: 5px 6px 0 #2A1220;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Unbounded", "Arial Black", sans-serif;
+      font-weight: 800;
+      font-size: clamp(20px, 5vw, 28px);
+      line-height: 1.2;
+    }
+    p { margin: 0; font-size: 17px; line-height: 1.5; color: #6B4A5C; max-width: 42ch; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 22px;
+      border: 2px solid #2A1220;
+      border-radius: 999px;
+      background: #FF6EA8;
+      color: #2A1220;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 3px 4px 0 #2A1220;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    a.btn:hover { background: #FF8FBE; }
+    a.btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 #2A1220; }
+    a.btn.alt { background: #FFFFFF; }
+    a.btn.alt:hover { background: #FFE3EE; }
+    a.btn:focus-visible { outline: 3px solid #2A1220; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/" aria-label="Milk House Lomé — accueil">
+      <img class="logo" src="/framer/milkhouse-logo.svg?v=mh2026ap" alt="Milk House Lomé">
+    </a>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Cette page a fondu…</h1>
+    <p>La page que tu cherches n’existe pas ou a déménagé. On te ramène vers quelque chose de plus gourmand.</p>
+    <div class="actions">
+      <a class="btn" href="/">Retour à l’accueil</a>
+      <a class="btn alt" href="/menu/">Voir la carte</a>
+    </div>
+  </main>
+</body>
+</html>
