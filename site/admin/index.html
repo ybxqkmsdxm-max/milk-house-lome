@@ -208,7 +208,7 @@
       white-space: nowrap;
       border: 0;
     }
-    /* Effets Framer Marketplace : Light Threads, Premium Noise, Aura Cursor, Click Spark, Text Scramble */
+    /* Effets Framer Marketplace : Light Threads, Premium Noise, Click Spark, Text Scramble */
     #login .fx-canvas {
       position: absolute;
       inset: 0;
@@ -218,7 +218,6 @@
       pointer-events: none;
     }
     #login #fx-threads { z-index: 1; mix-blend-mode: screen; }
-    #login #fx-aura { z-index: 3; mix-blend-mode: screen; }
     #login #fx-noise { z-index: 4; opacity: .085; mix-blend-mode: overlay; }
     #login #fx-spark { z-index: 5; mix-blend-mode: screen; }
     .login-card .error .scramble-text { display: inline-block; }
@@ -390,7 +389,6 @@
       <p id="login-error" class="error" role="alert" hidden></p>
     </form>
     <p class="login-foot">Les commandes et demandes du site arrivent ici en direct.</p>
-    <canvas id="fx-aura" class="fx-canvas" aria-hidden="true"></canvas>
     <canvas id="fx-noise" class="fx-canvas" aria-hidden="true"></canvas>
     <canvas id="fx-spark" class="fx-canvas" aria-hidden="true"></canvas>
   </div>
@@ -1084,18 +1082,16 @@
     })();
   </script>
   <script>
-    /* Effets Framer Marketplace adaptés aux tokens du login : Light Threads, Premium Noise, Aura Cursor, Click Spark Glow FX. */
+    /* Effets Framer Marketplace adaptés aux tokens du login : Light Threads, Premium Noise, Click Spark Glow FX. */
     (() => {
       const login = document.getElementById("login");
       if (!login) return;
       const threadsCv = document.getElementById("fx-threads");
       const noiseCv = document.getElementById("fx-noise");
-      const auraCv = document.getElementById("fx-aura");
       const sparkCv = document.getElementById("fx-spark");
-      if (!threadsCv || !noiseCv || !auraCv || !sparkCv) return;
+      if (!threadsCv || !noiseCv || !sparkCv) return;
 
       const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const coarseQuery = window.matchMedia("(pointer: coarse)");
       let reduced = reduceQuery.matches;
       const rand = (a, b) => a + Math.random() * (b - a);
       const TAU = Math.PI * 2;
@@ -1112,9 +1108,8 @@
       }
       const visible = () => !login.hidden && login.offsetParent !== null && login.clientWidth > 0 && login.clientHeight > 0;
 
-      /* ---------- Pointeur partagé (threads + aura) ---------- */
+      /* ---------- Pointeur (Light Threads) ---------- */
       const ptr = { x: -999, y: -999, vx: 0, vy: 0, t: -9999, inside: false };
-      const aura = { x: -999, y: -999, tx: -999, ty: -999, life: 0, targetLife: 0, trail: [] };
       window.addEventListener("pointermove", (ev) => {
         if (!visible()) return;
         const rect = login.getBoundingClientRect();
@@ -1127,9 +1122,8 @@
         }
         ptr.x = x; ptr.y = y; ptr.t = now;
         ptr.inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
-        aura.tx = x; aura.ty = y; aura.targetLife = 1;
       }, { passive: true });
-      window.addEventListener("pointerleave", () => { ptr.inside = false; aura.targetLife = 0; }, { passive: true });
+      window.addEventListener("pointerleave", () => { ptr.inside = false; }, { passive: true });
 
       /* ---------- 1. Light Threads ---------- */
       const THREAD_PTS = 64;
@@ -1232,44 +1226,7 @@
         ctx.fillRect(0, 0, noiseCv.width, noiseCv.height);
       }
 
-      /* ---------- 3. Aura Cursor ---------- */
-      function drawAura() {
-        const { ctx, w, h } = setup(auraCv);
-        ctx.clearRect(0, 0, w, h);
-        if (!w || !h || reduced || coarseQuery.matches) return;
-        if (performance.now() - ptr.t > 1100) aura.targetLife = 0;
-        aura.life += (aura.targetLife - aura.life) * 0.12;
-        if (aura.life < 0.015) { aura.trail.length = 0; return; }
-        if (aura.x < -500 && aura.tx > -500) { aura.x = aura.tx; aura.y = aura.ty; }
-        aura.x += (aura.tx - aura.x) * 0.18;
-        aura.y += (aura.ty - aura.y) * 0.18;
-        aura.trail.unshift([aura.x, aura.y]);
-        if (aura.trail.length > 26) aura.trail.pop();
-        ctx.globalCompositeOperation = "lighter";
-        const n = aura.trail.length;
-        for (let i = n - 1; i >= 0; i -= 1) {
-          const [x, y] = aura.trail[i];
-          const k = 1 - i / n;
-          const r = 34 * (0.45 + k * 0.75);
-          const a = k * k * 0.3 * aura.life;
-          if (a < 0.004) continue;
-          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, `rgba(255, 208, 150, ${a * 1.15})`);
-          g.addColorStop(0.38, `rgba(255, 122, 172, ${a * 0.75})`);
-          g.addColorStop(1, "rgba(120, 220, 255, 0)");
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-        }
-        const cr = 20;
-        const cg = ctx.createRadialGradient(aura.x, aura.y, 0, aura.x, aura.y, cr);
-        cg.addColorStop(0, `rgba(255, 242, 220, ${0.75 * aura.life})`);
-        cg.addColorStop(0.4, `rgba(255, 186, 140, ${0.4 * aura.life})`);
-        cg.addColorStop(1, "rgba(255, 110, 168, 0)");
-        ctx.fillStyle = cg;
-        ctx.beginPath(); ctx.arc(aura.x, aura.y, cr, 0, TAU); ctx.fill();
-      }
-
-      /* ---------- 4. Click Spark Glow FX (iSpark) ---------- */
+      /* ---------- 3. Click Spark Glow FX (iSpark) ---------- */
       const bursts = [];
       const SPARK_COLORS = [[255, 236, 205], [255, 168, 198], [255, 196, 132], [168, 236, 255], [255, 255, 255]];
       function spawnSpark(x, y) {
@@ -1363,7 +1320,6 @@
         lastT = now;
         drawThreads(now, true);
         drawNoise(false);
-        drawAura();
         drawSparks(dt);
         raf = requestAnimationFrame(tick);
       }
@@ -1376,7 +1332,7 @@
         if (raf) { cancelAnimationFrame(raf); raf = null; }
       }
       function clearFx() {
-        for (const cv of [threadsCv, noiseCv, auraCv, sparkCv]) {
+        for (const cv of [threadsCv, noiseCv, sparkCv]) {
           const ctx = cv.getContext("2d");
           ctx.setTransform(1, 0, 0, 1, 0, 0);
           ctx.clearRect(0, 0, cv.width, cv.height);
