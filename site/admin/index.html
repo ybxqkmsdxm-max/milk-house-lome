@@ -208,7 +208,7 @@
       white-space: nowrap;
       border: 0;
     }
-    /* Effets Framer Marketplace : Light Threads, Premium Noise, Click Spark, Text Scramble */
+    /* Effets Framer Marketplace : Premium Noise, Click Spark, Text Scramble */
     #login .fx-canvas {
       position: absolute;
       inset: 0;
@@ -217,7 +217,6 @@
       display: block;
       pointer-events: none;
     }
-    #login #fx-threads { z-index: 1; mix-blend-mode: screen; }
     #login #fx-noise { z-index: 4; opacity: .085; mix-blend-mode: overlay; }
     #login #fx-spark { z-index: 5; mix-blend-mode: screen; }
     .login-card .error .scramble-text { display: inline-block; }
@@ -376,7 +375,6 @@
 </head>
 <body>
   <div id="login" class="login">
-    <canvas id="fx-threads" class="fx-canvas" aria-hidden="true"></canvas>
     <form id="login-form" class="login-card" novalidate>
       <div class="brand" aria-label="Milk House Lomé">milk house <span>lomé</span></div>
       <p id="passcode-prompt" class="login-prompt">Entrez votre code d’accès ci-dessous.</p>
@@ -1082,14 +1080,13 @@
     })();
   </script>
   <script>
-    /* Effets Framer Marketplace adaptés aux tokens du login : Light Threads, Premium Noise, Click Spark Glow FX. */
+    /* Effets Framer Marketplace adaptés aux tokens du login : Premium Noise, Click Spark Glow FX. */
     (() => {
       const login = document.getElementById("login");
       if (!login) return;
-      const threadsCv = document.getElementById("fx-threads");
       const noiseCv = document.getElementById("fx-noise");
       const sparkCv = document.getElementById("fx-spark");
-      if (!threadsCv || !noiseCv || !sparkCv) return;
+      if (!noiseCv || !sparkCv) return;
 
       const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       let reduced = reduceQuery.matches;
@@ -1107,91 +1104,6 @@
         return { ctx, w, h };
       }
       const visible = () => !login.hidden && login.offsetParent !== null && login.clientWidth > 0 && login.clientHeight > 0;
-
-      /* ---------- Pointeur (Light Threads) ---------- */
-      const ptr = { x: -999, y: -999, vx: 0, vy: 0, t: -9999, inside: false };
-      window.addEventListener("pointermove", (ev) => {
-        if (!visible()) return;
-        const rect = login.getBoundingClientRect();
-        const x = ev.clientX - rect.left, y = ev.clientY - rect.top;
-        const now = performance.now();
-        const dt = Math.max(1, now - ptr.t);
-        if (ptr.x > -500) {
-          ptr.vx = clamp(((x - ptr.x) / dt) * 16.67, -70, 70);
-          ptr.vy = clamp(((y - ptr.y) / dt) * 16.67, -70, 70);
-        }
-        ptr.x = x; ptr.y = y; ptr.t = now;
-        ptr.inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
-      }, { passive: true });
-      window.addEventListener("pointerleave", () => { ptr.inside = false; }, { passive: true });
-
-      /* ---------- 1. Light Threads ---------- */
-      const THREAD_PTS = 64;
-      const threadDefs = [
-        { base: 0.43, amp: 0.09, freq: 1.55, speed: 0.34, phase: 0.4, color: [255, 190, 128], width: 1.5 },
-        { base: 0.55, amp: 0.11, freq: 1.2, speed: -0.27, phase: 2.1, color: [255, 216, 168], width: 1.24 },
-        { base: 0.66, amp: 0.075, freq: 1.85, speed: 0.22, phase: 4.3, color: [255, 132, 176], width: 1.34 },
-        { base: 0.36, amp: 0.06, freq: 2.2, speed: -0.19, phase: 5.4, color: [255, 172, 142], width: 1.05 }
-      ];
-      const threads = threadDefs.map((d) => ({ ...d, push: new Float32Array(THREAD_PTS), vel: new Float32Array(THREAD_PTS) }));
-
-      function drawThreads(now, animate) {
-        const { ctx, w, h } = setup(threadsCv);
-        ctx.clearRect(0, 0, w, h);
-        if (!w || !h) return;
-        const t = animate ? now / 1000 : 0;
-        const recent = animate && performance.now() - ptr.t < 140 && ptr.inside;
-        const scale = clamp(w / 1280, 0.72, 1.35);
-        ctx.globalCompositeOperation = "lighter";
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        for (const th of threads) {
-          const pts = [];
-          for (let i = 0; i < THREAD_PTS; i++) {
-            const u = i / (THREAD_PTS - 1);
-            const x = u * (w * 1.16) - w * 0.08;
-            const baseY = (th.base + Math.sin(u * th.freq * Math.PI + th.phase) * th.amp * 0.35) * h;
-            let y = baseY
-              + Math.sin(u * th.freq * TAU + th.phase + t * th.speed) * th.amp * h * 0.55
-              + Math.sin(u * th.freq * 2.3 * TAU - t * th.speed * 0.6 + th.phase * 1.7) * th.amp * h * 0.22;
-            if (animate) {
-              if (recent) {
-                const dx = x - ptr.x, dy = baseY - ptr.y;
-                const dist = Math.hypot(dx, dy);
-                const R = 175 * scale;
-                if (dist < R) {
-                  const f = 1 - dist / R;
-                  const dir = dy === 0 ? (Math.random() - 0.5) : (dy > 0 ? 1 : -1);
-                  th.vel[i] += (dir * f * 2.4 + ptr.vy * 0.014 * f * dir) * (0.55 + Math.abs(u - 0.5));
-                }
-              }
-              th.vel[i] = th.vel[i] * 0.9 - th.push[i] * 0.035;
-              th.push[i] += th.vel[i];
-              th.push[i] *= 0.94;
-              y += th.push[i] * 2.2;
-            }
-            pts.push([x, y]);
-          }
-          const [r, g, b] = th.color;
-          const stroke = (lineW, alpha) => {
-            ctx.beginPath();
-            for (let i = 0; i < THREAD_PTS; i++) { const [x, y] = pts[i]; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-            const grad = ctx.createLinearGradient(0, 0, w, 0);
-            grad.addColorStop(0, `rgba(${r},${g},${b},0)`);
-            grad.addColorStop(0.16, `rgba(${r},${g},${b},${alpha * 0.75})`);
-            grad.addColorStop(0.5, `rgba(${r},${g},${b},${alpha})`);
-            grad.addColorStop(0.84, `rgba(${r},${g},${b},${alpha * 0.75})`);
-            grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = lineW;
-            ctx.stroke();
-          };
-          stroke(th.width * 11, 0.045);
-          stroke(th.width * 5, 0.085);
-          stroke(th.width * 2.2, 0.16);
-          stroke(th.width, 0.8);
-        }
-      }
 
       /* ---------- 2. Premium Noise ---------- */
       const noiseTiles = [];
@@ -1318,7 +1230,6 @@
         if (!visible() || document.hidden || reduced) return;
         const dt = clamp((now - lastT) / 1000 || 0.016, 0.001, 0.05);
         lastT = now;
-        drawThreads(now, true);
         drawNoise(false);
         drawSparks(dt);
         raf = requestAnimationFrame(tick);
@@ -1332,7 +1243,7 @@
         if (raf) { cancelAnimationFrame(raf); raf = null; }
       }
       function clearFx() {
-        for (const cv of [threadsCv, noiseCv, sparkCv]) {
+        for (const cv of [noiseCv, sparkCv]) {
           const ctx = cv.getContext("2d");
           ctx.setTransform(1, 0, 0, 1, 0, 0);
           ctx.clearRect(0, 0, cv.width, cv.height);
@@ -1342,8 +1253,7 @@
       function renderStatic() {
         clearFx();
         if (!visible()) return;
-        setup(threadsCv); setup(noiseCv);
-        drawThreads(performance.now(), false);
+        setup(noiseCv);
         drawNoise(true);
       }
       function applyMotionPreference() {
