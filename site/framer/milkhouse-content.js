@@ -236,7 +236,7 @@
     "Our everyday espresso: a natural Brazil for body and a washed Colombian for sweetness. Built for milk, happy on its own.":
       "La box idéale à partager à deux à Avénou ou en livraison : deux milkshakes signatures au choix avec chantilly.",
     "Espresso: 18g in, 38g out, 28–30 seconds. Cafetière: 30g to 500ml, four minutes, then press gently.":
-      "Choisissez vos deux parfums + vos suppléments directement sur le site.",
+      "Choisissez vos deux parfums directement sur le site.",
 
     "finca la esperanza": "box fruits tropicaux",
     "bright, juicy, a little bit fancy.": "duo ananas, coco et fruit de la passion frais.",
@@ -289,17 +289,17 @@
     "Wash cold, inside out.": "Lavage doux à froid recommandé.",
 
     "bean canister": "pack anniversaire 4 freaks",
-    "keeps your beans happy for longer.": "4 freakshakes complets avec toppings au choix.",
+    "keeps your beans happy for longer.": "4 freakshakes complets au choix.",
     "An airtight stainless canister with a one-way valve, sized for a 250g bag. Your beans stay fresh, your kitchen smells nice.":
       "L’assortiment festif idéal pour partager entre amis à Lomé : quatre freakshakes garnis de chantilly et biscuits.",
     "Fill it, close it, keep it out of the sun.":
       "À réserver 1h à l’avance en ligne pour un retrait rapide ou la livraison.",
 
-    "monthly subscription": "formule 3 freaks + toppings",
-    "fresh beans through your letterbox.": "3 créations au choix avec Oréo, chantilly ou spéculos.",
+    "monthly subscription": "formule 3 freaks",
+    "fresh beans through your letterbox.": "3 créations au choix parmi nos recettes signature.",
     Varies: "Au choix",
     "Light & medium": "Freaks + Fruits",
-    "a new coffee every month": "3 créations + toppings offerts",
+    "a new coffee every month": "3 créations au choix",
     "Two 250g bags a month, roasted the week they ship, with tasting notes and a brew card. Pause or cancel whenever.":
       "Trois grands formats au choix parmi Création du Chef, Cookies Hookie, King Caramel ou Tropical Passion.",
     "Choose whole bean or ground for espresso, filter or cafetière at checkout.":
@@ -308,7 +308,7 @@
     "gift card": "carte cadeau milk house",
     "for the friend who’s always tired.": "le cadeau gourmand à savourer à La Bodega.",
     "A Dollop gift card for drinks, bakes, beans or the barista class. Sent by email, never expires.":
-      "Offrez un bon valable sur toute la carte de Milk House Lomé : freakshakes, gaufres et suppléments.",
+      "Offrez un bon valable sur toute la carte de Milk House Lomé : freakshakes, gaufres et crêpes.",
     "Redeem in the café or online.": "Utilisable sur place à Avénou ou pour une commande en ligne.",
 
     // --- Équipe (KaEFgq_C_) ---
@@ -401,9 +401,9 @@
     "are you dog friendly?": "faites-vous la livraison à lomé ?",
     "very. water bowls by the door, biscuits behind the bar.":
       "oui, dans tout Lomé aux heures d’ouverture (15h–23h en semaine, 14h–23h le week-end), et la livraison est offerte dès 15 000 FCFA.",
-    "do you have wifi and plugs?": "quels parfums et suppléments proposez-vous ?",
+    "do you have wifi and plugs?": "quels parfums proposez-vous ?",
     "yes to both. we keep the long table laptop-free at weekends so everyone gets a seat.":
-      "nos bases sont vanille, chocolat et fraise, avec suppléments chantilly, Oréo (x3), spéculos (x3) ou barres chocolatées.",
+      "nos bases sont vanille, chocolat, fraise, caramel, oréo, spéculos ou cookie bourbon, selon la recette.",
     "what plant milks do you have?": "avez-vous des options sans alcool ?",
     "oat, soy and almond. oat is 40p extra; the others are free.":
       "tous nos freakshakes, milkshakes aux fruits et gaufres sont 100 % sans alcool ; notre gamme soirée (+18) est clairement séparée.",
@@ -436,13 +436,13 @@
     "the best cafetière at home": "composer le milkshake parfait",
     "5 min read": "lecture · 2 min",
     "the most forgiving brew method there is, and four small changes that make it taste like we made it.":
-      "comment choisir votre base glacée et vos suppléments pour un équilibre croquant-fondant.",
+      "comment choisir votre base glacée et votre format pour un équilibre onctueux.",
     "[1,[4,\"p\",{\"dir\":\"auto\"},[5,\"Good coffee at home is mostly about ratios and freshness. Start with beans roasted in the last month and grind them just before you brew.\"]],[4,\"p\",{\"dir\":\"auto\"},[5,\"Weigh your coffee and water — 60g per litre is a great place to start — and use water just off the boil.\"]],[4,\"h2\",{\"dir\":\"auto\"},[5,\"The steps\"]],[4,\"p\",{\"dir\":\"auto\"},[5,\"Add coffee, pour half the water, stir, wait thirty seconds, add the rest, wait four minutes, skim the crust, press gently and pour straight away.\"]]]":
-      "[1,[4,\"p\",{\"dir\":\"auto\"},[5,\"Commencez par choisir votre base : vanille douce, chocolat intense ou fraise veloutée.\"]],[4,\"p\",{\"dir\":\"auto\"},[5,\"Ajoutez ensuite un supplément chantilly (+500 FCFA) et du croquant Oréo ou spéculos (+500 FCFA).\"]],[4,\"h2\",{\"dir\":\"auto\"},[5,\"Le secret\"]],[4,\"p\",{\"dir\":\"auto\"},[5,\"Nos gobelets sont mixés à la minute et servis bien frappés pour garder toute leur tenue.\"]]]",
-    "our brown butter cookie": "focus topping : oréo & spéculos",
-    "the actual recipe": "suppléments dès 500 FCFA",
+      "[1,[4,\"p\",{\"dir\":\"auto\"},[5,\"Commencez par choisir votre base : vanille douce, chocolat intense ou fraise veloutée.\"]],[4,\"p\",{\"dir\":\"auto\"},[5,\"Choisissez ensuite votre format : classique, ou grand pot (+2 000 FCFA) pour les grandes soifs.\"]],[4,\"h2\",{\"dir\":\"auto\"},[5,\"Le secret\"]],[4,\"p\",{\"dir\":\"auto\"},[5,\"Nos gobelets sont mixés à la minute et servis bien frappés pour garder toute leur tenue.\"]]]",
+    "our brown butter cookie": "classique ou grand pot : à vous de choisir",
+    "the actual recipe": "deux formats, une même gourmandise",
     "yes, the one by the till. rest the dough for 48 hours and you’ll understand why.":
-      "personnalisez n’importe quel pot avec 3 biscuits oréo, spéculos ou une double barre chocolatée.",
+      "choisissez votre base et votre format, du classique au grand pot +2 000 FCFA.",
     "iced latte, the right way": "fraîcheur tropicale à lomé",
     "3 min read": "lecture · 2 min",
     "ice first, milk second, espresso last. the order matters and here’s why.":
@@ -811,7 +811,7 @@
       order: 44,
       dietary: "parfum classique",
       description:
-        "Boule de glace à la vanille crémeuse préparée dans le respect du goût, idéale nature ou en supplément sur gaufre.",
+        "Boule de glace à la vanille crémeuse préparée dans le respect du goût, idéale nature ou avec une gaufre chaude.",
       allergens: "lait",
       pairsWith: "la gaufre traditionnelle au sucre",
       featured: false,
