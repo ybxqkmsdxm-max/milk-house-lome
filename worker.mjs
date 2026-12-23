@@ -7,9 +7,19 @@ import {
   sendNotifications,
   publicOrder,
   safeParseItems,
-  tokensMatch,
   ORDER_STATUSES,
 } from "./lib/orders.mjs";
+import {
+  resolveAuth,
+  apiLogin,
+  apiMe,
+  apiLogout,
+  apiChangePassword,
+  apiListUsers,
+  apiCreateUser,
+  apiUpdateUser,
+  apiDeleteUser,
+} from "./lib/accounts.mjs";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -134,12 +144,34 @@ async function handleApi(request, env, url, ctx) {
       return json({ ok: true, id: row.id, reference: row.id, createdAt: row.created_at }, 201);
     }
 
-    // --- Espace commerçant (protégé par ADMIN_TOKEN) ---
-    if (path.startsWith("/api/admin/")) {
-      if (!tokensMatch(getToken(request), env.ADMIN_TOKEN)) {
-        return json({ ok: false, error: "Code d'accès invalide." }, 401);
-      }
+    // --- Espace commerçant : connexion (compte identifiant + code d'accès) ---
+    if (path === "/api/admin/login" && method === "POST") {
       if (!env.DB) return json({ ok: false, error: "Base de commandes non configurée." }, 503);
+      const body = await readJson(request);
+      const result = await apiLogin(env.DB, body);
+      return json(result.body, result.status);
+    }
+
+    // --- Espace commerçant (protégé par session de compte, ou ADMIN_TOKEN historique) ---
+    if (path.startsWith("/api/admin/")) {
+      if (!env.DB) return json({ ok: false, error: "Base de commandes non configurée." }, 503);
+      const rawToken = getToken(request);
+      const auth = await resolveAuth(env.DB, env, rawToken);
+      if (!auth) return json({ ok: false, error: "Session expirée, reconnectez-vous." }, 401);
+      const isAdmin = auth.user.role === "admin";
+      const reply = (result) => json(result.body, result.status);
+
+      if (path === "/api/admin/logout" && method === "POST") return reply(await apiLogout(env.DB, auth, rawToken));
+      if (path === "/api/admin/me" && method === "GET") return reply(await apiMe(auth));
+      if (path === "/api/admin/password" && method === "POST") {
+        return reply(await apiChangePassword(env.DB, auth, auth.tokenHash, await readJson(request)));
+      }
+      if (path === "/api/admin/users" && method === "GET") return reply(await apiListUsers(env.DB, auth));
+      if (path === "/api/admin/users" && method === "POST") return reply(await apiCreateUser(env.DB, auth, await readJson(request)));
+      if (path === "/api/admin/users/update" && method === "POST") {
+        return reply(await apiUpdateUser(env.DB, auth, auth.tokenHash, await readJson(request)));
+      }
+      if (path === "/api/admin/users/delete" && method === "POST") return reply(await apiDeleteUser(env.DB, auth, await readJson(request)));
 
       if (path === "/api/admin/orders" && method === "GET") {
         const limitRaw = Number(url.searchParams.get("limit") || 150);
@@ -164,6 +196,7 @@ async function handleApi(request, env, url, ctx) {
       }
 
       if (path === "/api/admin/delete" && method === "POST") {
+        if (!isAdmin) return json({ ok: false, error: "Action réservée aux administrateurs." }, 403);
         const body = await readJson(request);
         const id = String(body?.id || "").trim().toUpperCase();
         if (!/^(?:MH|DM)-[A-Z2-9]{6}$/.test(id)) return json({ ok: false, error: "Référence invalide." }, 400);

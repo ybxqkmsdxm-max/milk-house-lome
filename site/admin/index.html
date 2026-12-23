@@ -198,7 +198,85 @@
     .login-card .login-submit:focus-visible { outline: 3px solid #FFD1E2; outline-offset: 3px; }
     .login-card .login-submit:disabled { opacity: .58; cursor: wait; transform: none; box-shadow: none; }
     .login-card .error { color: #FFD1E2; font-weight: 600; font-size: 13px; text-align: center; margin: 0; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+    #login .login-ident {
+      width: 100%;
+      max-width: 360px;
+      height: 50px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 235, 243, .16);
+      border-radius: 12px;
+      background: rgba(12, 6, 10, .5);
+      color: #FFF7FA;
+      font-family: var(--body);
+      font-weight: 600;
+      font-size: 15px;
+      text-align: center;
+      letter-spacing: .02em;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, .45), 0 16px 32px rgba(0, 0, 0, .28);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      outline: none;
+      transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    #login .login-ident::placeholder { color: rgba(255, 232, 241, .45); font-weight: 600; letter-spacing: .04em; }
+    #login .login-ident:focus {
+      border-color: rgba(255, 140, 185, .55);
+      background: rgba(42, 18, 32, .62);
+      box-shadow: 0 0 0 3px rgba(255, 110, 168, .2), inset 0 2px 10px rgba(0, 0, 0, .4);
+    }
     .login-foot { position: relative; z-index: 2; margin: 0; color: rgba(255, 232, 241, .55); font-size: 12px; text-align: center; }
+    .user-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border: 2px solid var(--ink); border-radius: 999px;
+      background: var(--pink); color: var(--ink);
+      font-weight: 700; font-size: 11.5px; white-space: nowrap; max-width: 210px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .user-chip b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
+    .user-chip em { font-style: normal; font-family: var(--display); font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: var(--white); border: 1.5px solid var(--ink); }
+    .team-dialog {
+      width: min(680px, calc(100vw - 26px));
+      max-height: min(88vh, 840px);
+      overflow: auto;
+      padding: 20px;
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 6px 7px 0 var(--ink);
+    }
+    .team-dialog::backdrop { background: rgba(20, 8, 14, .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .team-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .team-head h2 { margin: 0; font-family: var(--display); font-size: 19px; letter-spacing: -.02em; }
+    .team-section { padding: 14px 0; border-top: 2px dashed var(--line); }
+    .team-head + .team-section { border-top: 0; padding-top: 0; }
+    .team-section h3 { margin: 0 0 10px; font-family: var(--display); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--bean); }
+    .team-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    .team-form label { display: flex; flex-direction: column; gap: 5px; font-weight: 700; font-size: 11.5px; color: var(--bean); min-width: 0; }
+    .team-form input[type="text"], .team-form input[type="password"] { width: 100%; padding: 10px 11px; font-size: 14px; }
+    .team-form select { width: 100%; padding: 11px 11px; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); color: var(--ink); font-family: var(--body); font-weight: 600; font-size: 14px; outline: none; }
+    .team-form select:focus-visible { box-shadow: 0 0 0 3px rgba(255, 110, 168, .45); }
+    .team-form .team-wide { grid-column: 1 / -1; }
+    .team-msg { margin: 0 0 12px; padding: 8px 11px; border-radius: 12px; font-weight: 700; font-size: 13px; background: #E8FBF1; border: 1.5px solid var(--ink); }
+    .team-msg.is-error { background: #FFE1E8; color: var(--berry); }
+    .team-list { display: flex; flex-direction: column; gap: 8px; }
+    .team-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 16px; background: var(--cream); }
+    .team-row.is-off { opacity: .64; }
+    .team-who { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .team-who b { font-size: 15px; }
+    .team-who > span { font-size: 12px; color: var(--bean); overflow-wrap: anywhere; }
+    .team-tags { display: inline-flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .team-tag { font-family: var(--display); font-size: 8.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--white); }
+    .team-tag.admin { background: var(--rose); }
+    .team-tag.off { background: #EEE; color: #666; border-color: #999; }
+    .team-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .team-actions .btn { font-size: 9.5px; padding: 6px 10px; min-height: 30px; }
+    @media (max-width: 560px) {
+      .team-form { grid-template-columns: 1fr; }
+      .team-dialog { padding: 16px; }
+      .user-chip { max-width: 150px; }
+    }
     .sr-only {
       position: absolute !important;
       width: 1px; height: 1px;
@@ -377,11 +455,12 @@
   <div id="login" class="login">
     <form id="login-form" class="login-card" novalidate>
       <div class="brand" aria-label="Milk House Lomé">milk house <span>lomé</span></div>
-      <p id="passcode-prompt" class="login-prompt">Entrez votre code d’accès ci-dessous.</p>
+      <p id="login-prompt" class="login-prompt">Connectez-vous à l’espace commandes.</p>
       <p class="login-note">Espace commandes · réservé à l’équipe du bar</p>
+      <input id="username" name="username" class="login-ident" type="text" placeholder="identifiant" aria-label="Identifiant" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       <div class="passcode" id="passcode">
         <div class="passcode-slots" id="passcode-slots" aria-hidden="true"></div>
-        <input id="token" name="token" class="passcode-input" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="passcode-prompt" required>
+        <input id="token" name="token" class="passcode-input" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code d’accès" required>
       </div>
       <button class="btn primary big login-submit" type="submit" id="login-btn"><span id="login-btn-visual" aria-hidden="true">entrer</span><span id="login-btn-sr" class="sr-only">entrer</span></button>
       <p id="login-error" class="error" role="alert" hidden></p>
@@ -396,9 +475,11 @@
       <div class="topbar-inner">
         <div class="brand">milk house <span>lomé</span><em>commandes</em></div>
         <div class="head-actions">
+          <span id="user-chip" class="user-chip" hidden></span>
           <span id="live" class="live"><i></i><span id="live-text">en direct</span></span>
           <button id="sound-btn" class="btn ghost" type="button" title="Activer ou couper le son des nouvelles commandes">son : on</button>
           <button id="notif-btn" class="btn ghost" type="button" hidden>alertes</button>
+          <button id="team-btn" class="btn ghost" type="button" hidden>équipe</button>
           <button id="refresh-btn" class="btn ghost" type="button">actualiser</button>
           <button id="logout-btn" class="btn ghost" type="button">quitter</button>
         </div>
@@ -412,12 +493,44 @@
     </main>
   </div>
 
+  <dialog id="team-dialog" class="team-dialog" aria-labelledby="team-title">
+    <div class="team-head">
+      <h2 id="team-title">comptes de l’équipe</h2>
+      <button class="btn" type="button" id="team-close">fermer</button>
+    </div>
+    <section class="team-section">
+      <h3>ajouter un compte</h3>
+      <form id="team-add-form" class="team-form" novalidate>
+        <label>nom<input id="team-add-name" type="text" placeholder="ex. Ama" autocomplete="off" maxlength="60"></label>
+        <label>identifiant<input id="team-add-username" type="text" placeholder="ex. ama" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
+        <label>code d’accès<input id="team-add-password" type="password" placeholder="6 caractères min." autocomplete="new-password" required></label>
+        <label>rôle<select id="team-add-role"><option value="equipe">équipe</option><option value="admin">administrateur</option></select></label>
+        <div class="team-wide"><button class="btn primary" type="submit" id="team-add-btn">créer le compte</button></div>
+      </form>
+    </section>
+    <p id="team-msg" class="team-msg" role="status" hidden></p>
+    <section class="team-section">
+      <h3>comptes existants</h3>
+      <div id="team-list" class="team-list"></div>
+    </section>
+    <section class="team-section">
+      <h3>mon code d’accès</h3>
+      <form id="self-password-form" class="team-form" novalidate>
+        <label>code actuel<input id="self-current" type="password" autocomplete="current-password" required></label>
+        <label>nouveau code<input id="self-next" type="password" autocomplete="new-password" placeholder="6 caractères min." required></label>
+        <div class="team-wide"><button class="btn" type="submit" id="self-password-btn">changer mon code</button></div>
+      </form>
+    </section>
+  </dialog>
+
   <script>
     (() => {
-      const TOKEN_KEY = "mh_admin_token_v1";
+      const TOKEN_KEY = "mh_admin_session_v1";
+      const LEGACY_TOKEN_KEY = "mh_admin_token_v1";
       const SEEN_KEY = "mh_admin_seen_v1";
       const SOUND_KEY = "mh_admin_sound_v1";
       const POLL_MS = 5000;
+      const ROLE_LABELS = { admin: "admin", equipe: "équipe" };
 
       const STATUS_LABELS = {
         nouvelle: "nouvelle",
@@ -485,7 +598,11 @@
         return el;
       }
 
+      try { localStorage.removeItem(LEGACY_TOKEN_KEY); } catch {}
       let token = localStorage.getItem(TOKEN_KEY) || "";
+      let currentUser = null;
+      let teamUsers = [];
+      const isAdmin = () => !!currentUser && currentUser.role === "admin";
       let orders = [];
       let filter = "todo";
       let soundOn = localStorage.getItem(SOUND_KEY) !== "off";
@@ -506,8 +623,14 @@
       const loginForm = $("#login-form");
       const loginError = $("#login-error");
       const loginBtn = $("#login-btn");
+      const usernameInput = $("#username");
       const tokenInput = $("#token");
       const passcodeSlots = $("#passcode-slots");
+      const userChip = $("#user-chip");
+      const teamBtn = $("#team-btn");
+      const teamDialog = $("#team-dialog");
+      const teamMsg = $("#team-msg");
+      const teamList = $("#team-list");
       const loginBtnVisual = $("#login-btn-visual");
       const loginBtnSr = $("#login-btn-sr");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -573,6 +696,9 @@
         }
         passcodeSlots.replaceChildren(frag);
       }
+      usernameInput.addEventListener("input", () => {
+        if (!loginError.hidden) loginError.hidden = true;
+      });
       tokenInput.addEventListener("input", () => {
         if (!loginError.hidden) loginError.hidden = true;
         renderPasscode();
@@ -677,15 +803,33 @@
         try { localStorage.setItem(SEEN_KEY, JSON.stringify(ids)); } catch {}
       }
 
+      function syncUserUi() {
+        if (!currentUser) {
+          userChip.hidden = true;
+          userChip.replaceChildren();
+          teamBtn.hidden = true;
+          return;
+        }
+        userChip.hidden = false;
+        userChip.title = `@${currentUser.username || ""}`;
+        userChip.replaceChildren(
+          h("b", null, currentUser.name || currentUser.username || "Équipe"),
+          h("em", null, ROLE_LABELS[currentUser.role] || currentUser.role || "")
+        );
+        teamBtn.hidden = !isAdmin();
+      }
+
       function showLogin(message) {
         clearTimeout(pollTimer);
         pollTimer = null;
         appView.hidden = true;
         loginView.hidden = false;
+        usernameInput.value = "";
+        tokenInput.value = "";
         loginError.hidden = !message;
         paintLoginError(message || "");
         renderPasscode();
-        setTimeout(() => $("#token").focus(), 30);
+        setTimeout(() => usernameInput.focus(), 30);
       }
 
       function showApp() {
@@ -693,11 +837,21 @@
         appView.hidden = false;
         syncSoundBtn();
         syncNotifBtn();
+        syncUserUi();
+        render();
       }
 
       function logout(message) {
+        const oldToken = token;
         token = "";
+        currentUser = null;
+        teamUsers = [];
         localStorage.removeItem(TOKEN_KEY);
+        if (oldToken) {
+          fetch("/api/admin/logout", { method: "POST", headers: { Authorization: `Bearer ${oldToken}` } }).catch(() => {});
+        }
+        if (teamDialog && teamDialog.open) teamDialog.close();
+        if (teamMsg) teamMsg.hidden = true;
         orders = [];
         firstLoad = true;
         loading = false;
@@ -724,7 +878,7 @@
           const res = await fetch("/api/admin/orders", { headers: authHeaders(), cache: "no-store" });
           const data = await res.json().catch(() => ({}));
           if (res.status === 401) {
-            logout("Session expirée, entrez à nouveau le code d'accès.");
+            logout("Session expirée, reconnectez-vous.");
             return false;
           }
           if (!res.ok || !data.ok) throw new Error(data.error || "Erreur serveur");
@@ -783,7 +937,7 @@
             body: JSON.stringify({ id, status }),
           });
           const data = await res.json().catch(() => ({}));
-          if (res.status === 401) return logout("Session expirée, entrez à nouveau le code d'accès.");
+          if (res.status === 401) return logout("Session expirée, reconnectez-vous.");
           if (!res.ok || !data.ok) throw new Error(data.error || "Erreur");
           order.status = status;
           order.updated_at = new Date().toISOString();
@@ -803,7 +957,7 @@
             body: JSON.stringify({ id }),
           });
           const data = await res.json().catch(() => ({}));
-          if (res.status === 401) return logout("Session expirée, entrez à nouveau le code d'accès.");
+          if (res.status === 401) return logout("Session expirée, reconnectez-vous.");
           if (!res.ok || !data.ok) throw new Error(data.error || "Erreur");
           orders = orders.filter((o) => o.id !== id);
           render();
@@ -956,18 +1110,20 @@
             )
           );
         }
-        actions.append(
-          h("span", { class: "spacer" }),
-          h(
-            "button",
-            {
-              class: "btn danger",
-              type: "button",
-              on: { click: () => deleteOrder(o.id) },
-            },
-            "supprimer"
-          )
-        );
+        if (isAdmin()) {
+          actions.append(
+            h("span", { class: "spacer" }),
+            h(
+              "button",
+              {
+                class: "btn danger",
+                type: "button",
+                on: { click: () => deleteOrder(o.id) },
+              },
+              "supprimer"
+            )
+          );
+        }
 
         return h(
           "article",
@@ -1005,33 +1161,255 @@
       loginForm.addEventListener("submit", async (ev) => {
         ev.preventDefault();
         ensureAudio();
-        const value = $("#token").value.trim();
-        if (!value) {
-          showLoginError("Entrez le code d'accès.");
+        const username = usernameInput.value.trim();
+        const password = tokenInput.value;
+        if (!username) {
+          showLoginError("Entrez votre identifiant.");
+          usernameInput.focus();
+          return;
+        }
+        if (!password.trim()) {
+          showLoginError("Entrez votre code d'accès.");
+          tokenInput.focus();
           return;
         }
         loginBtn.disabled = true;
         setLoginBtnLabel("vérification…", true);
-        const previous = token;
-        token = value;
-        firstLoad = true;
-        const ok = await loadOrders(true);
-        loginBtn.disabled = false;
-        setLoginBtnLabel("entrer", !ok);
-        if (ok) {
+        try {
+          const res = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || "Identifiant ou code d'accès incorrect.");
+          token = data.token;
+          currentUser = data.user;
           localStorage.setItem(TOKEN_KEY, token);
-          $("#token").value = "";
-          renderPasscode();
+          firstLoad = true;
+          usernameInput.value = "";
+          tokenInput.value = "";
           loginError.hidden = true;
+          renderPasscode();
+          loginBtn.disabled = false;
+          setLoginBtnLabel("entrer", false);
           showApp();
-        } else {
-          token = previous;
-          if (appView.hidden) {
-            showLoginError("Code d'accès invalide.");
-            firstLoad = true;
-          }
+          loadOrders(true);
+        } catch (err) {
+          loginBtn.disabled = false;
+          setLoginBtnLabel("entrer", true);
+          showLoginError(err.message || "Connexion impossible, réessayez.");
         }
       });
+
+      /* ---------- Comptes de l'équipe (administrateurs) ---------- */
+      let teamMsgTimer = null;
+      function showTeamMsg(text, isError) {
+        if (!teamMsg) return;
+        teamMsg.hidden = !text;
+        teamMsg.textContent = text || "";
+        teamMsg.classList.toggle("is-error", !!isError);
+        clearTimeout(teamMsgTimer);
+        if (text) teamMsgTimer = setTimeout(() => { teamMsg.hidden = true; }, 6000);
+      }
+      async function apiPost(path, body) {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { ...authHeaders(), "Content-Type": "application/json" },
+          body: JSON.stringify(body || {}),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          logout("Session expirée, reconnectez-vous.");
+          throw Object.assign(new Error("Session expirée."), { handled: true });
+        }
+        if (!res.ok || !data.ok) throw new Error(data.error || "Erreur serveur");
+        return data;
+      }
+      function renderTeam() {
+        if (!teamUsers.length) {
+          teamList.replaceChildren(h("p", { class: "muted" }, "Aucun compte pour l’instant."));
+          return;
+        }
+        teamList.replaceChildren(
+          ...teamUsers.map((u) => {
+            const self = currentUser && u.id === currentUser.id;
+            const actions = h("div", { class: "team-actions" });
+            if (!self) {
+              actions.append(
+                h(
+                  "button",
+                  {
+                    class: "btn",
+                    type: "button",
+                    on: {
+                      click: () =>
+                        teamAction(
+                          "users/update",
+                          { id: u.id, role: u.role === "admin" ? "equipe" : "admin" },
+                          u.role === "admin" ? "Rôle retiré : équipe." : "Rôle mis à jour : administrateur."
+                        ),
+                    },
+                  },
+                  u.role === "admin" ? "passer équipe" : "passer admin"
+                ),
+                h(
+                  "button",
+                  {
+                    class: "btn",
+                    type: "button",
+                    on: {
+                      click: () =>
+                        teamAction("users/update", { id: u.id, active: !u.active }, u.active ? "Compte désactivé." : "Compte réactivé."),
+                    },
+                  },
+                  u.active ? "désactiver" : "réactiver"
+                )
+              );
+            }
+            actions.append(
+              h(
+                "button",
+                {
+                  class: "btn",
+                  type: "button",
+                  on: {
+                    click: () => {
+                      const pwd = prompt(`Nouveau code d’accès pour ${u.name} (@${u.username}) — 6 caractères minimum :`);
+                      if (!pwd) return;
+                      teamAction("users/update", { id: u.id, password: pwd }, "Code d’accès réinitialisé.", self);
+                    },
+                  },
+                },
+                "réinitialiser le code"
+              )
+            );
+            if (!self) {
+              actions.append(
+                h(
+                  "button",
+                  {
+                    class: "btn danger",
+                    type: "button",
+                    on: {
+                      click: () => {
+                        if (!confirm(`Supprimer le compte de ${u.name} (@${u.username}) ?`)) return;
+                        teamAction("users/delete", { id: u.id }, "Compte supprimé.");
+                      },
+                    },
+                  },
+                  "supprimer"
+                )
+              );
+            }
+            return h(
+              "div",
+              { class: "team-row" + (u.active ? "" : " is-off") },
+              h(
+                "div",
+                { class: "team-who" },
+                h("b", null, `${u.name || u.username}${self ? " (vous)" : ""}`),
+                h("span", null, `@${u.username} · ${u.last_login_at ? "dernière connexion " + fmtAgo(u.last_login_at) : "jamais connecté"}`),
+                h(
+                  "div",
+                  { class: "team-tags" },
+                  h("span", { class: "team-tag" + (u.role === "admin" ? " admin" : "") }, u.role === "admin" ? "administrateur" : "équipe"),
+                  u.active ? null : h("span", { class: "team-tag off" }, "désactivé")
+                )
+              ),
+              actions
+            );
+          })
+        );
+      }
+      async function loadTeam() {
+        try {
+          const res = await fetch("/api/admin/users", { headers: authHeaders(), cache: "no-store" });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            logout("Session expirée, reconnectez-vous.");
+            return;
+          }
+          if (!res.ok || !data.ok) throw new Error(data.error || "Erreur serveur");
+          teamUsers = Array.isArray(data.users) ? data.users : [];
+          renderTeam();
+        } catch (err) {
+          showTeamMsg(err.message || "Chargement des comptes impossible.", true);
+        }
+      }
+      async function teamAction(route, payload, successMsg, keepOwnSession) {
+        try {
+          const data = await apiPost("/api/admin/" + route, payload);
+          showTeamMsg(successMsg, false);
+          if (keepOwnSession && data.user && currentUser && data.user.id === currentUser.id) {
+            currentUser = data.user;
+            syncUserUi();
+          }
+          await loadTeam();
+        } catch (err) {
+          if (!err.handled) showTeamMsg(err.message || "Action impossible.", true);
+        }
+      }
+      if (teamBtn) {
+        teamBtn.addEventListener("click", async () => {
+          if (!isAdmin()) return;
+          showTeamMsg("", false);
+          if (typeof teamDialog.showModal === "function") {
+            if (!teamDialog.open) teamDialog.showModal();
+          } else {
+            teamDialog.setAttribute("open", "");
+          }
+          await loadTeam();
+        });
+      }
+      if (teamDialog) {
+        $("#team-close").addEventListener("click", () => {
+          if (typeof teamDialog.close === "function") teamDialog.close();
+          else teamDialog.removeAttribute("open");
+        });
+        teamDialog.addEventListener("click", (ev) => {
+          if (ev.target === teamDialog && typeof teamDialog.close === "function") teamDialog.close();
+        });
+        $("#team-add-form").addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const btn = $("#team-add-btn");
+          const payload = {
+            name: $("#team-add-name").value.trim(),
+            username: $("#team-add-username").value.trim(),
+            password: $("#team-add-password").value,
+            role: $("#team-add-role").value,
+          };
+          btn.disabled = true;
+          try {
+            await apiPost("/api/admin/users", payload);
+            $("#team-add-form").reset();
+            showTeamMsg("Compte créé : @" + payload.username.toLowerCase() + ".", false);
+            await loadTeam();
+          } catch (err) {
+            if (!err.handled) showTeamMsg(err.message || "Création impossible.", true);
+          }
+          btn.disabled = false;
+        });
+        $("#self-password-form").addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const btn = $("#self-password-btn");
+          const current = $("#self-current").value;
+          const next = $("#self-next").value;
+          if (!current || !next) {
+            showTeamMsg("Indiquez votre code actuel et le nouveau code.", true);
+            return;
+          }
+          btn.disabled = true;
+          try {
+            await apiPost("/api/admin/password", { current, next });
+            $("#self-password-form").reset();
+            showTeamMsg("Code d’accès mis à jour.", false);
+          } catch (err) {
+            if (!err.handled) showTeamMsg(err.message || "Changement impossible.", true);
+          }
+          btn.disabled = false;
+        });
+      }
 
       soundBtn.addEventListener("click", () => {
         soundOn = !soundOn;
@@ -1070,13 +1448,31 @@
       });
 
       /* ---------- Démarrage ---------- */
-      syncSoundBtn();
-      if (token) {
-        showApp();
-        loadOrders(true);
-      } else {
-        showLogin("");
+      async function bootAuth() {
+        syncSoundBtn();
+        if (!token) {
+          showLogin("");
+          return;
+        }
+        try {
+          const res = await fetch("/api/admin/me", { headers: authHeaders(), cache: "no-store" });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            logout("Session expirée, reconnectez-vous.");
+            return;
+          }
+          if (!res.ok || !data.ok) throw new Error(data.error || "Erreur serveur");
+          currentUser = data.user;
+          showApp();
+          loadOrders(true);
+        } catch (err) {
+          // Serveur injoignable : on affiche l'app, loadOrders met la bannière hors ligne.
+          if (!currentUser) currentUser = { id: "offline", username: "", name: "Équipe", role: "equipe" };
+          showApp();
+          loadOrders(true);
+        }
       }
+      bootAuth();
     })();
   </script>
   <script>

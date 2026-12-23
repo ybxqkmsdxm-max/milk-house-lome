@@ -8,15 +8,42 @@ import {
   normalizeRequest,
   genOrderId,
   publicOrder,
-  tokensMatch,
   ORDER_STATUSES,
 } from "./lib/orders.mjs";
+import {
+  resolveAuth,
+  apiLogin,
+  apiMe,
+  apiLogout,
+  apiChangePassword,
+  apiListUsers,
+  apiCreateUser,
+  apiUpdateUser,
+  apiDeleteUser,
+  countUsers,
+  createUserRow,
+} from "./lib/accounts.mjs";
+import { openLocalDb } from "./lib/local-db.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "site");
 const PORT = Number(process.env.PORT || 4174);
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "mh-admin-local";
 const ORDERS_FILE = path.join(__dirname, ".cache", "orders-local.json");
+const AUTH_DB_FILE = path.join(__dirname, ".cache", "accounts-local.sqlite");
+const authDb = openLocalDb(AUTH_DB_FILE);
+
+// Compte local par défaut (première utilisation) : identifiant "admin", code = ADMIN_TOKEN local.
+async function seedLocalAdmin() {
+  try {
+    if ((await countUsers(authDb)) === 0) {
+      await createUserRow(authDb, { username: "admin", name: "Équipe locale", password: ADMIN_TOKEN, role: "admin" });
+      console.log(`Compte local créé : identifiant "admin" · code "${ADMIN_TOKEN}"`);
+    }
+  } catch (err) {
+    console.error("Création du compte local impossible :", err?.message || err);
+  }
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -151,10 +178,29 @@ async function handleApi(req, res, u) {
       return sendJson(res, { ok: true, id: row.id, reference: row.id, createdAt: row.created_at }, 201);
     }
 
+    if (cleanPath === "/api/admin/login" && req.method === "POST") {
+      const body = await readJsonBody(req);
+      const result = await apiLogin(authDb, body);
+      return sendJson(res, result.body, result.status);
+    }
+
     if (cleanPath.startsWith("/api/admin/")) {
-      if (!tokensMatch(getToken(req), ADMIN_TOKEN)) {
-        return sendJson(res, { ok: false, error: "Code d'accès invalide." }, 401);
+      const rawToken = getToken(req);
+      const auth = await resolveAuth(authDb, { ADMIN_TOKEN }, rawToken);
+      if (!auth) return sendJson(res, { ok: false, error: "Session expirée, reconnectez-vous." }, 401);
+      const reply = (result) => sendJson(res, result.body, result.status);
+
+      if (cleanPath === "/api/admin/logout" && req.method === "POST") return reply(await apiLogout(authDb, auth, rawToken));
+      if (cleanPath === "/api/admin/me" && req.method === "GET") return reply(await apiMe(auth));
+      if (cleanPath === "/api/admin/password" && req.method === "POST") {
+        return reply(await apiChangePassword(authDb, auth, auth.tokenHash, await readJsonBody(req)));
       }
+      if (cleanPath === "/api/admin/users" && req.method === "GET") return reply(await apiListUsers(authDb, auth));
+      if (cleanPath === "/api/admin/users" && req.method === "POST") return reply(await apiCreateUser(authDb, auth, await readJsonBody(req)));
+      if (cleanPath === "/api/admin/users/update" && req.method === "POST") {
+        return reply(await apiUpdateUser(authDb, auth, auth.tokenHash, await readJsonBody(req)));
+      }
+      if (cleanPath === "/api/admin/users/delete" && req.method === "POST") return reply(await apiDeleteUser(authDb, auth, await readJsonBody(req)));
 
       if (cleanPath === "/api/admin/orders" && req.method === "GET") {
         const limitRaw = Number(u.searchParams.get("limit") || 150);
@@ -182,6 +228,7 @@ async function handleApi(req, res, u) {
       }
 
       if (cleanPath === "/api/admin/delete" && req.method === "POST") {
+        if (auth.user.role !== "admin") return sendJson(res, { ok: false, error: "Action réservée aux administrateurs." }, 403);
         const body = await readJsonBody(req);
         const id = String(body?.id || "").trim().toUpperCase();
         if (!/^(?:MH|DM)-[A-Z2-9]{6}$/.test(id)) return sendJson(res, { ok: false, error: "Référence invalide." }, 400);
@@ -296,7 +343,9 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(filePath).pipe(res);
 });
 
+await seedLocalAdmin();
+
 server.listen(PORT, () => {
   console.log(`DOLLOP_CLONE_SERVER_READY http://127.0.0.1:${PORT}/`);
-  console.log(`Espace commandes : http://127.0.0.1:${PORT}/admin  (code local : ${ADMIN_TOKEN})`);
+  console.log(`Espace commandes : http://127.0.0.1:${PORT}/admin  (compte local : admin / ${ADMIN_TOKEN})`);
 });
