@@ -54,28 +54,180 @@
       border: 0;
     }
 
-    /* La scène 400x300 est la référence 1:1 ; elle est ensuite mise à l'échelle et fondue dans le bois. */
-    body.login-open { background-color: #2b1c26; }
+    /* ---------- Connexion (ADN Milk House Lomé : crème, rose, encre, formes pilule) ---------- */
+    body.login-open { background: var(--cream); }
     #login.login {
       position: fixed;
       inset: 0;
       z-index: 50;
-      min-height: 0;
-      padding: 0;
+      background-color: var(--cream);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .login-shell {
+      min-height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    }
+
+    /* Affiche de marque (remplace le fond bois de la réf. #3 par l'univers Milk House) */
+    .login-poster {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+      padding: clamp(22px, 3.4vw, 48px);
+      color: var(--ink);
+      background-color: var(--rose);
+      background-image:
+        radial-gradient(circle at 86% 8%, #FFD9EA 0, rgba(255, 217, 234, 0) 36%),
+        radial-gradient(circle at 4% 98%, #FF9BC5 0, rgba(255, 155, 197, 0) 40%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, .11) 0 2px, rgba(255, 255, 255, 0) 2px 20px);
+      border-right: 2.5px solid var(--ink);
       overflow: hidden;
-      background: #2b1c26;
     }
-    #login.login::before {
-      content: "";
+    .poster-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .login-logo {
+      margin: 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 10px 24px 8px;
+      background-color: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 4px 5px 0 var(--ink);
+      font-family: 'Modak', 'Arial Black', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 3.4vw, 50px);
+      line-height: .95;
+      letter-spacing: normal;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .login-logo span { color: var(--rose); }
+    .poster-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px;
+      background-color: var(--ink); color: var(--cream);
+      border-radius: 999px;
+      font-family: var(--display); font-weight: 700; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .poster-title {
+      margin: 0;
+      max-width: 12ch;
+      font-family: 'Darumadrop One', 'Arial Black', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(34px, 3.8vw, 56px);
+      line-height: .96;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .poster-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .poster-chips li {
+      padding: 6px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--display); font-weight: 700; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+      box-shadow: 2px 3px 0 var(--ink);
+    }
+    .poster-chips li:first-child { background-color: var(--cream); }
+    .poster-chips li:nth-child(2) { background-color: var(--mint); }
+    .poster-photos {
+      position: relative;
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 14px;
+      align-items: end;
+      padding: 24px 6px 6px;
+    }
+    .poster-photo {
+      margin: 0;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      background-color: #FFDCEB;
+      box-shadow: 5px 6px 0 var(--ink);
+      transform: rotate(-2.5deg);
+    }
+    .poster-photo:nth-child(2) { transform: rotate(2deg) translateY(-16px); aspect-ratio: 4 / 5; background-color: var(--white); }
+    .poster-photo:nth-child(3) { transform: rotate(-1.5deg); background-color: #FFE3EE; }
+    .poster-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .poster-sticker {
       position: absolute;
-      inset: -28px;
-      background: #2b1c26 url("/admin/login/plate.webp?v=ref3") center / cover no-repeat;
-      filter: blur(16px) brightness(.95);
-      transform: scale(1.05);
-      pointer-events: none;
+      right: 0; top: -28px;
+      width: 112px; height: 112px;
+      display: grid; place-items: center; text-align: center;
+      padding: 10px;
+      border: 2.5px solid var(--ink);
+      border-radius: 50%;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Darumadrop One', 'Arial Black', system-ui, sans-serif;
+      font-size: 19px; line-height: 1;
+      transform: rotate(8deg);
+      box-shadow: 4px 5px 0 var(--ink);
     }
-    .login-form { position: absolute; inset: 0; margin: 0; padding: 0; }
-    #login-form.shake { animation: login-shake .34s ease; }
+    .poster-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .poster-clock {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--body); font-weight: 700; font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 2px 3px 0 var(--ink);
+    }
+    .poster-live {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background-color: var(--ink); color: var(--cream);
+      font-family: var(--display); font-weight: 700; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .poster-live .live-dot {
+      width: 7px; height: 7px; flex: none;
+      border-radius: 50%;
+      background-color: var(--mint);
+      display: inline-block;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    /* Carte code d'accès (même structure que la réf. #3, habillée aux formes Milk House) */
+    .login-form {
+      position: relative;
+      margin: 0;
+      min-width: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(22px, 4vw, 64px);
+      background-color: #FFF7FA;
+      background-image:
+        radial-gradient(circle at 100% 0%, #FFE3EE 0, rgba(255, 227, 238, 0) 34%),
+        radial-gradient(circle at 0% 100%, #E8FBF1 0, rgba(232, 251, 241, 0) 30%);
+    }
+    .login-card {
+      position: relative;
+      width: min(470px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 28px 28px 22px;
+      background-color: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 32px;
+      box-shadow: 8px 9px 0 var(--ink);
+    }
+    #login-form.shake .login-card { animation: login-shake .34s ease; }
     @keyframes login-shake {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-7px); }
@@ -83,66 +235,113 @@
       60% { transform: translateX(-4px); }
       80% { transform: translateX(2px); }
     }
-    .login-stage {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 400px;
-      height: 300px;
+    .login-kicker {
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background-color: var(--rose);
+      color: var(--ink);
+      font-family: var(--display); font-weight: 700; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .login-title {
       margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background: #2b1c26;
-      transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
-      transform-origin: center center;
-      -webkit-user-select: none;
-      user-select: none;
+      font-family: 'Darumadrop One', 'Arial Black', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(27px, 2.5vw, 35px);
+      line-height: 1.06;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+      text-wrap: balance;
+      cursor: text;
     }
-    #login.is-scaled .login-stage {
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
-      mask-composite: intersect;
+    .passcode-slab {
+      --slab-pad: 18px;
+      --slot-gap: 12px;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--slot-gap);
+      padding: var(--slab-pad) var(--slab-pad) 30px;
+      background-color: #FFE3EE;
+      background-image: linear-gradient(180deg, #FFE9F2 0%, #FFDCEB 100%);
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, .75), inset 0 -5px 0 rgba(184, 20, 88, .10);
+      cursor: text;
     }
-    #login .login-stage img {
+    .passcode-slab:has(.passcode-input:focus-visible) { outline: 3px solid var(--berry); outline-offset: 3px; }
+    .pass-box {
+      position: relative;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      background-color: #FFF7FA;
+      box-shadow: inset 0 4px 9px rgba(42, 18, 32, .12), 0 2px 0 rgba(42, 18, 32, .16);
+      transition: background-color .16s ease, border-color .16s ease, box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pass-box.is-filled { background-color: var(--white); }
+    .pass-box.is-active {
+      border-color: var(--berry);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(255, 110, 168, .32), inset 0 4px 9px rgba(42, 18, 32, .08), 0 2px 0 rgba(42, 18, 32, .16);
+    }
+    .pass-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      box-shadow: inset 0 -2px 0 rgba(255, 255, 255, .16);
+      opacity: 0;
+      transform: scale(.35);
+      transition: opacity .12s ease, transform .22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pass-box.is-filled .pass-dot { opacity: 1; transform: scale(1); }
+    .pass-glow {
       position: absolute;
-      display: block;
-      max-width: none;
+      left: var(--slab-pad);
+      bottom: 5px;
+      width: calc((100% - 2 * var(--slab-pad) - 3 * var(--slot-gap)) / 4);
+      height: 22px;
       pointer-events: none;
-      -webkit-user-drag: none;
-      user-select: none;
+      opacity: .38;
+      transform: translateX(calc(var(--active, 0) * (100% + var(--slot-gap))));
+      transition: transform .2s cubic-bezier(0.22, 1, 0.36, 1), opacity .15s ease;
     }
-    #login .stage-plate { left: 0; top: 0; width: 400px; height: 300px; }
-    #login .stage-glow {
-      left: 204px; top: 148px;
-      width: 50px; height: 41px;
-      opacity: .32;
-      transition: opacity .15s ease;
+    .pass-glow::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: 2px;
+      width: 58%; height: 3px;
+      border-radius: 999px;
+      background-color: var(--berry);
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px 1px rgba(232, 46, 111, .8);
     }
-    #login .passcode-input:focus ~ .stage-glow { opacity: 1; }
-    #login .stage-dot { top: 128px; width: 16px; height: 16px; }
-    #login .stage-dot-0 { left: 108px; }
-    #login .stage-dot-1 { left: 164px; }
-    #login .stage-dot-2 { left: 220px; }
-    #login .stage-dot-3 { left: 276px; }
-
-    /* Le vrai champ et le vrai bouton sont transparents, posés sur les visuels de la référence. */
+    .pass-glow::after {
+      content: "";
+      position: absolute;
+      left: 50%; top: 0;
+      width: 44px; height: 22px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 50% 30%, rgba(255, 110, 168, .95) 0, rgba(255, 110, 168, .35) 45%, rgba(255, 110, 168, 0) 72%);
+      filter: blur(1px);
+    }
+    #login .passcode-input:focus ~ .pass-glow { opacity: 1; }
     #login .passcode-input {
       position: absolute;
-      left: 81px;
-      top: 96px;
-      width: 240px;
-      height: 80px;
-      display: block;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 10px;
+      inset: 0;
+      width: 100%; height: 100%;
+      margin: 0; padding: 0;
+      border: 0; border-radius: 24px;
       background: transparent;
       color: transparent;
       caret-color: transparent;
       font-size: 16px;
-      line-height: 1;
       opacity: 0;
       cursor: text;
       outline: none;
@@ -151,68 +350,104 @@
       appearance: none;
     }
     #login .passcode-input:focus-visible { outline: none; box-shadow: none; }
-
     #login .login-submit {
-      position: absolute;
-      left: 79px;
-      top: 194px;
-      width: 242px;
-      height: 42px;
-      display: block;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: transparent;
-      font-size: 0;
-      cursor: pointer;
-      box-shadow: none;
-      outline: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: background .15s ease, box-shadow .15s ease;
-    }
-    #login .login-submit:hover {
-      background: rgba(255, 255, 255, .055);
-      transform: none;
-    }
-    #login .login-submit:active {
-      background: rgba(0, 0, 0, .14);
-      transform: none;
-    }
-    #login .login-submit:focus-visible {
-      outline: 2px solid #D6F7FF;
-      outline-offset: 3px;
-      box-shadow: 0 0 0 6px rgba(124, 232, 255, .22);
-    }
-    #login .login-submit:disabled {
-      opacity: 1;
-      cursor: progress;
-      background: rgba(0, 0, 0, .16);
-      transform: none;
-    }
-    #login #login-error {
-      position: absolute;
-      left: 50%;
-      top: 244px;
-      transform: translateX(-50%);
-      max-width: 300px;
-      margin: 0;
-      padding: 3px 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      min-height: 58px;
+      margin: 2px 0 0;
+      padding: 8px 9px 8px 24px;
+      border: 2.5px solid var(--ink);
       border-radius: 999px;
-      background: rgba(20, 8, 12, .84);
-      color: #FFD1E2;
+      background-color: var(--rose);
+      color: var(--ink);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--ink);
+      transition: transform .16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .16s cubic-bezier(0.22, 1, 0.36, 1), background-color .16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #login .login-submit:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink); background-color: #FF7FB4; }
+    #login .login-submit:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+    #login .login-submit:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+    #login .login-submit:disabled { cursor: progress; opacity: .82; transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+    #login .btn-arrow {
+      flex: none;
+      display: grid; place-items: center;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: var(--rose);
+      transition: transform .2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #login .login-submit:hover .btn-arrow { transform: translate(2px, -2px) rotate(8deg); }
+    #login .btn-arrow svg { display: block; width: 18px; height: 18px; }
+    #login #login-error {
+      margin: -2px 0 0;
+      padding: 8px 14px;
+      border: 2px solid var(--berry);
+      border-radius: 14px;
+      background-color: #FFE3EE;
+      color: #8A0E41;
       font-family: var(--body);
-      font-weight: 600;
-      font-size: 12px;
+      font-weight: 700;
+      font-size: 13px;
       line-height: 1.35;
       text-align: center;
-      white-space: nowrap;
-      pointer-events: none;
+    }
+    .login-hint {
+      margin: 0;
+      display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+      color: var(--bean);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .login-hint kbd {
+      display: inline-flex; align-items: center;
+      padding: 2px 7px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: var(--display); font-weight: 700; font-size: 9px; letter-spacing: .04em;
+      box-shadow: 0 2px 0 var(--ink);
     }
     @media (prefers-reduced-motion: reduce) {
-      #login-form.shake { animation: none; }
-      #login .login-submit, #login .stage-glow { transition: none; }
+      #login-form.shake .login-card { animation: none; }
+      #login .login-submit, #login .btn-arrow, #login .pass-glow, #login .pass-box, #login .pass-dot, .poster-live .live-dot { transition: none; animation: none; }
+    }
+    @media (max-width: 880px) {
+      .login-shell { display: block; }
+      .login-poster {
+        border-right: 0;
+        border-bottom: 2.5px solid var(--ink);
+        gap: 12px;
+        padding: 14px 16px 18px;
+      }
+      .login-logo { font-size: 30px; padding: 8px 18px 6px; box-shadow: 3px 4px 0 var(--ink); }
+      .poster-badge { font-size: 9px; padding: 7px 11px; }
+      .poster-title { font-size: clamp(28px, 8.4vw, 40px); max-width: 16ch; }
+      .poster-chips li { padding: 5px 10px; font-size: 9px; }
+      .poster-photos { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px 4px 4px; margin-top: 4px; }
+      .poster-photo { border-radius: 18px; box-shadow: 3px 4px 0 var(--ink); }
+      .poster-photo:nth-child(2) { transform: rotate(2deg); aspect-ratio: 1 / 1; }
+      .poster-sticker { width: 86px; height: 86px; font-size: 15px; top: -18px; right: 6px; box-shadow: 3px 4px 0 var(--ink); }
+      .poster-foot { margin-top: 2px; }
+      .poster-clock { font-size: 12px; padding: 6px 11px; }
+      .poster-live { font-size: 9px; padding: 7px 11px; }
+      .login-form { display: block; padding: 20px 14px 28px; }
+      .login-card { width: min(440px, 100%); margin: 0 auto; padding: 19px 18px 17px; gap: 12px; border-radius: 26px; box-shadow: 5px 6px 0 var(--ink); }
+      .passcode-slab { --slab-pad: 12px; --slot-gap: 8px; padding: var(--slab-pad) var(--slab-pad) 25px; border-radius: 20px; }
+      .pass-box { height: 66px; border-radius: 14px; }
+      .pass-dot { width: 16px; height: 16px; }
+      #login .login-submit { min-height: 54px; padding-left: 20px; font-size: 11.5px; }
+      #login .btn-arrow { width: 36px; height: 36px; }
     }
     input[type="password"], input[type="text"] {
       width: 100%;
@@ -349,20 +584,50 @@
 </head>
 <body>
   <div id="login" class="login">
-    <form id="login-form" class="login-form" novalidate>
-      <div class="login-stage" id="login-stage" role="group" aria-label="Milk House Lomé — espace commandes">
-        <img class="stage-plate" src="/admin/login/plate.webp?v=ref3" width="400" height="300" alt="" draggable="false">
-        <input id="token" name="token" class="passcode-input" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="passcode-prompt" required>
-        <img class="stage-glow" id="passcode-glow" src="/admin/login/glow.webp?v=ref3" width="50" height="41" alt="" draggable="false" style="transform: translateX(-112px)">
-        <img class="stage-dot stage-dot-0" src="/admin/login/dot-1.webp?v=ref3" width="16" height="16" alt="" draggable="false" hidden>
-        <img class="stage-dot stage-dot-1" src="/admin/login/dot-2.webp?v=ref3" width="16" height="16" alt="" draggable="false" hidden>
-        <img class="stage-dot stage-dot-2" src="/admin/login/dot-2.webp?v=ref3" width="16" height="16" alt="" draggable="false" hidden>
-        <img class="stage-dot stage-dot-3" src="/admin/login/dot-2.webp?v=ref3" width="16" height="16" alt="" draggable="false" hidden>
-        <button class="login-submit" type="submit" id="login-btn"><span class="sr-only" id="login-btn-label">Login to account</span></button>
-        <p id="login-error" class="error" role="alert" hidden></p>
-        <label id="passcode-prompt" class="sr-only" for="token">Enter your passcode below.</label>
-      </div>
-    </form>
+    <div class="login-shell">
+      <section class="login-poster" aria-label="Milk House Lomé">
+        <div class="poster-top">
+          <h1 class="login-logo">milk house <span>lomé</span></h1>
+          <span class="poster-badge">espace équipe</span>
+        </div>
+        <p class="poster-title">les commandes du milk house, en direct.</p>
+        <ul class="poster-chips" aria-label="Ce que vous gérez ici">
+          <li>commandes</li>
+          <li>tickets</li>
+          <li>livraisons</li>
+        </ul>
+        <div class="poster-photos" aria-hidden="true">
+          <figure class="poster-photo"><img src="/framer/images/mh-extra/freakshake-chocolat-noir.jpg" width="1024" height="1024" alt="" draggable="false"></figure>
+          <figure class="poster-photo"><img src="/framer/images/mh-extra/gaufre-oreo.jpg" width="1024" height="1024" alt="" draggable="false"></figure>
+          <figure class="poster-photo"><img src="/framer/images/mh-extra/glace-fraise.jpg" width="1024" height="1024" alt="" draggable="false"></figure>
+          <span class="poster-sticker">15h–23h<br>avénou, lomé</span>
+        </div>
+        <div class="poster-foot">
+          <span class="poster-clock" id="lome-clock">lomé · --:--</span>
+          <span class="poster-live"><span class="live-dot" aria-hidden="true"></span>espace admin</span>
+        </div>
+      </section>
+      <form id="login-form" class="login-form" novalidate>
+        <div class="login-card" id="login-card" role="group" aria-label="Milk House Lomé — espace commandes">
+          <span class="login-kicker">accès réservé</span>
+          <label id="passcode-prompt" class="login-title" for="token">Entrez votre code d’accès ci-dessous.</label>
+          <div class="passcode-slab">
+            <div class="pass-box" aria-hidden="true"><span class="pass-dot"></span></div>
+            <div class="pass-box" aria-hidden="true"><span class="pass-dot"></span></div>
+            <div class="pass-box" aria-hidden="true"><span class="pass-dot"></span></div>
+            <div class="pass-box" aria-hidden="true"><span class="pass-dot"></span></div>
+            <span class="pass-glow" id="passcode-glow" aria-hidden="true"></span>
+            <input id="token" name="token" class="passcode-input" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="passcode-prompt" required>
+          </div>
+          <button class="login-submit" type="submit" id="login-btn">
+            <span id="login-btn-label">Ouvrir les commandes</span>
+            <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+          </button>
+          <p id="login-error" class="error" role="alert" hidden></p>
+          <p class="login-hint"><kbd>Entrée</kbd> pour valider · code fourni par l’équipe</p>
+        </div>
+      </form>
+    </div>
   </div>
 
   <div id="app" hidden>
@@ -482,29 +747,35 @@
       const loginBtn = $("#login-btn");
       const tokenInput = $("#token");
       const loginBtnLabel = $("#login-btn-label");
-      const loginStage = $("#login-stage");
-      const passcodeDots = Array.from(document.querySelectorAll("#login .stage-dot"));
+      const passcodeSlab = $("#login .passcode-slab");
+      const passBoxes = Array.from(document.querySelectorAll("#login .pass-box"));
       const passcodeGlow = $("#passcode-glow");
+      const lomeClock = $("#lome-clock");
 
-      // La scène fait 400x300 ; elle reste proportionnelle et centrée sur tous les écrans.
-      function fitLoginStage() {
-        if (!loginStage) return;
-        const scale = Math.min(window.innerWidth / 400, window.innerHeight / 300);
-        loginStage.style.setProperty("--stage-scale", String(scale));
-        loginView.classList.toggle("is-scaled", Math.abs(scale - 1) > 0.001);
+      // Horloge de Lomé (Afrique/Lomé = UTC) affichée dans l'affiche, chiffres tabulaires.
+      function tickClock() {
+        if (!lomeClock) return;
+        try {
+          const time = new Date().toLocaleTimeString("fr-FR", { timeZone: "Africa/Lome", hour: "2-digit", minute: "2-digit" });
+          lomeClock.textContent = `lomé · ${time}`;
+        } catch {
+          lomeClock.textContent = "lomé · 10:12";
+        }
       }
-      window.addEventListener("resize", fitLoginStage);
+      tickClock();
+      setInterval(tickClock, 20000);
 
       // Au-delà de 4 caractères, le champ accepte toujours le code complet ; les 4 points restent affichés.
       function renderPasscode() {
         const len = tokenInput.value.length;
-        passcodeDots.forEach((dot, i) => { dot.hidden = i >= len; });
+        passBoxes.forEach((box, i) => box.classList.toggle("is-filled", i < len));
         const active = len < 4 ? len : -1;
+        passBoxes.forEach((box, i) => box.classList.toggle("is-active", i === active));
         if (active < 0) {
           passcodeGlow.hidden = true;
         } else {
           passcodeGlow.hidden = false;
-          passcodeGlow.style.transform = `translateX(${(active - 2) * 56}px)`;
+          passcodeSlab.style.setProperty("--active", String(active));
         }
       }
       tokenInput.addEventListener("input", () => {
@@ -619,7 +890,6 @@
         appView.hidden = true;
         loginView.hidden = false;
         document.body.classList.add("login-open");
-        fitLoginStage();
         loginError.hidden = !message;
         loginError.textContent = message || "";
         if (!message) tokenInput.removeAttribute("aria-invalid");
@@ -959,7 +1229,7 @@
         const ok = await loadOrders(true);
         loginBtn.disabled = false;
         loginBtn.removeAttribute("aria-busy");
-        loginBtnLabel.textContent = "Login to account";
+        loginBtnLabel.textContent = "Ouvrir les commandes";
         if (ok) {
           localStorage.setItem(TOKEN_KEY, token);
           $("#token").value = "";
@@ -1013,7 +1283,6 @@
       });
 
       /* ---------- Démarrage ---------- */
-      fitLoginStage();
       syncSoundBtn();
       if (token) {
         showApp();
