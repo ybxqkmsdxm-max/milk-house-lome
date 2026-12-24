@@ -3586,8 +3586,20 @@ html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-logo-only 
   transform: rotate(-4deg) scale(1);
 }
 
-#main nav[data-framer-name="Phone"] .mh-brand-logo {
-  height: 40px;
+/* Nav mobile : le nom « milk house » en Modak, aligné sur la nav PC. */
+#main nav[data-framer-name="Phone"] [data-framer-name="Brand"] p {
+  display: flex;
+  align-items: center;
+}
+
+#main nav[data-framer-name="Phone"] .mh-brand-name {
+  display: block;
+  font-family: "Modak", "Modak Placeholder", sans-serif;
+  font-size: clamp(24px, 8.5vw, 34px);
+  font-weight: 400;
+  line-height: 1;
+  color: #2A1220;
+  white-space: nowrap;
 }
 
 #main [data-framer-name="Footer Bottom"] {

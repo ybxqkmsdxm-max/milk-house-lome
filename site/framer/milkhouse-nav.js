@@ -564,6 +564,20 @@
         }
         return;
       }
+      // Nav mobile : le nom « milk house » (comme sur PC), pas la pastille logo.
+      if (brand.closest('nav[data-framer-name="Phone"]')) {
+        const leaf = brand.querySelector("p");
+        if (!leaf) return;
+        if (!leaf.querySelector(".mh-brand-name")) {
+          leaf.replaceChildren();
+          const name = document.createElement("span");
+          name.className = "mh-brand-name";
+          name.textContent = "milk house";
+          leaf.appendChild(name);
+        }
+        brand.setAttribute("aria-label", "Milk House Lomé — accueil");
+        return;
+      }
       const leaf = brand.querySelector("p");
       if (!leaf || leaf.querySelector("img.mh-brand-logo")) return;
       leaf.replaceChildren();
