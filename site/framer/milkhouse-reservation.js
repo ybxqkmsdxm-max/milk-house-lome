@@ -7,7 +7,7 @@
  *  - Mobile & tablette  : « Tear-Off Booking » — bloc de feuilles à déchirer
  *    (reliure, perforation zigzag, drag > 110px = feuille arrachée, feuille
  *    suivante révélée), créneaux en pills sous le jour.
- * Le formulaire d'origine (milkhouse-forms.js, POST /api/request) est
+ * Le formulaire d'origine (milkhouse-forms.js, envoi WhatsApp) est
  * conservé tel quel : on le déplace dans notre ligne, on ne le reconstruit pas.
  */
 (() => {
@@ -1324,11 +1324,11 @@
     };
     /* Commande issue du panier : bloc figé (texte non éditable, rendu en dur
        hors champ de saisie). Le vrai textarea du formulaire reste dans le DOM,
-       masqué, et reçoit le texte complet pour l'envoi /api/request. */
+       masqué, et reçoit le texte complet pour l'envoi WhatsApp. */
     /* Affichage compact de la commande figée : si le détail est long, on ne
        montre que le début de chaque ligne (ellipsis) et les 2 premiers
        articles, mais le PRIX TOTAL reste toujours visible. Le texte complet
-       reste dans le textarea masqué pour l'envoi /api/request. */
+       reste dans le textarea masqué pour l'envoi WhatsApp. */
     const renderOrderLock = (lock, text) => {
       lock.textContent = "";
       const all = String(text || "").split("\n");
@@ -1454,7 +1454,7 @@
       }
       if (deptEl) deptEl.value = CUB_NAMES[i] || "";
       // Le champ « type » du formulaire est masqué dans le papier : on
-      // synchronise sa pastille pour que /api/request reçoive le bon type.
+      // synchronise sa pastille pour que le message WhatsApp reçoive le bon type.
       const typeBtn = form.querySelector(`button[data-val="${CUB_NAMES[i]}"]`);
       if (typeBtn) typeBtn.click();
     }
@@ -1501,7 +1501,7 @@
       }
       selectCubby(i);
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026au")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026av")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1549,7 +1549,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026au";
+        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026av";
         logoImg.alt = "Milk House Lomé";
         brandEl.replaceChildren();
         brandEl.appendChild(logoImg);

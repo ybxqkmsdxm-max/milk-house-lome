@@ -3072,7 +3072,7 @@ body.mh-drawer-open {
    Milk House Lomé — #18 Réservation : glacière à casiers + papier (tous écrans)
    Web-clone de la preview Marketplace Tactile Forms (RECON/tactile-src) :
    le meuble glacière (SVG) et sa feuille de commande sont utilisés en PC
-   comme en mobile/tablette. Le formulaire /api/request existant est conservé
+   comme en mobile/tablette. Le formulaire existant est conservé (envoi WhatsApp)
    intact, seuls les styles changent.
    ========================================================================== */
 
@@ -3274,7 +3274,7 @@ body.mh-drawer-open {
    aucune règle de masquage ici, il doit rester visible et fonctionnel. */
 
 /* Formulaire réel dans le papier : rangées façon source, champs branchés sur
-   les inputs existants (envoi /api/request inchangé). */
+   les inputs existants (envoi WhatsApp). */
 #main .mh-reservation--tactile .mh-typefield-hidden {
   display: none !important;
 }

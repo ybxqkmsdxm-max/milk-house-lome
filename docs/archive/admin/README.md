@@ -31,10 +31,12 @@ Il est volontairement placé hors de `site/` : il n'est donc **pas déployé**.
   (`lib/orders.mjs`).
 - Tables `users` / `sessions` de `db/schema.sql`.
 
-Les commandes publiques (`POST /api/order`, `GET /api/order?id=`, `POST /api/request`)
-et les notifications restent en place. Les tables D1 `users` et `sessions` de
-production n'ont pas été supprimées (aucune donnée détruite ; aucun mot de passe
-n'est stocké dans ce dossier).
+Les commandes et demandes publiques passent désormais par WhatsApp
+(`https://wa.me/22870274343`, +228 70 27 43 43). Les anciens endpoints
+`POST /api/order`, `GET /api/order?id=`, `POST /api/request` répondent `410`
+avec le lien WhatsApp, sans stockage ni notification. Les tables D1 `orders`,
+`users` et `sessions` de production n'ont pas été supprimées (aucune donnée
+détruite ; aucun mot de passe n'est stocké dans ce dossier).
 
 ## Pour restaurer si le client le redemande
 

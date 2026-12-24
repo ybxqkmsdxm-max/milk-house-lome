@@ -3,17 +3,10 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  normalizeOrder,
-  normalizeRequest,
-  genOrderId,
-  publicOrder,
-} from "./lib/orders.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "site");
 const PORT = Number(process.env.PORT || 4174);
-const ORDERS_FILE = path.join(__dirname, ".cache", "orders-local.json");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -39,42 +32,6 @@ const MIME = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-/* ---------- Stockage local des commandes (.cache/orders-local.json) ---------- */
-
-const readOrders = () => {
-  try {
-    const parsed = JSON.parse(fs.readFileSync(ORDERS_FILE, "utf8"));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-};
-
-const writeOrders = (orders) => {
-  fs.mkdirSync(path.dirname(ORDERS_FILE), { recursive: true });
-  fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2));
-};
-
-const readJsonBody = (req) =>
-  new Promise((resolve, reject) => {
-    let raw = "";
-    req.on("data", (chunk) => {
-      raw += chunk;
-      if (raw.length > 65536) {
-        reject(Object.assign(new Error("Requête trop volumineuse."), { status: 413 }));
-        req.destroy();
-      }
-    });
-    req.on("end", () => {
-      try {
-        resolve(raw ? JSON.parse(raw) : null);
-      } catch {
-        reject(Object.assign(new Error("Requête invalide."), { status: 400 }));
-      }
-    });
-    req.on("error", reject);
-  });
-
 const API_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -88,66 +45,28 @@ const sendJson = (res, data, status = 200) => {
   res.end(JSON.stringify(data));
 };
 
-async function handleApi(req, res, u) {
+/* Les commandes et demandes passent par WhatsApp : les anciens endpoints
+   répondent 410 avec le lien direct, sans stockage ni notification. */
+function handleApi(req, res, u) {
   if (req.method === "OPTIONS") {
     res.writeHead(204, API_HEADERS);
     return res.end();
   }
   const cleanPath = u.pathname.replace(/\/+$/, "") || "/";
 
-  try {
-    if (cleanPath === "/api/order" && req.method === "POST") {
-      const body = await readJsonBody(req);
-      const parsed = normalizeOrder(body);
-      if (!parsed.ok) return sendJson(res, { ok: false, error: parsed.error }, 400);
-      const orders = readOrders();
-      let id;
-      do {
-        id = genOrderId("MH");
-      } while (orders.some((o) => o.id === id));
-      const now = new Date().toISOString();
-      const row = { id, created_at: now, updated_at: now, status: "nouvelle", ...parsed.data };
-      orders.unshift(row);
-      writeOrders(orders);
-      console.log(`[commande] ${row.id} · ${row.subject} · ${row.name} · ${row.phone} · ${row.total} FCFA`);
-      return sendJson(
-        res,
-        { ok: true, orderId: row.id, status: row.status, total: row.total, createdAt: row.created_at },
-        201
-      );
-    }
-
-    if (cleanPath === "/api/order" && req.method === "GET") {
-      const id = (u.searchParams.get("id") || "").trim().toUpperCase();
-      if (!/^MH-[A-Z2-9]{6}$/.test(id)) return sendJson(res, { ok: false, error: "Référence invalide." }, 400);
-      const row = readOrders().find((o) => o.id === id);
-      if (!row) return sendJson(res, { ok: false, error: "Commande introuvable." }, 404);
-      return sendJson(res, { ok: true, order: publicOrder(row) });
-    }
-
-    if (cleanPath === "/api/request" && req.method === "POST") {
-      const body = await readJsonBody(req);
-      const parsed = normalizeRequest(body);
-      if (!parsed.ok) return sendJson(res, { ok: false, error: parsed.error }, 400);
-      const orders = readOrders();
-      let id;
-      do {
-        id = genOrderId("DM");
-      } while (orders.some((o) => o.id === id));
-      const now = new Date().toISOString();
-      const row = { id, created_at: now, updated_at: now, status: "nouvelle", ...parsed.data };
-      orders.unshift(row);
-      writeOrders(orders);
-      console.log(`[demande] ${row.id} · ${row.subject} · ${row.name} · ${row.phone}`);
-      return sendJson(res, { ok: true, id: row.id, reference: row.id, createdAt: row.created_at }, 201);
-    }
-
-    return sendJson(res, { ok: false, error: "Route inconnue." }, 404);
-  } catch (err) {
-    const status = Number(err?.status) || 500;
-    if (status >= 500) console.error("API error", err);
-    return sendJson(res, { ok: false, error: status < 500 ? err.message : "Erreur serveur, réessayez." }, status);
+  if (cleanPath === "/api/order" || cleanPath === "/api/request") {
+    return sendJson(
+      res,
+      {
+        ok: false,
+        error: "Les commandes et demandes passent désormais par WhatsApp au +228 70 27 43 43.",
+        whatsapp: "https://wa.me/22870274343",
+      },
+      410
+    );
   }
+
+  return sendJson(res, { ok: false, error: "Route inconnue." }, 404);
 }
 
 /* ---------- Serveur HTTP ---------- */

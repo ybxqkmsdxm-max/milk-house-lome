@@ -1,7 +1,26 @@
-/* Milk House Lomé — Formulaire de commande express & réservation (envoi direct sur le site) */
+/* Milk House Lomé — Formulaire de commande express & réservation (envoi direct sur WhatsApp) */
 (() => {
   if (window.__mhFormsInitialized) return;
   window.__mhFormsInitialized = true;
+
+  /* Toutes les commandes/demandes passent par WhatsApp (plus de backend admin). */
+  const MH_WHATSAPP_NUMBER = "22870274343";
+  const MH_WHATSAPP_LABEL = "+228 70 27 43 43";
+  const buildWhatsAppUrl = (text) =>
+    `https://wa.me/${MH_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  const openWhatsApp = (url) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    try {
+      a.click();
+    } finally {
+      a.remove();
+    }
+  };
 
   const inputStyle = {
     width: "100%",
@@ -161,7 +180,7 @@
 
     const submitBtn = document.createElement("button");
     submitBtn.type = "submit";
-    submitBtn.textContent = "envoyer ma demande";
+    submitBtn.textContent = "envoyer sur WhatsApp";
     Object.assign(submitBtn.style, {
       width: "100%",
       marginTop: "4px",
@@ -189,7 +208,7 @@
     });
 
     const hint = document.createElement("span");
-    hint.textContent = "Réponse par téléphone ou sur place · Avénou (La Bodega), Lomé · +228 70 27 43 43";
+    hint.textContent = `Envoi direct sur WhatsApp au ${MH_WHATSAPP_LABEL} · Avénou (La Bodega), Lomé`;
     Object.assign(hint.style, {
       fontFamily: "'Familjen Grotesk', sans-serif",
       fontSize: "12px",
@@ -215,10 +234,10 @@
       background: "#FFFFFF",
     });
 
-    const showSuccess = (reference, who, phone) => {
+    const showSuccess = (waUrl, who) => {
       success.replaceChildren();
       const badge = document.createElement("span");
-      badge.textContent = "demande enregistrée ✓";
+      badge.textContent = "prêt pour WhatsApp ✓";
       Object.assign(badge.style, {
         fontFamily: "'Unbounded', sans-serif",
         fontWeight: "700",
@@ -230,7 +249,7 @@
         border: "2px solid #2A1220",
       });
       const refEl = document.createElement("div");
-      refEl.textContent = reference ? `référence ${reference}` : "merci !";
+      refEl.textContent = "envoyez sur WhatsApp";
       Object.assign(refEl.style, {
         fontFamily: "'Unbounded', sans-serif",
         fontWeight: "800",
@@ -240,7 +259,7 @@
         letterSpacing: "-0.02em",
       });
       const txt = document.createElement("p");
-      txt.textContent = `${who}, votre demande a bien été transmise au bar. Nous vous rappelons au ${phone} pour confirmer.`;
+      txt.textContent = `${who}, votre récapitulatif est prérempli dans WhatsApp au ${MH_WHATSAPP_LABEL}. Appuyez sur « envoyer » dans WhatsApp pour confirmer — le bar vous répond directement.`;
       Object.assign(txt.style, {
         margin: "0",
         fontFamily: "'Familjen Grotesk', sans-serif",
@@ -248,16 +267,34 @@
         lineHeight: "1.5",
         color: "#5C3348",
       });
+      const waLink = document.createElement("a");
+      waLink.href = waUrl;
+      waLink.target = "_blank";
+      waLink.rel = "noopener noreferrer";
+      waLink.textContent = "ouvrir WhatsApp ↗";
+      Object.assign(waLink.style, {
+        marginTop: "4px",
+        padding: "12px 20px",
+        borderRadius: "999px",
+        border: "2px solid #2A1220",
+        background: "#2A1220",
+        color: "#FFFFFF",
+        fontFamily: "'Unbounded', sans-serif",
+        fontWeight: "700",
+        fontSize: "12px",
+        textTransform: "lowercase",
+        textDecoration: "none",
+      });
       const again = document.createElement("button");
       again.type = "button";
-      again.textContent = "envoyer une autre demande";
+      again.textContent = "nouvelle demande";
       Object.assign(again.style, {
         marginTop: "4px",
         padding: "11px 18px",
         borderRadius: "999px",
         border: "2px solid #2A1220",
-        background: "#2A1220",
-        color: "#FFFFFF",
+        background: "#FFFFFF",
+        color: "#2A1220",
         fontFamily: "'Unbounded', sans-serif",
         fontWeight: "700",
         fontSize: "11px",
@@ -273,12 +310,12 @@
         errorEl.hidden = true;
         submitBtn.disabled = false;
         submitBtn.style.opacity = "1";
-        submitBtn.textContent = "envoyer ma demande";
+        submitBtn.textContent = "envoyer sur WhatsApp";
         success.hidden = true;
         fields.hidden = false;
         nameInput.focus();
       });
-      success.append(badge, refEl, txt, again);
+      success.append(badge, refEl, txt, waLink, again);
       fields.hidden = true;
       success.hidden = false;
     };
@@ -291,7 +328,7 @@
     const setBusy = (busy) => {
       submitBtn.disabled = busy;
       submitBtn.style.opacity = busy ? "0.65" : "1";
-      submitBtn.textContent = busy ? "envoi en cours…" : "envoyer ma demande";
+      submitBtn.textContent = busy ? "ouverture de WhatsApp…" : "envoyer sur WhatsApp";
     };
 
     root.append(fields, success);
@@ -300,7 +337,7 @@
       form.dataset.mhRequestBound = "1";
       form.addEventListener(
         "submit",
-        async (ev) => {
+        (ev) => {
           ev.preventDefault();
           ev.stopPropagation();
           errorEl.hidden = true;
@@ -318,29 +355,32 @@
 
           setBusy(true);
           try {
-            const res = await fetch("/api/request", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ type: selectedType, name: who, phone, time: when, details }),
-            });
-            const data = await res.json().catch(() => null);
-            if (!res.ok || !data || !data.ok) {
-              throw new Error((data && data.error) || "L'envoi a échoué, réessayez.");
-            }
-            showSuccess(data.reference || data.id || "", who, phone);
-            // Commande passée depuis le panier : vider le panier après envoi.
+            const lines = [
+              "Bonjour Milk House Lomé 👋",
+              "",
+              "Nouvelle commande WhatsApp :",
+              `Type : ${selectedType}`,
+              `Nom : ${who}`,
+              `Téléphone : ${phone}`,
+            ];
+            if (when) lines.push(`Heure souhaitée : ${when}`);
+            lines.push("", details);
+            const waUrl = buildWhatsAppUrl(lines.join("\n"));
+            openWhatsApp(waUrl);
+            showSuccess(waUrl, who);
+            // Commande issue du panier : le panier est vidé une fois le
+            // récapitulatif WhatsApp ouvert.
             if (/Ma commande\s*:/i.test(details)) {
               window.dispatchEvent(
                 new CustomEvent("milkhouse:order-sent", {
-                  detail: { reference: data.reference || data.id || "" },
+                  detail: { channel: "whatsapp" },
                 })
               );
             }
           } catch (err) {
             setBusy(false);
             showError(
-              (err && err.message) ||
-                "Connexion impossible. Réessayez ou appelez le +228 70 27 43 43."
+              "Impossible d'ouvrir WhatsApp. Réessayez ou écrivez au " + MH_WHATSAPP_LABEL + "."
             );
           }
         },

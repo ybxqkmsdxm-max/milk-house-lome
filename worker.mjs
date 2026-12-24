@@ -1,13 +1,6 @@
-// Worker Cloudflare : API commandes/demandes (D1), pages dynamiques /menu/<slug>,
-// découpage ?range= des fichiers CMS Framer (.framercms) et redirections historiques.
-import {
-  normalizeOrder,
-  normalizeRequest,
-  genOrderId,
-  sendNotifications,
-  publicOrder,
-  safeParseItems,
-} from "./lib/orders.mjs";
+// Worker Cloudflare : pages dynamiques /menu/<slug>, découpage ?range= des
+// fichiers CMS Framer (.framercms) et redirections historiques.
+// Les commandes et demandes du site public passent par WhatsApp.
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -25,115 +18,25 @@ const json = (data, status = 200) =>
     },
   });
 
-const readJson = async (request) => {
-  try {
-    return await request.json();
-  } catch {
-    return null;
-  }
-};
+const WHATSAPP_LABEL = "+228 70 27 43 43";
+const WHATSAPP_URL = "https://wa.me/22870274343";
 
-async function insertOrder(env, data, prefix) {
-  if (!env.DB) {
-    const err = new Error("DB_NOT_CONFIGURED");
-    err.code = "DB_NOT_CONFIGURED";
-    throw err;
-  }
-  const now = new Date().toISOString();
-  for (let attempt = 0; attempt < 6; attempt++) {
-    const row = {
-      id: genOrderId(prefix),
-      created_at: now,
-      updated_at: now,
-      status: "nouvelle",
-      ...data,
-    };
-    try {
-      await env.DB.prepare(
-        `INSERT INTO orders (id, created_at, updated_at, kind, subject, mode, name, phone, note, total, items, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-        .bind(
-          row.id,
-          row.created_at,
-          row.updated_at,
-          row.kind,
-          row.subject,
-          row.mode,
-          row.name,
-          row.phone,
-          row.note,
-          row.total,
-          JSON.stringify(row.items || []),
-          row.status
-        )
-        .run();
-      return row;
-    } catch (err) {
-      if (!/UNIQUE|constraint/i.test(String(err?.message || err))) throw err;
-    }
-  }
-  throw new Error("ORDER_ID_COLLISION");
-}
-
-function scheduleNotify(env, row, ctx) {
-  const job = sendNotifications(env, row).catch(() => {});
-  if (ctx && typeof ctx.waitUntil === "function") {
-    ctx.waitUntil(job);
-    return;
-  }
-  return job;
-}
-
-async function handleApi(request, env, url, ctx) {
+function handleApi(request, url) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
   const path = url.pathname.replace(/\/+$/, "") || "/";
-  const method = request.method;
-
-  try {
-    // --- Commande panier (client) ---
-    if (path === "/api/order" && method === "POST") {
-      const body = await readJson(request);
-      const parsed = normalizeOrder(body);
-      if (!parsed.ok) return json({ ok: false, error: parsed.error }, 400);
-      const row = await insertOrder(env, parsed.data, "MH");
-      await scheduleNotify(env, row, ctx);
-      return json(
-        { ok: true, orderId: row.id, status: row.status, total: row.total, createdAt: row.created_at },
-        201
-      );
-    }
-
-    // --- Suivi public d'une commande (sans données personnelles) ---
-    if (path === "/api/order" && method === "GET") {
-      const id = (url.searchParams.get("id") || "").trim().toUpperCase();
-      if (!/^MH-[A-Z2-9]{6}$/.test(id)) return json({ ok: false, error: "Référence invalide." }, 400);
-      if (!env.DB) return json({ ok: false, error: "Service de commande non configuré." }, 503);
-      const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(id).first();
-      if (!row) return json({ ok: false, error: "Commande introuvable." }, 404);
-      return json({ ok: true, order: publicOrder({ ...row, items: safeParseItems(row.items) }) });
-    }
-
-    // --- Demande formulaire (commande express, livraison, réservation groupe) ---
-    if (path === "/api/request" && method === "POST") {
-      const body = await readJson(request);
-      const parsed = normalizeRequest(body);
-      if (!parsed.ok) return json({ ok: false, error: parsed.error }, 400);
-      const row = await insertOrder(env, parsed.data, "DM");
-      await scheduleNotify(env, row, ctx);
-      return json({ ok: true, id: row.id, reference: row.id, createdAt: row.created_at }, 201);
-    }
-
-    return json({ ok: false, error: "Route inconnue." }, 404);
-  } catch (err) {
-    if (err?.code === "DB_NOT_CONFIGURED") {
-      return json({ ok: false, error: "Service de commande non configuré." }, 503);
-    }
-    console.error("API error", err);
-    return json({ ok: false, error: "Erreur serveur, réessayez dans un instant." }, 500);
+  if (path === "/api/order" || path === "/api/request") {
+    return json(
+      {
+        ok: false,
+        error: `Les commandes et demandes passent désormais par WhatsApp au ${WHATSAPP_LABEL}.`,
+        whatsapp: WHATSAPP_URL,
+      },
+      410
+    );
   }
+  return json({ ok: false, error: "Route inconnue." }, 404);
 }
 
 export default {
@@ -141,7 +44,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith("/api/")) {
-      return handleApi(request, env, url, ctx);
+      return handleApi(request, url);
     }
 
     if (/^\/(?:roastery|wholesale)(?:\/|$)/i.test(url.pathname)) {
