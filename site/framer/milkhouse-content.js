@@ -331,25 +331,25 @@
     "weekend bar": "ambiance & week-end",
     "will convince you to try the filter.": "vous fait découvrir le Tropical Passion sans hésiter.",
 
-    // --- Avis clients (RVNR91KUa) ---
-    sofia: "akouvi",
+    // --- Synthèse des avis Google Maps (RVNR91KUa) ---
+    sofia: "note moyenne",
     "came in for a flat white, stayed three hours. the almond croissant is a personality trait now.":
-      "je suis passée pour un freak magnum à La Bodega, on est restés toute la soirée. la gaufre nutella est incroyable.",
-    marcus: "kokou",
+      "4,2 sur 5, sur 119 avis Google Maps. Données relevées le 24 décembre 2026.",
+    marcus: "avis consultés",
     "the cold brew fixed my monday. the staff remembered my name on the second visit, which felt illegal.":
-      "le king shake caramel bien glacé a sauvé ma fin d’après-midi à Avénou. service ultra rapide et souriant.",
-    hana: "nadège",
+      "les milkshakes sont le thème le plus cité dans les avis consultés.",
+    hana: "milkshakes",
     "tiramisu is coffee-forward and not too sweet, which is exactly what i want from a dessert at 11am.":
-      "les milkshakes aux fruits sont vraiment frais et pas écœurants, gros coup de cœur pour le tropical passion.",
-    olly: "éric",
+      "plusieurs commentaires apprécient des recettes équilibrées et peu sucrées.",
+    olly: "cadre & loisirs",
     "best decaf in manchester, and i will die on that hill. also great music.":
-      "meilleur bar à milkshakes de Lomé, et le cadre chez La Bodega le soir est juste parfait.",
+      "le cadre et le mini-golf figurent aussi parmi les points mentionnés.",
+    charlotte: "accueil",
     "perfect place for a solo coffee that turns into two hours and a second bun. no one rushes you.":
-      "super adresse pour se poser entre amis après le boulot avec un cookies hookie et une gaufre spéculos.",
-    dev: "séverin",
+      "certains avis signalent que l’accueil peut être amélioré.",
+    dev: "source",
     "did the latte art class with my sister. made one heart, eleven blobs, zero regrets.":
-      "on a testé le velours baileys et la gaufre éclipse noire le week-end dernier, zéro regret.",
-
+      "les commentaires d’origine sont consultables sur la fiche Google Maps.",
     // --- Adresse / Visite (Q2qR3hR4K & lPpyveOVz) ---
     "dollop ancoats": "milk house · avénou (la bodega)",
     "the original café & roastery": "comptoir principal & terrasse",
