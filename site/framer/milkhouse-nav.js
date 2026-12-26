@@ -599,6 +599,35 @@
   };
 
   /* --- Mobile Sticky Bottom Commander Bar --- */
+  /* La barre fixe passait par-dessus le bas du formulaire de réservation
+     (#book) pendant le remplissage : on la replie dès que le formulaire est
+     visible dans le viewport ou qu'un de ses champs a le focus. */
+  const reservationFormInView = () => {
+    if (window.innerWidth > 809) return false;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const forms = document.querySelectorAll(
+      '#main section[data-framer-name="Book"] form, #main [data-mh-request-form="1"]'
+    );
+    for (const f of forms) {
+      const r = f.getBoundingClientRect();
+      if (r.width > 10 && r.height > 10 && r.top < vh && r.bottom > 0) return true;
+    }
+    return false;
+  };
+
+  const stickyModalOpen = () =>
+    !!document.querySelector(".framer-QIFHT.framer-v-3m3g2g") ||
+    [...document.querySelectorAll('[role="dialog"]')].some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
+    });
+
+  const applyStickyVisibility = (bar) => {
+    if (!bar) return;
+    const isMobile = window.innerWidth <= 809;
+    bar.classList.toggle("mh-hidden", !isMobile || stickyModalOpen() || reservationFormInView());
+  };
+
   const syncMobileStickyBar = () => {
     if (!document.body) return;
     let bar = document.getElementById("mh-mobile-sticky-bar");
@@ -680,14 +709,8 @@
     }
 
     const isMobile = window.innerWidth <= 809;
-    const modalOpen =
-      !!document.querySelector(".framer-QIFHT.framer-v-3m3g2g") ||
-      [...document.querySelectorAll('[role="dialog"]')].some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none";
-      });
     document.body.classList.toggle("mh-has-sticky-bar", isMobile);
-    bar.classList.toggle("mh-hidden", !isMobile || modalOpen);
+    applyStickyVisibility(bar);
 
     const count = getBasketCount();
     const total = getBasketSubtotal();
@@ -713,6 +736,41 @@
 
   window.addEventListener("milkhouse:basket", syncMobileStickyBar);
   window.addEventListener("resize", syncMobileStickyBar, { passive: true });
+
+  /* Masquage immédiat au défilement / focus dans le formulaire, sans attendre
+     le rafraîchissement différé de la barre. */
+  let stickyRaf = 0;
+  const syncStickyVisibility = () => {
+    if (stickyRaf) return;
+    stickyRaf = requestAnimationFrame(() => {
+      stickyRaf = 0;
+      applyStickyVisibility(document.getElementById("mh-mobile-sticky-bar"));
+    });
+  };
+  window.addEventListener("scroll", syncStickyVisibility, { passive: true });
+  window.addEventListener("resize", syncStickyVisibility, { passive: true });
+  document.addEventListener(
+    "focusin",
+    (e) => {
+      const t = e.target;
+      if (window.innerWidth > 809 || !t || !t.closest) return;
+      if (!t.closest('#main section[data-framer-name="Book"], [data-mh-request-form="1"]')) return;
+      const bar = document.getElementById("mh-mobile-sticky-bar");
+      if (bar) bar.classList.add("mh-hidden");
+    },
+    true
+  );
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      const t = e.target;
+      if (!t || !t.closest || !t.closest("#book")) return;
+      syncStickyVisibility();
+      window.setTimeout(syncStickyVisibility, 120);
+      window.setTimeout(syncStickyVisibility, 600);
+    },
+    { passive: true }
+  );
   setInterval(() => {
     syncBrandLogos();
     const bar = document.getElementById("mh-mobile-sticky-bar");

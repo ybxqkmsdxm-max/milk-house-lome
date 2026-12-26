@@ -196,6 +196,7 @@ body.mh-drawer-open {
 
   #mh-mobile-sticky-bar.mh-hidden {
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transform: translateY(18px);
   }
@@ -3158,6 +3159,8 @@ body.mh-drawer-open {
   font-size: 16px !important;
   box-shadow: 0 4px 0 #2A1220;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  scroll-margin-bottom: 110px;
+  scroll-margin-top: 24px;
 }
 
 #main .mh-reservation form input:focus,
@@ -3181,6 +3184,7 @@ body.mh-drawer-open {
 
 #main .mh-reservation form button[type="submit"] {
   box-shadow: 0 6px 0 #FF6EA8;
+  scroll-margin-bottom: 110px;
 }
 
 /* Sélecteur d'heure desktop : pills tactiles par demi-heures.
