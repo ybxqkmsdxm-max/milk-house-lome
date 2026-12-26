@@ -2,6 +2,8 @@
 // fichiers CMS Framer (.framercms) et redirections historiques.
 // Les commandes et demandes du site public passent par WhatsApp.
 
+import { legacyRedirectTarget } from "./lib/legacy-routes.mjs";
+
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -49,6 +51,11 @@ export default {
 
     if (/^\/(?:roastery|wholesale)(?:\/|$)/i.test(url.pathname)) {
       return Response.redirect(new URL("/", url).toString(), 301);
+    }
+
+    const legacyTarget = legacyRedirectTarget(url.pathname);
+    if (legacyTarget) {
+      return Response.redirect(new URL(legacyTarget + url.search, url).toString(), 301);
     }
 
     // Ancien espace admin retire du site (sauvegarde dans docs/archive/admin/) :

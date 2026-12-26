@@ -3,6 +3,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { legacyRedirectTarget } from "./lib/legacy-routes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "site");
@@ -83,6 +84,13 @@ const server = http.createServer((req, res) => {
   // Redirect retired coffee/B2B pages cleanly to Home
   if (/^\/(?:roastery|wholesale)(?:\/|$)/i.test(clean)) {
     res.writeHead(301, { Location: "/" });
+    return res.end();
+  }
+
+  // Anciennes routes du modèle café -> nouvelles routes Milk House
+  const legacyTarget = legacyRedirectTarget(clean);
+  if (legacyTarget) {
+    res.writeHead(301, { Location: legacyTarget + u.search });
     return res.end();
   }
 

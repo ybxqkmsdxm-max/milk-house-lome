@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /menu/_item/
+Disallow: /_shots/
+
+Sitemap: https://milk-house-lome.pages.dev/sitemap.xml

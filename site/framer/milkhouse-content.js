@@ -364,7 +364,7 @@
     "dollop little": "livraison express · grand lomé",
     "the takeaway hatch": "commande express en ligne",
     "Unit 4, Stevenson Square, Northern Quarter, Manchester M1 1FB":
-      "Livraison rapide dans tout Lomé · Offerte dès 15 000 FCFA",
+      "Livraison rapide dans tout Lomé · Offerte dès 10 000 FCFA",
     "mon – fri · 7:00 – 15:00": "lun – ven · 15h – 23h",
     "sat · 9:00 – 14:00": "sam – dim · 14h – 23h",
     "+44 161 555 0177": "+228 70 27 43 43",
@@ -400,7 +400,7 @@
       "oui, vous pouvez venir directement sans réservation ou remplir le formulaire de réservation en ligne pour votre table à La Bodega.",
     "are you dog friendly?": "faites-vous la livraison à lomé ?",
     "very. water bowls by the door, biscuits behind the bar.":
-      "oui, dans tout Lomé aux heures d’ouverture (15h–23h en semaine, 14h–23h le week-end), et la livraison est offerte dès 15 000 FCFA.",
+      "oui, dans tout Lomé aux heures d’ouverture (15h–23h en semaine, 14h–23h le week-end), et la livraison est offerte dès 10 000 FCFA.",
     "do you have wifi and plugs?": "quels parfums proposez-vous ?",
     "yes to both. we keep the long table laptop-free at weekends so everyone gets a seat.":
       "nos bases sont vanille, chocolat, fraise, caramel, oréo, spéculos ou cookie bourbon, selon la recette.",
