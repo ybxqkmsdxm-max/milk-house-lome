@@ -19,7 +19,7 @@
     const now = Date.now();
     if (now - lastDrawerCloseAt < 600) return;
     const closeBtn = document.querySelector(
-      '.framer-QIFHT.framer-v-3m3g2g .framer-cr5om7[aria-label="Close menu"]'
+      '.framer-QIFHT.framer-v-3m3g2g .framer-cr5om7[aria-label="Fermer le menu"]'
     );
     if (closeBtn) {
       lastDrawerCloseAt = now;
@@ -542,7 +542,7 @@
   );
 
   /* --- Logo Milk House : nav (desktop + mobile) et footer --- */
-  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026av";
+  const LOGO_SRC = "framer/milkhouse-logo.svg?v=mh2026bi";
   const syncBrandLogos = () => {
     document.querySelectorAll('[data-framer-name="Brand"]').forEach((brand) => {
       // Nav PC : déployée = texte seul ; repliée = le texte part et le

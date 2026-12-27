@@ -73,6 +73,8 @@
     "every saturday · 10:00": "ven – dim · jusqu’à 23h",
     "a not-very-serious barista class. milk, a few attempts, one heart (almost).":
       "velours baileys, sunset colada ou choco rhum à savourer à La Bodega.",
+    "a not-very-serious barista class. milk, a few attempts, some questionable pours and one heart (almost).":
+      "velours baileys, sunset colada ou choco rhum à savourer à La Bodega.",
     "zero crumbs left": "gaufres chaudes minute",
     "tiramisu, made daily": "dès 3 500 FCFA",
     "soaked in our house espresso every morning. usually gone by three.":
