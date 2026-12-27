@@ -39,6 +39,10 @@
     velocityThreshold: 700,
     swipeRotation: 16,
     exitDuration: 420,
+    // Tap vs glissement : au-delà de ce seuil (px), le geste n'active plus le lien.
+    tapSlop: 8,
+    // Durée pendant laquelle un clic synthétique tardif (iOS Safari) est ignoré.
+    clickGuardMs: 800,
   };
 
   const reduceMotion = () =>
@@ -105,6 +109,10 @@
     let animating = false;
     let drag = null;
     let suppressClick = false;
+    let suppressTimer = 0;
+    let gesture = null; // geste en cours (tap potentiel ou glissement), suivi dès pointerdown
+    let lastDown = null; // point de départ du dernier geste (contrôle des clics retardés iOS)
+    let touchTrack = null; // doigt suivi via touch events (filet Safari iOS)
 
     const isDesktop = () => MQ_DESKTOP.matches;
 
@@ -125,6 +133,25 @@
       }
       stack.style.height = "";
       stack.classList.remove("is-expanded", "is-static");
+    };
+
+    /* Un glissement (au-delà de tapSlop) neutralise l'activation du lien pour
+       tout le geste, y compris le clic synthétique qu'iOS Safari peut émettre
+       après coup. Le prochain pointerdown / touchstart réarme un tap normal. */
+    const armClickGuard = () => {
+      suppressClick = true;
+      if (suppressTimer) window.clearTimeout(suppressTimer);
+      suppressTimer = window.setTimeout(() => {
+        suppressTimer = 0;
+        suppressClick = false;
+      }, SWIPE.clickGuardMs);
+    };
+    const releaseClickGuard = () => {
+      suppressClick = false;
+      if (suppressTimer) {
+        window.clearTimeout(suppressTimer);
+        suppressTimer = 0;
+      }
     };
 
     /* ---------- Desktop : Card Stack Reveal ---------- */
@@ -318,13 +345,27 @@
     };
 
     const onPointerDown = (e) => {
-      if (mode !== "swipe" || animating || exiting) return;
+      if (mode !== "swipe") return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const target = e.target;
       if (!target || !target.closest) return;
       if (target.closest("button")) return;
       const card = target.closest(CARD_SELECTOR);
-      if (!card || !stack.contains(card) || card !== cards[head]) return;
+      if (!card || !stack.contains(card)) return;
+
+      // Nouveau geste : on repart d'un tap potentiel.
+      releaseClickGuard();
+      lastDown = { x: e.clientX, y: e.clientY };
+      gesture = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        moved: false,
+      };
+      // Pendant l'animation d'une carte sortante, on suit quand même le geste
+      // (pour bloquer un clic) mais on ne démarre pas de glissement.
+      if (animating || exiting) return;
+      if (card !== cards[head]) return;
       drag = {
         card,
         pointerId: e.pointerId,
@@ -337,7 +378,18 @@
     };
 
     const onPointerMove = (e) => {
-      if (!drag || e.pointerId !== drag.pointerId || mode !== "swipe") return;
+      if (mode !== "swipe") return;
+      // Suivi tap vs glissement, même quand le drag n'est pas (ou plus) actif
+      // (geste vertical, animation en cours, etc.).
+      if (gesture && gesture.pointerId === e.pointerId && !gesture.moved) {
+        const gdx = e.clientX - gesture.startX;
+        const gdy = e.clientY - gesture.startY;
+        if (Math.abs(gdx) > SWIPE.tapSlop || Math.abs(gdy) > SWIPE.tapSlop) {
+          gesture.moved = true;
+          armClickGuard();
+        }
+      }
+      if (!drag || e.pointerId !== drag.pointerId) return;
       const dx = e.clientX - drag.startX;
       const dy = e.clientY - drag.startY;
       if (!drag.active) {
@@ -348,6 +400,8 @@
           return;
         }
         drag.active = true;
+        if (gesture) gesture.moved = true;
+        armClickGuard();
         drag.card.classList.add("is-dragging");
         try {
           drag.card.setPointerCapture(e.pointerId);
@@ -378,10 +432,7 @@
       }
       drag = null;
       info.card.classList.remove("is-dragging");
-      suppressClick = true;
-      window.setTimeout(() => {
-        suppressClick = false;
-      }, 140);
+      armClickGuard();
 
       if (cancelled) {
         layoutSwipe();
@@ -402,16 +453,116 @@
       }
     };
 
-    const onPointerUp = (e) => endDrag(e, false);
-    const onPointerCancel = (e) => endDrag(e, true);
+    const finishGesture = (e) => {
+      if (!gesture || e.pointerId !== gesture.pointerId) return;
+      const dx = e.clientX - gesture.startX;
+      const dy = e.clientY - gesture.startY;
+      if (Math.abs(dx) > SWIPE.tapSlop || Math.abs(dy) > SWIPE.tapSlop) {
+        gesture.moved = true;
+      }
+      if (gesture.moved) armClickGuard();
+      gesture = null;
+    };
+
+    const onPointerUp = (e) => {
+      finishGesture(e);
+      endDrag(e, false);
+    };
+    const onPointerCancel = (e) => {
+      finishGesture(e);
+      endDrag(e, true);
+    };
+
+    /* Filet Safari iOS : le clic synthétique émis après un glissement sur un
+       lien est annulé par preventDefault sur touchend. Jamais pour un tap. */
+    const findTouch = (list, id) => {
+      if (!list) return null;
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].identifier === id) return list[i];
+      }
+      return null;
+    };
+    const onTouchStart = (e) => {
+      if (mode !== "swipe") return;
+      if (!e.touches || e.touches.length !== 1) {
+        touchTrack = null;
+        return;
+      }
+      const target = e.target;
+      const card = target && target.closest ? target.closest(CARD_SELECTOR) : null;
+      if (!card || !stack.contains(card)) {
+        touchTrack = null;
+        return;
+      }
+      const t = e.touches[0];
+      touchTrack = {
+        id: t.identifier,
+        startX: t.clientX,
+        startY: t.clientY,
+        moved: false,
+        horizontal: false,
+      };
+    };
+    const onTouchMove = (e) => {
+      if (mode !== "swipe" || !touchTrack) return;
+      const t = findTouch(e.touches, touchTrack.id);
+      if (!t) return;
+      const dx = t.clientX - touchTrack.startX;
+      const dy = t.clientY - touchTrack.startY;
+      if (!touchTrack.moved && (Math.abs(dx) > SWIPE.tapSlop || Math.abs(dy) > SWIPE.tapSlop)) {
+        touchTrack.moved = true;
+        touchTrack.horizontal = Math.abs(dx) >= Math.abs(dy);
+        armClickGuard();
+      }
+    };
+    const onTouchEnd = (e) => {
+      if (mode !== "swipe" || !touchTrack) return;
+      const t = findTouch(e.changedTouches, touchTrack.id);
+      if (!t) return;
+      const dx = t.clientX - touchTrack.startX;
+      const dy = t.clientY - touchTrack.startY;
+      const moved =
+        touchTrack.moved || Math.abs(dx) > SWIPE.tapSlop || Math.abs(dy) > SWIPE.tapSlop;
+      const horizontal =
+        touchTrack.horizontal || Math.abs(dx) >= Math.abs(dy);
+      touchTrack = null;
+      if (!moved) return;
+      armClickGuard();
+      // Glissement horizontal uniquement : on n'interfère pas avec l'inertie
+      // d'un scroll vertical de la page.
+      if (horizontal && e.cancelable) e.preventDefault();
+    };
+    const onTouchCancel = (e) => {
+      if (!touchTrack) return;
+      if (findTouch(e.changedTouches, touchTrack.id)) {
+        if (touchTrack.moved) armClickGuard();
+        touchTrack = null;
+      }
+    };
 
     const onStackClickCapture = (e) => {
-      if (mode !== "swipe" || !suppressClick) return;
+      if (mode !== "swipe") return;
       const t = e.target;
-      if (t && t.closest && t.closest(CARD_SELECTOR)) {
-        e.preventDefault();
-        e.stopPropagation();
+      if (!t || !t.closest) return;
+      const card = t.closest(CARD_SELECTOR);
+      if (!card || !stack.contains(card)) return;
+      // Activation clavier / lecteur d'écran (Entrée, Espace) : detail === 0.
+      if (e.detail === 0) return;
+      let block =
+        suppressClick ||
+        (gesture && gesture.moved) ||
+        (touchTrack && touchTrack.moved);
+      if (!block && lastDown) {
+        // Clic éloigné du point de départ = glissement (filet si le drapeau de
+        // suppression a expiré pendant que le doigt était encore posé).
+        if (Math.hypot(e.clientX - lastDown.x, e.clientY - lastDown.y) > SWIPE.tapSlop) {
+          block = true;
+        }
       }
+      if (!block) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
     };
 
     const onSwipeKeyDown = (e) => {
@@ -439,7 +590,10 @@
       drag = null;
       exiting = null;
       animating = false;
-      suppressClick = false;
+      releaseClickGuard();
+      gesture = null;
+      lastDown = null;
+      touchTrack = null;
       head = 0;
       pinned = false;
       hovered = false;
@@ -475,17 +629,25 @@
     };
 
     /* ---------- Écouteurs ---------- */
+    /* Les gestes du carrousel sont écoutés en capture sur window : pendant
+       l'hydratation Framer, un handler sur document.body stoppe la propagation
+       de pointerdown / touchstart / click avant la section (très lent sur
+       Safari iOS) ; window capture passe toujours avant. */
     stack.addEventListener("mouseenter", onMouseEnter);
     stack.addEventListener("mouseleave", onMouseLeave);
     stack.addEventListener("focusin", onFocusIn);
     stack.addEventListener("focusout", onFocusOut);
     stack.addEventListener("keydown", onDesktopKeyDown);
     stack.addEventListener("keydown", onSwipeKeyDown);
-    stack.addEventListener("pointerdown", onPointerDown);
-    stack.addEventListener("pointermove", onPointerMove, { passive: false });
-    stack.addEventListener("pointerup", onPointerUp);
-    stack.addEventListener("pointercancel", onPointerCancel);
-    stack.addEventListener("click", onStackClickCapture, true);
+    window.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("pointermove", onPointerMove, { capture: true, passive: false });
+    window.addEventListener("pointerup", onPointerUp, true);
+    window.addEventListener("pointercancel", onPointerCancel, true);
+    window.addEventListener("click", onStackClickCapture, true);
+    window.addEventListener("touchstart", onTouchStart, { capture: true, passive: true });
+    window.addEventListener("touchmove", onTouchMove, { capture: true, passive: true });
+    window.addEventListener("touchend", onTouchEnd, { capture: true, passive: false });
+    window.addEventListener("touchcancel", onTouchCancel, { capture: true, passive: true });
     stack.addEventListener("dragstart", onStackDragStart);
     toggleBtn.addEventListener("click", onToggleClick);
     MQ_DESKTOP.addEventListener("change", applyMode);
@@ -510,12 +672,19 @@
       stack.removeEventListener("focusout", onFocusOut);
       stack.removeEventListener("keydown", onDesktopKeyDown);
       stack.removeEventListener("keydown", onSwipeKeyDown);
-      stack.removeEventListener("pointerdown", onPointerDown);
-      stack.removeEventListener("pointermove", onPointerMove);
-      stack.removeEventListener("pointerup", onPointerUp);
-      stack.removeEventListener("pointercancel", onPointerCancel);
-      stack.removeEventListener("click", onStackClickCapture, true);
+      window.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("pointermove", onPointerMove, true);
+      window.removeEventListener("pointerup", onPointerUp, true);
+      window.removeEventListener("pointercancel", onPointerCancel, true);
+      window.removeEventListener("click", onStackClickCapture, true);
+      window.removeEventListener("touchstart", onTouchStart, true);
+      window.removeEventListener("touchmove", onTouchMove, true);
+      window.removeEventListener("touchend", onTouchEnd, true);
+      window.removeEventListener("touchcancel", onTouchCancel, true);
       stack.removeEventListener("dragstart", onStackDragStart);
+      releaseClickGuard();
+      gesture = null;
+      touchTrack = null;
       ui.remove();
       stack.classList.remove("mh-promos", "mh-promos--csr", "mh-promos--swipe", "is-expanded", "is-static");
       stack.style.height = "";
