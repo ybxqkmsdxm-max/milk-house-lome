@@ -3,9 +3,9 @@
  *  - PC (>= 1200px)     : « Lanyard Team » — badges suspendus à un cordon,
  *    pendule physique (gravité 2600, amortissement 2.4, clamp ±1.25 rad),
  *    drag élastique, poussée au passage de la souris, flip 3D au clic.
- *  - Mobile & tablette  : « Aisol Team Lineup » — chips départements avec
- *    compteurs, file de cartes (112px en attente, 264px en avant, overlap
- *    24, hauteur 320, lift 16, durée 400ms), détail sous la file.
+ *  - Mobile & tablette  : « Aisol Team Lineup » — file de cartes (112px en
+ *    attente, 264px en avant, overlap 24, hauteur 320, lift 16, durée
+ *    400ms), détail sous la file.
  * Adaptations DA Milk House : textes/photos Framer inchangés, palette du site.
  */
 (() => {
@@ -35,15 +35,6 @@
 
   // --- Source Aisol : tailles de la file (défauts du composant) ---
   const LINEUP = { cardW: 112, frontW: 264, overlap: 24, height: 320, lift: 16, dur: 400 };
-  const deptOf = (role) => {
-    const r = role.toLowerCase();
-    if (/shake/.test(r)) return "Shakes";
-    if (/gaufre|gaufrier/.test(r)) return "Gaufres";
-    if (/topping/.test(r)) return "Toppings";
-    if (/mixolog|baileys|colada|soir|week-end|ambiance/.test(r)) return "Soirées";
-    if (/accueil/.test(r)) return "Accueil";
-    return role.trim() || "Équipe";
-  };
 
   const isHydrated = (el) => {
     if (!el) return false;
@@ -77,7 +68,6 @@
         firstName: name.split(/\s+/)[0] || name,
         role,
         quote: quoteEl ? quoteEl.textContent.trim() : "",
-        dept: deptOf(role),
       });
     }
     if (members.length < 2) return null;
@@ -325,49 +315,12 @@
     };
 
     /* ================= Mobile : Aisol Lineup ================= */
-    const chipsEl = document.createElement("div");
-    chipsEl.className = "mh-lineup-chips";
-    chipsEl.setAttribute("role", "group");
-    chipsEl.setAttribute("aria-label", "Filtrer par département");
     const detailEl = document.createElement("div");
     detailEl.className = "mh-lineup-detail";
     detailEl.id = "mh-lineup-detail";
     detailEl.setAttribute("aria-live", "polite");
 
-    const departments = [];
-    for (const m of members) {
-      const d = departments.find((x) => x.key === m.dept);
-      if (d) d.count++;
-      else departments.push({ key: m.dept, label: m.dept, count: 1 });
-    }
-    const chipButtons = [];
-    const buildChips = () => {
-      chipsEl.replaceChildren();
-      chipButtons.length = 0;
-      const allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.className = "mh-lineup-chip";
-      allBtn.dataset.dept = "";
-      allBtn.innerHTML = "<span>Tous</span><span class=\"mh-lineup-n\">" + members.length + "</span>";
-      chipsEl.appendChild(allBtn);
-      chipButtons.push(allBtn);
-      for (const d of departments) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "mh-lineup-chip";
-        btn.dataset.dept = d.key;
-        btn.innerHTML =
-          "<span>" + d.label + "</span><span class=\"mh-lineup-n\">" + d.count + "</span>";
-        chipsEl.appendChild(btn);
-        chipButtons.push(btn);
-      }
-    };
-    buildChips();
-
-    let lineupFilter = "";
-    let lineupFront = 0; // index dans members (filtrés confondus, on recalcule)
-    const filteredMembers = () =>
-      lineupFilter ? members.filter((m) => m.dept === lineupFilter) : members.slice();
+    let lineupFront = 0; // index dans members
 
     const renderDetail = (m) => {
       detailEl.replaceChildren();
@@ -389,40 +342,22 @@
 
     const applyLineup = (scroll) => {
       if (mode !== "lineup") return;
-      const filtered = filteredMembers();
-      if (!filtered.length) {
-        detailEl.replaceChildren();
-        return;
-      }
-      if (!filtered.includes(members[lineupFront])) lineupFront = members.indexOf(filtered[0]);
-      const frontPos = filtered.indexOf(members[lineupFront]);
+      const frontPos = lineupFront;
       members.forEach((m, i) => {
-        const pos = filtered.indexOf(m);
         const card = m.card;
-        if (pos < 0) {
-          card.dataset.on = "o";
-          card.style.zIndex = "0";
-          card.removeAttribute("tabindex");
-          card.setAttribute("aria-hidden", "true");
-          card.removeAttribute("aria-pressed");
-          return;
-        }
-        const isFront = pos === frontPos;
+        const isFront = i === frontPos;
         card.dataset.on = isFront ? "f" : "b";
-        card.style.zIndex = String(60 - Math.abs(pos - frontPos));
+        card.style.zIndex = String(60 - Math.abs(i - frontPos));
         card.setAttribute("aria-pressed", isFront ? "true" : "false");
         card.setAttribute(
           "aria-label",
-          m.name + (m.role ? ", " + m.role : "") + ", " + (pos + 1) + " sur " + filtered.length
+          m.name + (m.role ? ", " + m.role : "") + ", " + (i + 1) + " sur " + members.length
         );
         card.setAttribute("aria-controls", detailEl.id);
         if (isFront) card.setAttribute("tabindex", "0");
         else card.removeAttribute("tabindex");
         card.removeAttribute("aria-hidden");
       });
-      for (const btn of chipButtons) {
-        btn.setAttribute("aria-pressed", btn.dataset.dept === lineupFilter ? "true" : "false");
-      }
       renderDetail(members[lineupFront]);
       if (scroll !== false) {
         const frontCard = members[lineupFront].card;
@@ -441,15 +376,6 @@
       lineupFront = idx;
       applyLineup(true);
     };
-    const onChipClick = (e) => {
-      const btn = e.target.closest("[data-dept]");
-      if (!btn || mode !== "lineup") return;
-      const dept = btn.dataset.dept;
-      lineupFilter = lineupFilter === dept ? "" : dept;
-      const filtered = filteredMembers();
-      if (filtered.length) lineupFront = members.indexOf(filtered[0]);
-      applyLineup(true);
-    };
     // Capture : les Crew Cards sont des <a> Framer — on empêche leur
     // navigation (React monte en bubble au root, la capture joue avant).
     const onCrewClickCapture = (e) => {
@@ -464,17 +390,15 @@
     };
     const onLineupKeyDown = (e) => {
       if (mode !== "lineup") return;
-      const filtered = filteredMembers();
-      if (!filtered.length) return;
-      let pos = filtered.indexOf(members[lineupFront]);
+      let pos = lineupFront;
       if (e.key === "ArrowLeft") pos--;
       else if (e.key === "ArrowRight") pos++;
       else if (e.key === "Home") pos = 0;
-      else if (e.key === "End") pos = filtered.length - 1;
+      else if (e.key === "End") pos = members.length - 1;
       else return;
       e.preventDefault();
-      pos = Math.max(0, Math.min(filtered.length - 1, pos));
-      pickLineup(members.indexOf(filtered[pos]));
+      pos = Math.max(0, Math.min(members.length - 1, pos));
+      pickLineup(pos);
     };
 
     /* ================= Bascule PC / mobile ================= */
@@ -525,9 +449,7 @@
       duplicates.forEach((c) => (c.style.display = "none"));
       section.classList.toggle("mh-crew--lanyard", desktop);
       section.classList.toggle("mh-crew--lineup", !desktop);
-      stage.before(chipsEl);
       stage.after(detailEl);
-      chipsEl.style.display = desktop ? "none" : "";
       detailEl.style.display = desktop ? "none" : "";
       if (desktop) {
         if (!stage.querySelector(".mh-lanyard-item")) buildLanyard();
@@ -543,7 +465,6 @@
         cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(physicsStep);
       } else {
-        lineupFilter = "";
         lineupFront = 0;
         applyLineup(false);
         window.setTimeout(() => applyLineup(true), 60);
@@ -561,7 +482,6 @@
     stage.addEventListener("pointercancel", endLanyardDrag);
     stage.addEventListener("click", onCrewClickCapture, true);
     stage.addEventListener("keydown", onLineupKeyDown);
-    chipsEl.addEventListener("click", onChipClick);
     MQ_DESKTOP.addEventListener("change", applyMode);
     window.addEventListener("resize", onResize, { passive: true });
 
@@ -577,7 +497,6 @@
       stage.removeEventListener("pointercancel", endLanyardDrag);
       stage.removeEventListener("click", onCrewClickCapture, true);
       stage.removeEventListener("keydown", onLineupKeyDown);
-      chipsEl.remove();
       detailEl.remove();
       for (const it of lanyardItems) {
         if (it.member.card.parentElement && it.member.card.parentElement.classList.contains("mh-lanyard-badge")) {

@@ -985,38 +985,6 @@
       syncTimeInput(true);
     });
 
-    /* Sélecteur d'heure desktop : pills par demi-heures (15h–23h) tactiles,
-       synchronisées sur le champ texte existant (envoi inchangé). */
-    const timePills = document.createElement("div");
-    timePills.className = "mh-time-pills";
-    timePills.setAttribute("role", "group");
-    timePills.setAttribute("aria-label", "Choisir l'heure souhaitée");
-    const DESKTOP_SLOTS = [];
-    for (let h = 15; h <= 22; h++) DESKTOP_SLOTS.push(`${h}h00`, `${h}h30`);
-    DESKTOP_SLOTS.push("23h00");
-    const timePillBtns = DESKTOP_SLOTS.map((slot) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "mh-time-pill";
-      b.textContent = slot;
-      b.dataset.slot = slot;
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", () => {
-        for (const x of timePillBtns) x.setAttribute("aria-pressed", x === b ? "true" : "false");
-        const inp = findInputs();
-        if (inp.time) {
-          inp.time.value = slot;
-          inp.time.dispatchEvent(new Event("input", { bubbles: true }));
-        }
-      });
-      timePills.appendChild(b);
-      return b;
-    });
-    {
-      const inp0 = findInputs();
-      if (inp0.time && inp0.time.parentElement) inp0.time.before(timePills);
-    }
-
     /* ================= PC : casiers façon Tactile Forms ================= */
     /* PC : clone fidèle du premier objet Tactile Forms (casiers .tf-ph de la
        preview, DOM + <style> d'origine injectés tels quels), puis adaptation
@@ -1545,8 +1513,7 @@
       .catch(() => {});
 
     /* Adaptation contenu (phase 2, sur la copie) : les vrais champs du
-       formulaire vivent dans le papier cloné ; l'heure se choisit dans un
-       pop-up au clic sur sa ligne (rien ne s'étale sur le papier). */
+       formulaire vivent dans le papier cloné ; le choix d'heure a été retiré. */
     const phFieldsEl = cabinet.querySelector(".ph-fields");
     const rootEl = form.querySelector('[data-mh-request-form="1"]');
     let stampTimer = 0;
@@ -1601,45 +1568,6 @@
         }
         inpA.msg.removeAttribute("style");
       }
-      // Ligne Heure : déclencheur + pop-up de créneaux (demi-heures 15h–23h).
-      const heureRow = document.createElement("div");
-      heureRow.className = "ph-row mh-heure-row";
-      heureRow.innerHTML = '<span class="ph-lab">Heure</span>';
-      const heureBtn = document.createElement("button");
-      heureBtn.type = "button";
-      heureBtn.className = "mh-heure-trigger ph-forv ph-hint";
-      heureBtn.textContent = "choisir l'heure";
-      heureBtn.setAttribute("aria-haspopup", "true");
-      heureBtn.setAttribute("aria-label", "Choisir l'heure souhaitée");
-      const heurePop = document.createElement("div");
-      heurePop.className = "mh-heure-pop";
-      heurePop.hidden = true;
-      const HEURE_SLOTS = [];
-      for (let h = 15; h <= 22; h++) HEURE_SLOTS.push(`${h}h00`, `${h}h30`);
-      HEURE_SLOTS.push("23h00");
-      const heureBtns = HEURE_SLOTS.map((slot) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "mh-heure-slot";
-        b.textContent = slot;
-        b.dataset.slot = slot;
-        b.setAttribute("aria-pressed", "false");
-        b.addEventListener("click", () => {
-          for (const x of heureBtns) x.setAttribute("aria-pressed", x === b ? "true" : "false");
-          heureBtn.textContent = slot;
-          heureBtn.classList.remove("ph-hint");
-          const inp2 = findInputs();
-          if (inp2.time) {
-            inp2.time.value = slot;
-            inp2.time.dispatchEvent(new Event("input", { bubbles: true }));
-          }
-          heurePop.hidden = true;
-          heureBtn.focus();
-        });
-        heurePop.appendChild(b);
-        return b;
-      });
-      heureRow.append(heureBtn, heurePop);
       const rowEl = inpA.phone && inpA.phone.parentElement && inpA.phone.parentElement.parentElement;
       if (rowEl) {
         rowEl.removeAttribute("style");
@@ -1650,24 +1578,7 @@
         return b && b.parentElement && b.parentElement.parentElement;
       })();
       if (typeFieldEl2) typeFieldEl2.classList.add("mh-typefield-hidden");
-      const phoneWrap = inpA.phone && inpA.phone.parentElement;
-      if (phoneWrap && phoneWrap.parentElement) phoneWrap.after(heureRow);
       if (inpA.time && inpA.time.parentElement) inpA.time.parentElement.classList.add("mh-timewrap-hidden");
-      const closeHeurePop = (e) => {
-        if (!document.contains(heureRow)) {
-          document.removeEventListener("click", closeHeurePop, true);
-          return;
-        }
-        if (!heurePop.hidden && !heureRow.contains(e.target)) heurePop.hidden = true;
-      };
-      heureBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        heurePop.hidden = !heurePop.hidden;
-      });
-      document.addEventListener("click", closeHeurePop, true);
-      heureRow.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") heurePop.hidden = true;
-      });
       // Tampon date/heure du pied, en direct.
       const fineIs = cabinet.querySelectorAll(".ph-fine i");
       const updateStamp = () => {

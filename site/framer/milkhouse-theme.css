@@ -2409,7 +2409,7 @@ body.mh-drawer-open {
    Milk House Lomé — #15 Équipe : Lanyard (PC) + Aisol Lineup (mobile)
    Web-clone des previews Marketplace (sources RECON/lanyard-src et
    RECON/aisol-src) : badges suspendus physiques sur PC, file de cartes
-   avec chips départements sur mobile. DA Milk House conservée.
+   sur mobile. DA Milk House conservée.
    ========================================================================== */
 
 /* Avant montage JS : ne jamais montrer l'ancien défilement au refresh. */
@@ -2635,55 +2635,7 @@ body.mh-drawer-open {
   }
 }
 
-/* ---------- Mobile : Aisol Lineup (chips + file + détail) ---------- */
-#main .mh-lineup-chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding: 0 16px 14px;
-}
-
-#main .mh-lineup-chip {
-  min-height: 36px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 2px solid #2A1220;
-  background: #FFF4F8;
-  color: #2A1220;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: "Familjen Grotesk", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#main .mh-lineup-chip[aria-pressed="true"] {
-  background: #2A1220;
-  color: #FFF4F8;
-}
-
-#main .mh-lineup-chip[aria-pressed="true"]::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #FF6EA8;
-  flex: none;
-}
-
-#main .mh-lineup-n {
-  opacity: 0.65;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-#main .mh-lineup-chip[aria-pressed="true"] .mh-lineup-n {
-  opacity: 0.72;
-}
-
+/* ---------- Mobile : Aisol Lineup (file + détail) ---------- */
 @media (max-width: 1199.98px) {
   #main .mh-crew--lineup [data-framer-name="Crew List"] {
     display: flex !important;
