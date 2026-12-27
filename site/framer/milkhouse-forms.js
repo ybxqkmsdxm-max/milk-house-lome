@@ -1,9 +1,9 @@
-/* Milk House Lomé — Formulaire de commande express & réservation (envoi direct sur WhatsApp) */
+/* Milk House Lomé — Formulaire de livraison à Lomé (envoi direct sur WhatsApp) */
 (() => {
   if (window.__mhFormsInitialized) return;
   window.__mhFormsInitialized = true;
 
-  /* Toutes les commandes/demandes passent par WhatsApp (plus de backend admin). */
+  /* Toutes les demandes de livraison passent par WhatsApp (plus de backend admin). */
   const MH_WHATSAPP_NUMBER = "22870274343";
   const MH_WHATSAPP_LABEL = "+228 70 27 43 43";
   const buildWhatsAppUrl = (text) =>
@@ -74,64 +74,10 @@
     const fields = document.createElement("div");
     Object.assign(fields.style, { display: "flex", flexDirection: "column", gap: "12px", width: "100%" });
 
-    /* --- Type de demande --- */
-    let selectedType = "Commande express";
-    const types = ["Commande express", "Livraison Lomé", "Réservation table / groupe"];
-    const ORDER_PLACEHOLDER = "Ex. 1 Freak Magnum, 1 Cookies Hookie, 1 Gaufre Nutella...";
-    const RESERVATION_PLACEHOLDER =
-      "Ex. table pour 4 personnes, samedi 20h, anniversaire, poussette...";
-    const pillWrap = document.createElement("div");
-    Object.assign(pillWrap.style, { display: "flex", flexWrap: "wrap", gap: "8px" });
-
-    const updatePills = () => {
-      pillWrap.querySelectorAll("button").forEach((b) => {
-        const active = b.dataset.val === selectedType;
-        b.style.background = active ? "#2A1220" : "#FFFFFF";
-        b.style.color = active ? "#FF85B3" : "#2A1220";
-        b.style.transform = active ? "rotate(-1.5deg)" : "none";
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-    };
-
-    const syncMsgPlaceholder = () => {
-      if (!msgInput) return;
-      msgInput.placeholder = /réservation/i.test(selectedType)
-        ? RESERVATION_PLACEHOLDER
-        : ORDER_PLACEHOLDER;
-    };
-
-    types.forEach((t) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.dataset.val = t;
-      b.textContent = t.toLowerCase();
-      Object.assign(b.style, {
-        fontFamily: "'Unbounded', sans-serif",
-        fontWeight: "600",
-        fontSize: "11px",
-        padding: "8px 13px",
-        borderRadius: "999px",
-        border: "2px solid #2A1220",
-        cursor: "pointer",
-        transition: "background 0.2s, color 0.2s, transform 0.2s",
-      });
-      b.addEventListener("click", () => {
-        selectedType = t;
-        updatePills();
-        syncMsgPlaceholder();
-      });
-      pillWrap.appendChild(b);
-    });
-    updatePills();
-
-    const typeField = document.createElement("div");
-    Object.assign(typeField.style, { display: "flex", flexDirection: "column", gap: "6px" });
-    typeField.appendChild(makeLabel("type de demande"));
-    typeField.appendChild(pillWrap);
-
-    /* --- Nom + téléphone --- */
-    const row = document.createElement("div");
-    Object.assign(row.style, { display: "flex", flexWrap: "wrap", gap: "10px", width: "100%" });
+    /* --- Type de demande unique : livraison à Lomé --- */
+    const REQUEST_TYPE = "Livraison à Lomé";
+    const PRODUCTS_PLACEHOLDER =
+      "Ex. 1 Freak Magnum, 1 Cookies Hookie, 1 Gaufre Nutella...";
 
     const makeField = (label, input, flex) => {
       const wrap = document.createElement("div");
@@ -141,10 +87,26 @@
       return wrap;
     };
 
+    /* --- Produits souhaités --- */
+    const productsInput = document.createElement("textarea");
+    productsInput.rows = 3;
+    productsInput.required = true;
+    productsInput.name = "Produits";
+    productsInput.dataset.mhField = "products";
+    productsInput.placeholder = PRODUCTS_PLACEHOLDER;
+    Object.assign(productsInput.style, { ...inputStyle, resize: "vertical", minHeight: "82px" });
+    const productsWrap = makeField("produits souhaités *", productsInput, "1 1 100%");
+
+    /* --- Nom + téléphone --- */
+    const row = document.createElement("div");
+    Object.assign(row.style, { display: "flex", flexWrap: "wrap", gap: "10px", width: "100%" });
+
     const nameInput = document.createElement("input");
     nameInput.type = "text";
     nameInput.required = true;
     nameInput.autocomplete = "name";
+    nameInput.name = "Nom";
+    nameInput.dataset.mhField = "name";
     nameInput.placeholder = "Ex. Koffi Mensah";
     Object.assign(nameInput.style, inputStyle);
 
@@ -153,29 +115,33 @@
     phoneInput.inputMode = "tel";
     phoneInput.required = true;
     phoneInput.autocomplete = "tel";
+    phoneInput.name = "Téléphone";
+    phoneInput.dataset.mhField = "phone";
     phoneInput.placeholder = "Ex. 90 12 34 56";
     Object.assign(phoneInput.style, inputStyle);
 
-    const timeInput = document.createElement("input");
-    timeInput.type = "text";
-    timeInput.placeholder = "Ex. 18h30 / ce soir";
-    Object.assign(timeInput.style, inputStyle);
-
     row.appendChild(makeField("votre prénom / nom *", nameInput));
     row.appendChild(makeField("téléphone *", phoneInput));
-    row.appendChild(makeField("heure souhaitée (15h–23h)", timeInput, "1 1 100%"));
 
-    /* --- Détails --- */
-    const msgWrap = document.createElement("div");
-    Object.assign(msgWrap.style, { display: "flex", flexDirection: "column", gap: "6px" });
-    const msgInput = document.createElement("textarea");
-    msgInput.rows = 3;
-    msgInput.required = true;
-    msgInput.placeholder = ORDER_PLACEHOLDER;
-    Object.assign(msgInput.style, { ...inputStyle, resize: "vertical", minHeight: "82px" });
-    msgWrap.appendChild(makeLabel("votre commande ou demande *"));
-    msgWrap.appendChild(msgInput);
-    syncMsgPlaceholder();
+    /* --- Adresse de livraison --- */
+    const addressInput = document.createElement("input");
+    addressInput.type = "text";
+    addressInput.required = true;
+    addressInput.autocomplete = "street-address";
+    addressInput.name = "Adresse";
+    addressInput.dataset.mhField = "address";
+    addressInput.placeholder = "Quartier, rue...";
+    Object.assign(addressInput.style, inputStyle);
+    const addressWrap = makeField("adresse de livraison (Lomé) *", addressInput, "1 1 100%");
+
+    /* --- Précisions (facultatif) --- */
+    const detailsInput = document.createElement("input");
+    detailsInput.type = "text";
+    detailsInput.name = "Précisions";
+    detailsInput.dataset.mhField = "details";
+    detailsInput.placeholder = "Étage, repère...";
+    Object.assign(detailsInput.style, inputStyle);
+    const detailsWrap = makeField("précisions (facultatif)", detailsInput, "1 1 100%");
 
     /* --- Erreur + bouton --- */
     const errorEl = document.createElement("p");
@@ -220,7 +186,7 @@
     });
 
     const hint = document.createElement("span");
-    hint.textContent = `Envoi direct sur WhatsApp au ${MH_WHATSAPP_LABEL} · Avénou (La Bodega), Lomé`;
+    hint.textContent = `Envoi direct sur WhatsApp au ${MH_WHATSAPP_LABEL} · Livraison à Lomé (Avénou, La Bodega)`;
     Object.assign(hint.style, {
       fontFamily: "'Familjen Grotesk', sans-serif",
       fontSize: "12px",
@@ -228,7 +194,7 @@
       lineHeight: "1.4",
     });
 
-    fields.append(typeField, row, msgWrap, errorEl, submitBtn, hint);
+    fields.append(productsWrap, row, addressWrap, detailsWrap, errorEl, submitBtn, hint);
 
     /* --- Confirmation --- */
     const success = document.createElement("div");
@@ -271,7 +237,7 @@
         letterSpacing: "-0.02em",
       });
       const txt = document.createElement("p");
-      txt.textContent = `${who}, votre récapitulatif est prérempli dans WhatsApp au ${MH_WHATSAPP_LABEL}. Appuyez sur « envoyer » dans WhatsApp pour confirmer — le bar vous répond directement.`;
+      txt.textContent = `${who}, votre demande de livraison est prête dans WhatsApp au ${MH_WHATSAPP_LABEL}. Appuyez sur « envoyer » dans WhatsApp pour confirmer — le bar vous répond directement.`;
       Object.assign(txt.style, {
         margin: "0",
         fontFamily: "'Familjen Grotesk', sans-serif",
@@ -317,8 +283,10 @@
         form.reset();
         nameInput.value = "";
         phoneInput.value = "";
-        timeInput.value = "";
-        msgInput.value = "";
+        addressInput.value = "";
+        detailsInput.value = "";
+        productsInput.value = "";
+        productsInput.style.height = "";
         errorEl.hidden = true;
         submitBtn.disabled = false;
         submitBtn.style.opacity = "1";
@@ -354,35 +322,38 @@
           ev.stopPropagation();
           errorEl.hidden = true;
 
+          const products = productsInput.value.trim();
           const who = nameInput.value.trim();
           const phone = phoneInput.value.trim();
-          const when = timeInput.value.trim();
-          const details = msgInput.value.trim();
+          const address = addressInput.value.trim();
+          const notes = detailsInput.value.trim();
 
+          if (!products) return showError("indiquez les produits souhaités.");
           if (!who) return showError("indiquez votre prénom / nom.");
           if (phone.replace(/\D/g, "").length < 6) {
             return showError("indiquez un numéro de téléphone valide (ex. 90 12 34 56).");
           }
-          if (!details) return showError("décrivez votre commande ou votre demande.");
+          if (!address) return showError("indiquez votre adresse de livraison à Lomé.");
 
           setBusy(true);
           try {
             const lines = [
               "Bonjour Milk House Lomé 👋",
               "",
-              "Nouvelle demande WhatsApp :",
-              `Type : ${selectedType}`,
+              "Nouvelle demande de livraison :",
+              `Type : ${REQUEST_TYPE}`,
+              `Produits : ${products}`,
               `Nom : ${who}`,
               `Téléphone : ${phone}`,
+              `Adresse : ${address}`,
             ];
-            if (when) lines.push(`Heure souhaitée : ${when}`);
-            lines.push("", details);
+            if (notes) lines.push(`Précisions : ${notes}`);
             const waUrl = buildWhatsAppUrl(lines.join("\n"));
             openWhatsApp(waUrl);
             showSuccess(waUrl, who);
             // Commande issue du panier : le panier est vidé une fois le
             // récapitulatif WhatsApp ouvert.
-            if (/Ma commande\s*:/i.test(details)) {
+            if (/Ma commande\s*:/i.test(products)) {
               window.dispatchEvent(
                 new CustomEvent("milkhouse:order-sent", {
                   detail: { channel: "whatsapp" },

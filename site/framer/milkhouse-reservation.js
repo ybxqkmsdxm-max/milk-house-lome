@@ -1,14 +1,11 @@
-/* Milk House Lomé — #18 Réservation : Tactile Forms (PC) + Tear-Off Booking (mobile)
- * Web-clone des previews Marketplace (source réelle des bundles) :
- *  - PC (>= 1200px)     : « Tactile Forms » — chaque formulaire est un objet
- *    tactile. Adaptation DA : un blender dont le smoothie monte au fur et à
- *    mesure que le formulaire se remplit (SVG, aucune 3D), champs chunky
- *    à ombre portée qui s'enfoncent au focus/press.
- *  - Mobile & tablette  : « Tear-Off Booking » — bloc de feuilles à déchirer
- *    (reliure, perforation zigzag, drag > 110px = feuille arrachée, feuille
- *    suivante révélée), créneaux en pills sous le jour.
- * Le formulaire d'origine (milkhouse-forms.js, envoi WhatsApp) est
- * conservé tel quel : on le déplace dans notre ligne, on ne le reconstruit pas.
+/* Milk House Lomé — Livraison : glacière à trois portes + papier formulaire
+ * Web-clone du preview Marketplace « Tactile Forms » (source réelle des bundles) :
+ *  - la glacière (SVG) ouvre ses trois portes quand la section entre à l'écran ;
+ *  - le papier sort ensuite avec les vrais champs (produits, nom, téléphone,
+ *    adresse, précisions) branchés sur milkhouse-forms.js (envoi WhatsApp).
+ * Le formulaire d'origine est conservé tel quel : on le déplace dans le papier,
+ * on ne le reconstruit pas. Le pont panier (« valider ma commande ») verrouille
+ * le bloc « Ma commande : » dans le champ produits.
  */
 (() => {
   if (window.__mhReservationBooted) return;
@@ -31,11 +28,7 @@
   let currentSection = null;
   let teardown = null;
 
-  const FR_WEEK = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
-  const FR_WEEK_SHORT = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
-  const FR_MONTH = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   const FR_MONTH_SHORT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-  const SLOTS = ["15h00", "16h00", "17h00", "18h00", "19h00", "20h00", "21h00", "22h00", "23h00"];
 
   function mount(section, card, form) {
     if (!form.querySelector('[data-mh-request-form="1"]')) return null;
@@ -44,14 +37,17 @@
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const findInputs = () => ({
+      products:
+        form.querySelector('[data-mh-field="products"]') ||
+        form.querySelector("textarea:not(.mh-order-note)"),
       name:
-        form.querySelector('input[placeholder*="Koffi"]') ||
+        form.querySelector('[data-mh-field="name"]') ||
         form.querySelector('input[autocomplete="name"]'),
-      phone: form.querySelector('input[type="tel"]'),
-      time:
-        form.querySelector('input[placeholder*="18h30"]') ||
-        [...form.querySelectorAll('input[type="text"]')].pop(),
-      msg: form.querySelector("textarea:not(.mh-order-note)"),
+      phone:
+        form.querySelector('[data-mh-field="phone"]') ||
+        form.querySelector('input[type="tel"]'),
+      address: form.querySelector('[data-mh-field="address"]'),
+      details: form.querySelector('[data-mh-field="details"]'),
     });
 
     /* ================= PC : pot smoothie tactile ================= */
@@ -458,10 +454,11 @@
     const computeFill = () => {
       const inp = findInputs();
       let pct = 0;
-      if (inp.name && inp.name.value.trim().length >= 2) pct += 25;
-      if (inp.phone && inp.phone.value.replace(/\D/g, "").length >= 6) pct += 30;
-      if (inp.time && inp.time.value.trim().length >= 2) pct += 20;
-      if (inp.msg && inp.msg.value.trim().length >= 3) pct += 25;
+      if (inp.products && inp.products.value.trim().length >= 3) pct += 30;
+      if (inp.name && inp.name.value.trim().length >= 2) pct += 20;
+      if (inp.phone && inp.phone.value.replace(/\D/g, "").length >= 6) pct += 25;
+      if (inp.address && inp.address.value.trim().length >= 4) pct += 20;
+      if (inp.details && inp.details.value.trim().length >= 2) pct += 5;
       setFill(pct);
     };
 
@@ -798,205 +795,24 @@
     const onSubmitMix = () => {
       const inp = findInputs();
       const valid =
+        inp.products && inp.products.value.trim() &&
         inp.name && inp.name.value.trim() &&
         inp.phone && inp.phone.value.replace(/\D/g, "").length >= 6 &&
-        inp.msg && inp.msg.value.trim();
+        inp.address && inp.address.value.trim();
       if (valid) startMixing();
     };
     // Capture : milkhouse-forms.js écoute aussi en capture et stoppe la
     // propagation — même phase, notre handler reste appelé après le sien.
     form.addEventListener("submit", onSubmitMix, true);
 
-    /* ================= Mobile : tear-off booking ================= */
-    const tear = document.createElement("div");
-    tear.className = "mh-tear";
-    tear.setAttribute("role", "group");
-    tear.setAttribute("aria-label", "Choisir le jour en déchirant la feuille");
-    tear.innerHTML = `
-      <div class="mh-tear-binding">
-        <span class="mh-tear-month"></span>
-        <span class="mh-tear-arrows">
-          <button type="button" class="mh-tear-arrow mh-tear-prev" aria-label="Jour précédent">‹</button>
-          <button type="button" class="mh-tear-arrow mh-tear-next" aria-label="Jour suivant, déchirer la feuille">›</button>
-        </span>
-      </div>
-      <div class="mh-tear-stage">
-        <div class="mh-tear-underlay" aria-hidden="true"></div>
-        <div class="mh-tear-sheet">
-          <div class="mh-tear-top"><span class="mh-tear-weekday"></span><span class="mh-tear-ym"></span></div>
-          <div class="mh-tear-dayline"><span class="mh-tear-day"></span><span class="mh-tear-monthname"></span></div>
-          <div class="mh-tear-slotslabel">créneaux (15h–23h)</div>
-          <div class="mh-tear-slots" role="group" aria-label="Choisir un créneau"></div>
-          <div class="mh-tear-pullhint">tire la feuille ↓</div>
-          <div class="mh-tear-curlshade" aria-hidden="true"></div>
-        </div>
-      </div>`;
-    const sheet = tear.querySelector(".mh-tear-sheet");
-    const underlay = tear.querySelector(".mh-tear-underlay");
-    underlay.innerHTML = `
-      <div class="mh-tear-top"><span class="mh-tear-weekday"></span><span class="mh-tear-ym"></span></div>
-      <div class="mh-tear-dayline"><span class="mh-tear-day"></span><span class="mh-tear-monthname"></span></div>`;
-    const monthEl = tear.querySelector(".mh-tear-month");
-    const weekdayEl = tear.querySelector(".mh-tear-weekday");
-    const ymEl = tear.querySelector(".mh-tear-ym");
-    const dayEl = tear.querySelector(".mh-tear-day");
-    const monthNameEl = tear.querySelector(".mh-tear-monthname");
-    const slotsEl = tear.querySelector(".mh-tear-slots");
-    const curlEl = tear.querySelector(".mh-tear-curlshade");
-    const prevBtn = tear.querySelector(".mh-tear-prev");
-    const nextBtn = tear.querySelector(".mh-tear-next");
-
-    const SHEET_COLORS = ["#FF6EA8", "#2A1220", "#FFDCEB", "#FFF4F8"];
-    const slotBtns = SLOTS.map((slot) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "mh-tear-slot";
-      b.textContent = slot;
-      b.dataset.slot = slot;
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", () => selectSlot(slot));
-      slotsEl.appendChild(b);
-      return b;
-    });
-
-    const today0 = () => {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      return d;
-    };
-    let dayOffset = 0;
-    let selectedSlot = "18h00";
-    const dateFor = (off) => {
-      const d = today0();
-      d.setDate(d.getDate() + off);
-      return d;
-    };
-    const syncTimeInput = (force) => {
-      const inp = findInputs();
-      if (!inp.time || !selectedSlot) return;
-      // Sans force (montage/bascule) : ne jamais écraser une heure déjà tapée.
-      if (!force && inp.time.value.trim()) return;
-      const d = dateFor(dayOffset);
-      inp.time.value = `${FR_WEEK_SHORT[d.getDay()]} ${d.getDate()} ${FR_MONTH_SHORT[d.getMonth()]} · ${selectedSlot}`;
-      inp.time.dispatchEvent(new Event("input", { bubbles: true }));
-    };
-    const renderSheet = (sheetEl, off) => {
-      const d = dateFor(off);
-      const color = SHEET_COLORS[((off % SHEET_COLORS.length) + SHEET_COLORS.length) % SHEET_COLORS.length];
-      const dark = color === "#2A1220";
-      sheetEl.dataset.dark = dark ? "true" : "false";
-      sheetEl.style.background = color;
-      sheetEl.style.color = dark ? "#FFF4F8" : "#2A1220";
-      sheetEl.querySelector(".mh-tear-weekday").textContent = FR_WEEK[d.getDay()];
-      sheetEl.querySelector(".mh-tear-ym").textContent =
-        FR_MONTH_SHORT[d.getMonth()].replace(".", "") + " " + d.getFullYear();
-      sheetEl.querySelector(".mh-tear-day").textContent = String(d.getDate());
-      sheetEl.querySelector(".mh-tear-monthname").textContent = FR_MONTH[d.getMonth()];
-    };
-    const renderTear = () => {
-      const d = dateFor(dayOffset);
-      monthEl.textContent = `${FR_MONTH[d.getMonth()]} ${d.getFullYear()}`;
-      renderSheet(sheet, dayOffset);
-      renderSheet(underlay, dayOffset + 1);
-      for (const b of slotBtns) {
-        const on = b.dataset.slot === selectedSlot;
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      }
-      prevBtn.disabled = dayOffset <= 0;
-    };
-    function selectSlot(slot) {
-      selectedSlot = slot;
-      renderTear();
-      syncTimeInput(true);
-    }
-
-    // Drag de déchirure (source : tearDistance 110px, feuille qui se déforme).
-    const TEAR_DIST = 110;
-    let tearDrag = null;
-    const tearTransform = (dx, dy) => {
-      const p = clamp(dy / TEAR_DIST, 0, 1);
-      const rot = clamp(dx * 0.04, -8, 8) + p * 5;
-      const skew = clamp(dx * 0.02, -6, 6);
-      const ty = Math.max(0, dy) * 0.9;
-      return `translate(${clamp(dx * 0.3, -30, 30)}px, ${ty}px) rotate(${rot}deg) skewX(${skew}deg)`;
-    };
-    sheet.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button")) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      tearDrag = { id: e.pointerId, startX: e.clientX, startY: e.clientY };
-      sheet.style.transition = "none";
-      try { sheet.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-    sheet.addEventListener("pointermove", (e) => {
-      if (!tearDrag || e.pointerId !== tearDrag.id) return;
-      const dx = e.clientX - tearDrag.startX;
-      const dy = e.clientY - tearDrag.startY;
-      if (dy > 6 && e.cancelable) e.preventDefault();
-      sheet.style.transform = tearTransform(dx, dy);
-      curlEl.style.opacity = String(clamp(dy / TEAR_DIST, 0, 1) * 0.55);
-    });
-    const endTear = (e) => {
-      if (!tearDrag || e.pointerId !== tearDrag.id) return;
-      const dy = e.clientY - tearDrag.startY;
-      const startX = tearDrag.startX;
-      tearDrag = null;
-      if (reduced()) {
-        if (dy >= TEAR_DIST) { dayOffset++; renderTear(); syncTimeInput(true); }
-        sheet.style.transform = "";
-        curlEl.style.opacity = "0";
-        return;
-      }
-      if (dy >= TEAR_DIST) {
-        sheet.style.transition = "transform .5s cubic-bezier(.5,-0.1,.8,.4), opacity .5s ease";
-        sheet.style.transform = `translate(${clamp((e.clientX - startX) * 0.3, -30, 30)}px, 150%) rotate(7deg)`;
-        sheet.style.opacity = "0";
-        window.setTimeout(() => {
-          dayOffset = Math.min(dayOffset + 1, 30);
-          sheet.style.transition = "none";
-          sheet.style.opacity = "0";
-          sheet.style.transform = "translateY(-14px)";
-          renderTear();
-          syncTimeInput(true);
-          requestAnimationFrame(() => {
-            sheet.style.transition = "transform .45s cubic-bezier(.2,1.6,.35,1), opacity .35s ease";
-            sheet.style.opacity = "1";
-            sheet.style.transform = "";
-            curlEl.style.opacity = "0";
-          });
-        }, 360);
-      } else {
-        sheet.style.transition = "transform .45s cubic-bezier(.2,1.6,.35,1)";
-        sheet.style.transform = "";
-        curlEl.style.opacity = "0";
-      }
-    };
-    sheet.addEventListener("pointerup", endTear);
-    sheet.addEventListener("pointercancel", endTear);
-    prevBtn.addEventListener("click", () => {
-      if (dayOffset <= 0) return;
-      dayOffset--;
-      renderTear();
-      syncTimeInput(true);
-    });
-    nextBtn.addEventListener("click", () => {
-      if (dayOffset >= 30) return;
-      dayOffset++;
-      renderTear();
-      syncTimeInput(true);
-    });
-
-    /* ================= PC : casiers façon Tactile Forms ================= */
-    /* PC : clone fidèle du premier objet Tactile Forms (casiers .tf-ph de la
-       preview, DOM + <style> d'origine injectés tels quels), puis adaptation
-       contenu : 3 casiers = nos 3 types de demande, champs réels du
-       formulaire branchés dans le papier, enveloppe volante à l'envoi. */
-    /* PC : copie conforme du premier objet Tactile Forms (.tf-ph de la preview) —
-       DOM + <style> d'origine injectés tels quels, aucun contenu modifié.
-       Seul le câblage d'état de la source est réimplémenté ici :
-       sélection d'un casier (glow + FOR), envol du papier, état terminé. */
+    /* ================= Glacière : clone Tactile Forms ================= */
+    /* Copie conforme de l'objet Tactile Forms (.tf-ph de la preview) — DOM +
+       <style> d'origine injectés tels quels. Seul le câblage d'état est
+       réimplémenté ici : ouverture des portes au scroll, sortie du papier,
+       envol du papier à l'envoi, état terminé. */
     const cabinet = document.createElement("div");
     cabinet.className = "mh-cubby-cabinet";
-    cabinet.setAttribute("aria-label", "Casiers à messages façon Tactile Forms");
+    cabinet.setAttribute("aria-label", "Meuble glacière Milk House — livraison à Lomé");
     cabinet.innerHTML = `<div class="tf-ph" style="width:100%;--ph-stage:rgb(14, 90, 67)"><style>@font-face { font-family: 'fpArchivo'; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; src: url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLmvDIaI.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'fpCormorant'; font-style: italic; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'fpCormorant'; font-style: italic; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -1276,20 +1092,20 @@
     cabinet.querySelectorAll(".ph-brass").forEach((el) => el.remove());
     const forLabel = cabinet.querySelector(".ph-for .ph-lab");
     if (forLabel) forLabel.textContent = "Type";
-    const forHint = cabinet.querySelector(".ph-for .ph-forv");
-    if (forHint) forHint.textContent = "choisissez un compartiment ci-dessus";
+    const forValue = cabinet.querySelector(".ph-for .ph-forv");
+    if (forValue) {
+      forValue.textContent = "Livraison à Lomé";
+      forValue.classList.remove("ph-hint");
+    }
+    cabinet.querySelector(".ph-for .ph-err")?.remove();
+    cabinet.querySelector('input[name="department"]')?.remove();
     const formBox = cabinet.querySelector(".ph-form");
-    if (formBox) formBox.setAttribute("aria-label", "Formulaire de demande Milk House Lomé");
+    if (formBox) formBox.setAttribute("aria-label", "Formulaire de livraison à Lomé — Milk House");
 
     // Mur bois du clone remplacé par le meuble glacière généré (SVG asset) :
     // le papier cloné en dessous reste tel quel.
     cabinet.querySelector(".ph-wall")?.remove();
     const cubEls = [];
-    const CUB_NAMES = ["Commande express", "Livraison Lomé", "Réservation table / groupe"];
-    const forEl = cabinet.querySelector(".ph-for");
-    const forValueEl = cabinet.querySelector(".ph-forv");
-    const deptEl = cabinet.querySelector('input[name="department"]');
-    let selectedCubby = -1;
     let pendingNameFocus = false;
     let cartLocked = false;
     let lockedOrderText = "";
@@ -1298,7 +1114,7 @@
     // le pré-remplissage (plusieurs lignes) doit rester entièrement lisible.
     const fitMsgHeight = () => {
       const inp = findInputs();
-      const ta = inp && inp.msg;
+      const ta = inp && inp.products;
       if (!ta || !ta.closest(".ph-msg")) return;
       if (cartLocked) return;
       if (!ta.offsetWidth) return;
@@ -1359,14 +1175,14 @@
     };
     const lockOrderField = (text) => {
       const inp = findInputs();
-      if (!inp || !inp.msg) return;
-      const wrap = inp.msg.closest(".ph-msg") || inp.msg.parentElement;
-      inp.msg.readOnly = true;
-      inp.msg.tabIndex = -1;
-      inp.msg.setAttribute("aria-readonly", "true");
-      inp.msg.setAttribute("aria-hidden", "true");
-      inp.msg.classList.add("ph-msg-locked");
-      inp.msg.title = "Commande issue du panier — non modifiable";
+      if (!inp || !inp.products) return;
+      const wrap = inp.products.closest(".ph-msg") || inp.products.parentElement;
+      inp.products.readOnly = true;
+      inp.products.tabIndex = -1;
+      inp.products.setAttribute("aria-readonly", "true");
+      inp.products.setAttribute("aria-hidden", "true");
+      inp.products.classList.add("ph-msg-locked");
+      inp.products.title = "Commande issue du panier — non modifiable";
       let ui = wrap.querySelector(".mh-order-ui");
       if (!ui) {
         ui = document.createElement("div");
@@ -1375,116 +1191,117 @@
         lock.className = "mh-order-lock";
         lock.setAttribute("aria-label", "Commande issue du panier, non modifiable");
         ui.append(lock);
-        wrap.insertBefore(ui, inp.msg);
+        wrap.insertBefore(ui, inp.products);
       }
       const lock = ui.querySelector(".mh-order-lock");
       if (lock) renderOrderLock(lock, text);
-      inp.msg.value = text;
+      inp.products.value = text;
       wrap.classList.add("mh-order-mode");
     };
+    let paperTimer = 0;
+    let paperEnterTimer = 0;
+    let openTriggered = false;
+    let openSequenceStarted = false;
+
+    const focusNameIfNeeded = () => {
+      if (!pendingNameFocus) return;
+      pendingNameFocus = false;
+      // Arrivée via le panier ou #demande : le focus nom suit la sortie du
+      // papier (une reprise au cas où la fermeture du drawer vole le focus).
+      const focusAfterPaper = () => {
+        try {
+          const inp = findInputs();
+          if (inp && inp.name) {
+            inp.name.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
+            inp.name.focus({ preventScroll: true });
+          }
+        } catch (_) {}
+      };
+      window.setTimeout(focusAfterPaper, 450);
+      const refocusIfStolen = () => {
+        try {
+          const ae = document.activeElement;
+          if (ae && section.contains(ae)) return;
+          focusAfterPaper();
+        } catch (_) {}
+      };
+      window.setTimeout(refocusIfStolen, 1700);
+      window.setTimeout(refocusIfStolen, 3400);
+    };
+    function finishPaperReveal(el) {
+      if (!el || !el.classList.contains("mh-paper-hidden")) return;
+      el.classList.remove("mh-paper-hidden");
+      fitMsgHeight();
+      if (reduced()) {
+        focusNameIfNeeded();
+        return;
+      }
+      el.classList.add("mh-paper-entering");
+      void el.offsetWidth;
+      paperEnterTimer = window.setTimeout(() => {
+        paperEnterTimer = 0;
+        el.classList.remove("mh-paper-entering");
+        fitMsgHeight();
+        focusNameIfNeeded();
+      }, 40);
+    }
     function revealPaper(note) {
       const el = note || cabinet.querySelector(".ph-note");
       if (!el || !el.classList.contains("mh-paper-hidden")) return;
-      // Délai : le couvercle s'ouvre d'abord (.65s), le papier sort ensuite.
-      window.setTimeout(() => {
-        if (!el.classList.contains("mh-paper-hidden")) return;
-        el.classList.remove("mh-paper-hidden");
-        el.classList.add("mh-paper-entering");
-        void el.offsetWidth;
-        requestAnimationFrame(() => {
-          el.classList.remove("mh-paper-entering");
-          fitMsgHeight();
-          if (pendingNameFocus) {
-            pendingNameFocus = false;
-            // Arrivée via le panier : le focus nom suit la sortie du papier
-            // (une reprise au cas où la fermeture du drawer vole le focus).
-            const focusAfterPaper = () => {
-              try {
-                const inp = findInputs();
-                if (inp && inp.name) {
-                  inp.name.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
-                  inp.name.focus({ preventScroll: true });
-                }
-              } catch (_) {}
-            };
-            window.setTimeout(focusAfterPaper, 450);
-            const refocusIfStolen = () => {
-              try {
-                const ae = document.activeElement;
-                if (ae && section.contains(ae)) return;
-                focusAfterPaper();
-              } catch (_) {}
-            };
-            window.setTimeout(refocusIfStolen, 1700);
-            window.setTimeout(refocusIfStolen, 3400);
-          }
-        });
-      }, 550);
-    }
-    function selectCubby(i, force) {
-      if (cartLocked && !force) return;
-      selectedCubby = i;
-      // Le papier ne sort que quand un type de demande est choisi.
-      revealPaper();
-      cubEls.forEach((el, j) => {
-        el.classList.toggle("is-open", j === i);
-        el.setAttribute("aria-pressed", j === i ? "true" : "false");
-      });
-      if (forEl) forEl.classList.remove("ph-bad");
-      if (forValueEl) {
-        forValueEl.textContent = CUB_NAMES[i] || "";
-        forValueEl.classList.remove("ph-hint");
+      if (reduced()) {
+        finishPaperReveal(el);
+        return;
       }
-      if (deptEl) deptEl.value = CUB_NAMES[i] || "";
-      // Le champ « type » du formulaire est masqué dans le papier : on
-      // synchronise sa pastille pour que le message WhatsApp reçoive le bon type.
-      const typeBtn = form.querySelector(`button[data-val="${CUB_NAMES[i]}"]`);
-      if (typeBtn) typeBtn.click();
+      if (paperTimer) return;
+      // Délai : les trois portes s'ouvrent d'abord, le papier sort ensuite.
+      paperTimer = window.setTimeout(() => {
+        paperTimer = 0;
+        if (!document.contains(el)) return;
+        finishPaperReveal(el);
+      }, 650);
     }
+    const startOpenSequence = () => {
+      if (openSequenceStarted) return;
+      openSequenceStarted = true;
+      cubEls.forEach((cell, i) => {
+        cell.style.setProperty("--mh-open-delay", reduced() ? "0s" : `${i * 0.16}s`);
+        cell.classList.add("is-open");
+      });
+      revealPaper();
+    };
+    let freezerObserver = null;
+    let freezerFallback = null;
+    const openFreezer = () => {
+      if (openTriggered) return;
+      openTriggered = true;
+      if (freezerObserver) {
+        freezerObserver.disconnect();
+        freezerObserver = null;
+      }
+      if (freezerFallback) {
+        window.removeEventListener("scroll", freezerFallback);
+        window.removeEventListener("resize", freezerFallback);
+        freezerFallback = null;
+      }
+      if (cubEls.length) startOpenSequence();
+    };
     function unlockOrderField() {
       const inp = findInputs();
-      if (!inp || !inp.msg) return;
-      inp.msg.readOnly = false;
-      inp.msg.removeAttribute("tabindex");
-      inp.msg.removeAttribute("aria-readonly");
-      inp.msg.removeAttribute("aria-hidden");
-      inp.msg.classList.remove("ph-msg-locked");
-      inp.msg.removeAttribute("title");
-      const wrap = inp.msg.closest(".ph-msg") || inp.msg.parentElement;
+      if (!inp || !inp.products) return;
+      inp.products.readOnly = false;
+      inp.products.removeAttribute("tabindex");
+      inp.products.removeAttribute("aria-readonly");
+      inp.products.removeAttribute("aria-hidden");
+      inp.products.classList.remove("ph-msg-locked");
+      inp.products.removeAttribute("title");
+      const wrap = inp.products.closest(".ph-msg") || inp.products.parentElement;
       if (wrap) {
         wrap.classList.remove("mh-order-mode");
         wrap.querySelectorAll(".mh-order-ui").forEach((el) => el.remove());
       }
-      inp.msg.style.height = "";
+      inp.products.style.height = "";
     }
-    /* Clic direct sur Commande express / Livraison, avant toute sélection et
-       sans être passé par le panier : panier vide -> menu, panier plein ->
-       ouverture directe du panier. Réservation table / groupe : jamais de renvoi. */
-    function handleCellPick(i) {
-      const noteEl = cabinet.querySelector(".ph-note");
-      const paperHidden = noteEl && noteEl.classList.contains("mh-paper-hidden");
-      if (paperHidden && (i === 0 || i === 1) && !pendingNameFocus && !cartLocked) {
-        let count = 0;
-        try {
-          const c = window.__mhCartApi && window.__mhCartApi.count();
-          if (typeof c === "number") count = c;
-        } catch (_) {}
-        if (!count) {
-          try {
-            const arr = JSON.parse(localStorage.getItem("milkhouse_basket_v1") || "[]");
-            if (Array.isArray(arr)) count = arr.reduce((s, it) => s + (Number(it && it.qty) || 1), 0);
-          } catch (_) {}
-        }
-        if (count > 0) {
-          try { window.__mhCartApi && window.__mhCartApi.open(); } catch (_) {}
-        } else {
-          window.location.href = "/menu";
-        }
-        return;
-      }
-      selectCubby(i);
-    }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026bi")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026bl")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1494,23 +1311,39 @@
         const noteEl0 = cabinet.querySelector(".ph-note");
         const hostEl = (noteEl0 && noteEl0.parentNode) || cabinet.querySelector(".ph-stage") || cabinet;
         hostEl.insertBefore(wrap, noteEl0);
-        wrap.querySelectorAll(".mh-freezer-cell").forEach((cell, i) => {
+        // Compartiments décoratifs : les portes s'ouvrent au scroll.
+        wrap.querySelectorAll(".mh-freezer-cell").forEach((cell) => {
+          cell.removeAttribute("role");
+          cell.removeAttribute("tabindex");
+          cell.removeAttribute("aria-pressed");
           cubEls.push(cell);
-          cell.setAttribute("role", "button");
-          cell.setAttribute("tabindex", i === 0 ? "0" : "-1");
-          cell.setAttribute("aria-pressed", "false");
-          cell.setAttribute("aria-label", CUB_NAMES[i] || "");
-          cell.addEventListener("click", () => handleCellPick(i));
-          cell.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              handleCellPick(i);
-            }
-          });
         });
-        if (selectedCubby >= 0) selectCubby(selectedCubby);
+        if (openTriggered) startOpenSequence();
       })
-      .catch(() => {});
+      .catch(() => {
+        if (openTriggered) startOpenSequence();
+      });
+
+    // Ouverture des trois portes quand la section entre dans l'écran.
+    const viewportH = () => window.innerHeight || document.documentElement.clientHeight;
+    const sectionPassedOrInView = () => section.getBoundingClientRect().top < viewportH() * 0.78;
+    if (sectionPassedOrInView()) {
+      openFreezer();
+    } else if ("IntersectionObserver" in window) {
+      freezerObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) openFreezer();
+        },
+        { threshold: 0.2 }
+      );
+      freezerObserver.observe(section);
+    } else {
+      freezerFallback = () => {
+        if (sectionPassedOrInView()) openFreezer();
+      };
+      window.addEventListener("scroll", freezerFallback, { passive: true });
+      window.addEventListener("resize", freezerFallback, { passive: true });
+    }
 
     /* Adaptation contenu (phase 2, sur la copie) : les vrais champs du
        formulaire vivent dans le papier cloné ; le choix d'heure a été retiré. */
@@ -1518,7 +1351,7 @@
     const rootEl = form.querySelector('[data-mh-request-form="1"]');
     let stampTimer = 0;
     if (phFieldsEl && rootEl) {
-      // Papier masqué au départ : il sort quand un compartiment est choisi.
+      // Papier masqué au départ : il sort après l'ouverture des portes.
       const noteStart = cabinet.querySelector(".ph-note");
       if (noteStart) noteStart.classList.add("mh-paper-hidden");
       // Lignes du clone retirées (sauf FOR + department caché conservés).
@@ -1553,32 +1386,33 @@
           lab.removeAttribute("style");
           if (labelText) lab.textContent = labelText;
         }
+        const field = wrap.querySelector("input, textarea");
+        if (field && labelText) field.setAttribute("aria-label", labelText);
       };
       toPaperRow(inpA.name && inpA.name.parentElement, "Nom");
       toPaperRow(inpA.phone && inpA.phone.parentElement, "Téléphone");
-      if (inpA.msg && inpA.msg.parentElement) {
-        const mw = inpA.msg.parentElement;
+      toPaperRow(inpA.address && inpA.address.parentElement, "Adresse");
+      toPaperRow(inpA.details && inpA.details.parentElement, "Précisions");
+      if (inpA.products && inpA.products.parentElement) {
+        const mw = inpA.products.parentElement;
         mw.classList.add("ph-msg");
         mw.removeAttribute("style");
         const lab = mw.querySelector(":scope > span");
         if (lab) {
           lab.classList.add("ph-lab");
           lab.removeAttribute("style");
-          lab.textContent = "Message";
+          lab.textContent = "Produits";
         }
-        inpA.msg.removeAttribute("style");
+        inpA.products.removeAttribute("style");
+        inpA.products.setAttribute("aria-label", "Produits");
       }
       const rowEl = inpA.phone && inpA.phone.parentElement && inpA.phone.parentElement.parentElement;
       if (rowEl) {
         rowEl.removeAttribute("style");
         rowEl.classList.add("mh-fields-row");
       }
-      const typeFieldEl2 = (() => {
-        const b = form.querySelector("button[data-val]");
-        return b && b.parentElement && b.parentElement.parentElement;
-      })();
-      if (typeFieldEl2) typeFieldEl2.classList.add("mh-typefield-hidden");
-      if (inpA.time && inpA.time.parentElement) inpA.time.parentElement.classList.add("mh-timewrap-hidden");
+      const hintEl = rootEl.querySelector(":scope > div > span:last-child");
+      if (hintEl) hintEl.classList.add("mh-form-hint");
       // Tampon date/heure du pied, en direct.
       const fineIs = cabinet.querySelectorAll(".ph-fine i");
       const updateStamp = () => {
@@ -1599,7 +1433,7 @@
     const launchFly = (onDone) => {
       const done = () => { if (onDone) onDone(); };
       if (reduced()) { done(); return; }
-      const cub = cubEls[selectedCubby > 0 ? selectedCubby : 0];
+      const cub = cubEls[0];
       const fly = cabinet.querySelector(".ph-fly");
       const files = cub && cub.querySelector(".mh-freezer-tubs");
       if (!cub || !fly || !files) { done(); return; }
@@ -1671,43 +1505,11 @@
       };
     };
 
-    const brassBtn = cabinet.querySelector(".ph-brass");
-    if (brassBtn) {
-      brassBtn.addEventListener("click", () => {
-        if (selectedCubby < 0) {
-          if (forEl) forEl.classList.add("ph-bad");
-          const first = cubEls[0];
-          if (first) first.focus();
-          return;
-        }
-        launchFly(() => {
-          if (fieldsEl) fieldsEl.style.visibility = "hidden";
-          if (doneEl) {
-            doneEl.style.visibility = "visible";
-            doneEl.style.opacity = "1";
-          }
-        });
-      });
-    }
-    const againBtn = doneEl && doneEl.querySelector(".ph-brass");
-    if (againBtn) {
-      againBtn.addEventListener("click", () => {
-        if (fieldsEl) fieldsEl.style.visibility = "";
-        if (doneEl) {
-          doneEl.style.visibility = "";
-          doneEl.style.opacity = "";
-        }
-        cabinet.querySelectorAll(".ph-fields input, .ph-fields textarea").forEach((el) => { el.value = ""; });
-        unlockOrderField();
-      });
-    }
-
-
     /* ================= Assemblage + bascule ================= */
     const row = document.createElement("div");
     row.className = "mh-book-row";
     card.insertBefore(row, form);
-    row.append(potWrap, tear, form);
+    row.append(potWrap, form);
     row.insertBefore(cabinet, form);
 
     const onFormEvent = () => {
@@ -1731,58 +1533,57 @@
       } catch (_) {}
       if (!items.length) return false;
       const inp = findInputs();
-      if (!inp.msg) return false;
+      if (!inp.products) return false;
       const total = items.reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
       const lines = items.map(
         (it) =>
           `${Number(it.qty) || 1}x ${it.name}${it.detail ? ` (${it.detail})` : ""} — ${formatFcfa((Number(it.price) || 0) * (Number(it.qty) || 1))}`
       );
       const block = `Ma commande :\n${lines.join("\n")}\nTotal : ${formatFcfa(total)}`;
-      const cur = inp.msg.value.trim();
-      inp.msg.value = !cur || cur.startsWith("Ma commande") ? block : `${cur}\n\n${block}`;
-      if (inp.msg.rows < 4) inp.msg.rows = 4;
-      inp.msg.dispatchEvent(new Event("input", { bubbles: true }));
+      const cur = inp.products.value.trim();
+      inp.products.value = !cur || cur.startsWith("Ma commande") ? block : `${cur}\n\n${block}`;
+      if (inp.products.rows < 4) inp.products.rows = 4;
+      inp.products.dispatchEvent(new Event("input", { bubbles: true }));
       return true;
     };
-    /* Arrivée via le panier : scroll vers les glacières, puis compartiment
-       choisi programmé (panier = Livraison, verrouillée), couvercle ouvert,
-       papier sorti ensuite, focus nom à la sortie du papier. Sans cubbyIdx :
-       aucune sélection automatique, la personne choisit elle-même. */
-    const revealSection = (instant, cubbyIdx, locked) => {
+    /* Arrivée via le panier : scroll vers la glacière, portes ouvertes,
+       papier sorti, bloc « Ma commande : » verrouillé dans produits, focus
+       nom à la sortie du papier. */
+    const revealSection = (instant, locked) => {
       section.classList.add("is-revealed");
       pendingNameFocus = true;
       section.scrollIntoView({ behavior: instant || reduced() ? "auto" : "smooth", block: "start" });
       if (locked) {
-        // Verrouillage IMMÉDIAT (avant toute interaction possible) : type figé
-        // sur Livraison + commande issue du panier strictement non modifiable.
+        // Verrouillage IMMÉDIAT : commande issue du panier strictement non modifiable.
         cartLocked = true;
         section.classList.add("mh-cart-locked");
         const inp = findInputs();
-        if (inp && inp.msg) {
-          lockedOrderText = inp.msg.value.trimEnd();
+        if (inp && inp.products) {
+          lockedOrderText = inp.products.value.trimEnd();
           lockOrderField(lockedOrderText);
           if (!orderGuardAttached && lockedOrderText) {
             orderGuardAttached = true;
-            inp.msg.addEventListener("input", () => {
+            inp.products.addEventListener("input", () => {
               if (!cartLocked || !lockedOrderText) return;
-              if (!inp.msg.value.startsWith(lockedOrderText)) {
+              if (!inp.products.value.startsWith(lockedOrderText)) {
                 const suffix =
-                  inp.msg.value.length > lockedOrderText.length
-                    ? inp.msg.value.slice(lockedOrderText.length)
+                  inp.products.value.length > lockedOrderText.length
+                    ? inp.products.value.slice(lockedOrderText.length)
                     : "";
-                inp.msg.value = lockedOrderText + suffix;
-                const end = inp.msg.value.length;
-                try { inp.msg.setSelectionRange(end, end); } catch (_) {}
+                inp.products.value = lockedOrderText + suffix;
+                const end = inp.products.value.length;
+                try { inp.products.setSelectionRange(end, end); } catch (_) {}
               }
             });
           }
         }
       }
-      if (typeof cubbyIdx !== "number") return;
-      window.setTimeout(() => {
-        // Sélection programmée : on force malgré le verrouillage immédiat.
-        selectCubby(cubbyIdx, true);
-      }, 900);
+      openFreezer();
+      // Si le papier est déjà sorti (section visitée avant), le focus nom
+      // n'a plus de délai d'ouverture à attendre.
+      if (pendingNameFocus && noteEl && !noteEl.classList.contains("mh-paper-hidden")) {
+        focusNameIfNeeded();
+      }
     };
     const onDrawerValidate = (e) => {
       const btn = e.target && e.target.closest ? e.target.closest("button") : null;
@@ -1794,38 +1595,9 @@
       e.stopPropagation();
       const closeBtn = aside.querySelector('button[aria-label="Fermer le panier"]');
       if (closeBtn) closeBtn.click();
-      revealSection(false, 1, true);
+      revealSection(false, true);
     };
     document.addEventListener("click", onDrawerValidate, true);
-
-    /* Porte d'entrée sans commande : lien injecté dans le panier vide. */
-    const injectSpecialLink = () => {
-      const aside = document.querySelector('aside[role="dialog"]');
-      if (!aside || aside.querySelector(".mh-cart-special-link")) return;
-      if (!/panier vide/i.test(aside.textContent)) return;
-      const link = document.createElement("button");
-      link.type = "button";
-      link.className = "mh-cart-special-link";
-      link.textContent = "ou une demande particulière / réservation table ou groupe ↗";
-      link.addEventListener("click", () => {
-        const a = document.querySelector('aside[role="dialog"]');
-        const closeBtn = a && a.querySelector('button[aria-label="Fermer le panier"]');
-        if (closeBtn) closeBtn.click();
-        revealSection(false, 2);
-      });
-      const walker = document.createTreeWalker(aside, NodeFilter.SHOW_TEXT);
-      let node = null;
-      while ((node = walker.nextNode())) {
-        if (/panier vide/i.test(node.textContent)) break;
-      }
-      const host =
-        node && node.parentElement && node.parentElement.parentElement
-          ? node.parentElement.parentElement
-          : aside;
-      host.appendChild(link);
-    };
-    const specialPoll = window.setInterval(injectSpecialLink, 700);
-    injectSpecialLink();
 
     let mode = "";
     const applyMode = () => {
@@ -1836,13 +1608,11 @@
       if (mode === next) return;
       mode = next;
       section.classList.toggle("mh-reservation--tactile", true);
-      section.classList.toggle("mh-reservation--tearoff", false);
       if (phFieldsEl && form.parentElement !== phFieldsEl) phFieldsEl.appendChild(form);
       computeFill();
     };
     MQ_DESKTOP.addEventListener("change", applyMode);
     applyMode();
-    renderTear();
     renderFill();
     // Lien externe vers le formulaire (#demande) : on révèle la section.
     if (window.location.hash === "#demande") revealSection(true);
@@ -1854,7 +1624,7 @@
       if (cartArrival) sessionStorage.removeItem("mh_cart_checkout");
     } catch (_) {}
     if (cartArrival && prefillFromBasket()) {
-      revealSection(true, 1, true);
+      revealSection(true, true);
     }
 
     // Commande panier envoyée : on déverrouille les glacières pour une
@@ -1876,14 +1646,20 @@
       document.removeEventListener("click", onDrawerValidate, true);
       window.removeEventListener("milkhouse:order-sent", onOrderSent);
       if (stampTimer) window.clearInterval(stampTimer);
-      window.clearInterval(specialPoll);
+      if (freezerObserver) freezerObserver.disconnect();
+      if (freezerFallback) {
+        window.removeEventListener("scroll", freezerFallback);
+        window.removeEventListener("resize", freezerFallback);
+      }
+      if (paperTimer) window.clearTimeout(paperTimer);
+      if (paperEnterTimer) window.clearTimeout(paperEnterTimer);
       form.removeEventListener("input", onFormEvent);
       form.removeEventListener("click", onFormEvent);
       form.removeEventListener("change", onFormEvent);
       // Le formulaire retourne à sa place d'origine dans la carte.
       card.insertBefore(form, null);
       row.remove();
-      section.classList.remove("mh-reservation", "mh-reservation--tactile", "mh-reservation--tearoff", "is-revealed");
+      section.classList.remove("mh-reservation", "mh-reservation--tactile", "is-revealed");
     };
   }
 
