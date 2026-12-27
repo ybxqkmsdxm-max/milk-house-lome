@@ -1263,17 +1263,39 @@
     const startOpenSequence = () => {
       if (openSequenceStarted) return;
       openSequenceStarted = true;
-      cubEls.forEach((cell, i) => {
+      const cells = cubEls.slice();
+      cells.forEach((cell, i) => {
         cell.style.setProperty("--mh-open-delay", reduced() ? "0s" : `${i * 0.16}s`);
-        cell.classList.add("is-open");
       });
+      const openDoors = () => {
+        cells.forEach((cell) => cell.classList.add("is-open"));
+      };
+      if (reduced() || !cells.length) {
+        openDoors();
+        revealPaper();
+        return;
+      }
+      // Fige l'état fermé (style calculé) avant d'ajouter .is-open : sans ce
+      // flush, Safari iOS saute la transition quand le SVG arrive après que
+      // la section est déjà à l'écran (hydratation / fetch plus lents).
+      void cells[0].getBoundingClientRect();
+      let doorsOpened = false;
+      const openDoorsOnce = () => {
+        if (doorsOpened) return;
+        doorsOpened = true;
+        openDoors();
+      };
+      const raf =
+        window.requestAnimationFrame ||
+        ((cb) => window.setTimeout(cb, 16));
+      raf(() => raf(openDoorsOnce));
+      // Filet : même si rAF est gelé (onglet/headless), les portes s'ouvrent.
+      window.setTimeout(openDoorsOnce, 140);
       revealPaper();
     };
     let freezerObserver = null;
     let freezerFallback = null;
-    const openFreezer = () => {
-      if (openTriggered) return;
-      openTriggered = true;
+    const detachFreezerWatch = () => {
       if (freezerObserver) {
         freezerObserver.disconnect();
         freezerObserver = null;
@@ -1281,8 +1303,18 @@
       if (freezerFallback) {
         window.removeEventListener("scroll", freezerFallback);
         window.removeEventListener("resize", freezerFallback);
+        window.removeEventListener("orientationchange", freezerFallback);
+        window.removeEventListener("pageshow", freezerFallback);
+        if (window.visualViewport) {
+          window.visualViewport.removeEventListener("resize", freezerFallback);
+        }
         freezerFallback = null;
       }
+    };
+    const openFreezer = () => {
+      if (openTriggered) return;
+      openTriggered = true;
+      detachFreezerWatch();
       if (cubEls.length) startOpenSequence();
     };
     function unlockOrderField() {
@@ -1301,7 +1333,7 @@
       }
       inp.products.style.height = "";
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026bl")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026bm")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1325,24 +1357,47 @@
       });
 
     // Ouverture des trois portes quand la section entre dans l'écran.
-    const viewportH = () => window.innerHeight || document.documentElement.clientHeight;
+    // Safari iOS : la barre d'adresse dynamique change la hauteur visible et
+    // un seuil d'IntersectionObserver unique (0.2) peut ne jamais être atteint
+    // sur un petit écran avec une section très haute → seuils multiples +
+    // écouteur scroll/resize/orientationchange/visualViewport en secours.
+    const viewportH = () => {
+      const vv = window.visualViewport;
+      return Math.max(
+        window.innerHeight || 0,
+        document.documentElement.clientHeight || 0,
+        vv ? vv.height : 0
+      );
+    };
     const sectionPassedOrInView = () => section.getBoundingClientRect().top < viewportH() * 0.78;
     if (sectionPassedOrInView()) {
       openFreezer();
-    } else if ("IntersectionObserver" in window) {
-      freezerObserver = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) openFreezer();
-        },
-        { threshold: 0.2 }
-      );
-      freezerObserver.observe(section);
     } else {
+      if ("IntersectionObserver" in window) {
+        freezerObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting) && sectionPassedOrInView()) openFreezer();
+          },
+          { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] }
+        );
+        freezerObserver.observe(section);
+      }
+      let freezerCheckTimer = 0;
       freezerFallback = () => {
-        if (sectionPassedOrInView()) openFreezer();
+        if (openTriggered || freezerCheckTimer) return;
+        freezerCheckTimer = window.setTimeout(() => {
+          freezerCheckTimer = 0;
+          if (!document.contains(section)) return;
+          if (sectionPassedOrInView()) openFreezer();
+        }, 60);
       };
       window.addEventListener("scroll", freezerFallback, { passive: true });
       window.addEventListener("resize", freezerFallback, { passive: true });
+      window.addEventListener("orientationchange", freezerFallback, { passive: true });
+      window.addEventListener("pageshow", freezerFallback, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", freezerFallback, { passive: true });
+      }
     }
 
     /* Adaptation contenu (phase 2, sur la copie) : les vrais champs du
@@ -1646,11 +1701,7 @@
       document.removeEventListener("click", onDrawerValidate, true);
       window.removeEventListener("milkhouse:order-sent", onOrderSent);
       if (stampTimer) window.clearInterval(stampTimer);
-      if (freezerObserver) freezerObserver.disconnect();
-      if (freezerFallback) {
-        window.removeEventListener("scroll", freezerFallback);
-        window.removeEventListener("resize", freezerFallback);
-      }
+      detachFreezerWatch();
       if (paperTimer) window.clearTimeout(paperTimer);
       if (paperEnterTimer) window.clearTimeout(paperEnterTimer);
       form.removeEventListener("input", onFormEvent);

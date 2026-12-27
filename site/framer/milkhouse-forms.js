@@ -13,7 +13,16 @@
     a.href = url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.style.display = "none";
+    // Hors écran plutôt que display:none : Safari iOS ignore parfois le clic
+    // programmatique sur un lien non rendu (le nouvel onglet ne s'ouvrait pas).
+    a.style.position = "fixed";
+    a.style.left = "-9999px";
+    a.style.top = "0";
+    a.style.width = "1px";
+    a.style.height = "1px";
+    a.style.opacity = "0";
+    a.setAttribute("aria-hidden", "true");
+    a.tabIndex = -1;
     document.body.appendChild(a);
     try {
       a.click();
@@ -33,6 +42,8 @@
     fontFamily: "'Familjen Grotesk', sans-serif",
     fontSize: "15px",
     outline: "none",
+    WebkitAppearance: "none",
+    appearance: "none",
   };
 
   const makeLabel = (txt) => {
@@ -177,13 +188,24 @@
       justifyContent: "center",
       gap: "8px",
       transition: "transform 0.18s ease, background 0.2s ease, opacity 0.2s ease",
+      WebkitAppearance: "none",
+      appearance: "none",
+      touchAction: "manipulation",
+      WebkitTapHighlightColor: "transparent",
     });
-    submitBtn.addEventListener("mouseenter", () => {
-      if (!submitBtn.disabled) submitBtn.style.transform = "translateY(-2px)";
-    });
-    submitBtn.addEventListener("mouseleave", () => {
-      submitBtn.style.transform = "none";
-    });
+    // Survol uniquement sur les appareils avec un vrai pointeur (souris) :
+    // sur iPhone/Android tactile, un tap ne doit pas laisser le bouton décalé.
+    const canHover =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover) {
+      submitBtn.addEventListener("mouseenter", () => {
+        if (!submitBtn.disabled) submitBtn.style.transform = "translateY(-2px)";
+      });
+      submitBtn.addEventListener("mouseleave", () => {
+        submitBtn.style.transform = "none";
+      });
+    }
 
     const hint = document.createElement("span");
     hint.textContent = `Envoi direct sur WhatsApp au ${MH_WHATSAPP_LABEL} · Livraison à Lomé (Avénou, La Bodega)`;
@@ -262,6 +284,8 @@
         fontSize: "12px",
         textTransform: "lowercase",
         textDecoration: "none",
+        touchAction: "manipulation",
+        WebkitTapHighlightColor: "transparent",
       });
       const again = document.createElement("button");
       again.type = "button";
@@ -278,6 +302,10 @@
         fontSize: "11px",
         textTransform: "lowercase",
         cursor: "pointer",
+        WebkitAppearance: "none",
+        appearance: "none",
+        touchAction: "manipulation",
+        WebkitTapHighlightColor: "transparent",
       });
       again.addEventListener("click", () => {
         form.reset();
@@ -391,11 +419,40 @@
     setTimeout(upgradeForms, 2400);
   };
 
+  // Safari iOS / hydratation Framer plus lente : dès que le DOM change
+  // (formulaire d'origine réinséré par Framer), on reconstruit tout de suite
+  // au lieu d'attendre le prochain intervalle.
+  let upgradeTimer = 0;
+  const queueUpgrade = () => {
+    if (upgradeTimer) return;
+    upgradeTimer = setTimeout(() => {
+      upgradeTimer = 0;
+      upgradeForms();
+    }, 60);
+  };
+
   if (document.readyState === "complete") {
     schedulePass();
+    upgradeForms();
+  } else if (document.readyState === "interactive") {
+    upgradeForms();
+    schedulePass();
   } else {
+    document.addEventListener("DOMContentLoaded", () => {
+      upgradeForms();
+      schedulePass();
+    });
     window.addEventListener("load", schedulePass, { once: true });
   }
+
+  const observeRoot = document.getElementById("main") || document.body;
+  if (observeRoot && typeof MutationObserver === "function") {
+    new MutationObserver(queueUpgrade).observe(observeRoot, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
   window.addEventListener("popstate", schedulePass);
-  setInterval(upgradeForms, 1500);
+  setInterval(upgradeForms, 1000);
 })();

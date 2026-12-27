@@ -3537,6 +3537,75 @@ html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-logo-only 
   }
 }
 
+/* ---------- Parité Safari iOS / Android (glacière, papier, formulaire) ---------- */
+
+/* iOS : pas d'inflation automatique du texte dans le papier. */
+#main .mh-reservation--tactile .tf-ph {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Champs et boutons du papier : pas de flash gris ni de délai au tap,
+   apparence native neutralisée (déjà 17px sur les champs, donc pas de zoom). */
+#main .mh-reservation--tactile .tf-ph form input,
+#main .mh-reservation--tactile .tf-ph form textarea,
+#main .mh-reservation--tactile .tf-ph form button,
+#main .mh-reservation--tactile .tf-ph form a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#main .mh-reservation--tactile .tf-ph form button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Sélection / focus iOS : pas de halo bleu système sur les champs du papier. */
+#main .mh-reservation--tactile .tf-ph form input:focus,
+#main .mh-reservation--tactile .tf-ph form textarea:focus {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safari iOS < 16 : pas de container queries, le clone garde le padding
+   desktop du papier (32px) au lieu de 18px sur mobile. Mêmes bornes que les
+   @container du clone (le conteneur .tf-ph vaut fenêtre − 68px ; la carte se
+   resserre à 810–827px). Les autres règles @container ne visent que le mur
+   de casiers retiré (remplacé par la glacière SVG). */
+@supports not (container-type: inline-size) {
+  @media (max-width: 767.98px), (min-width: 810px) and (max-width: 827.98px) {
+    #main .mh-reservation--tactile .tf-ph .ph-paper {
+      padding: 18px 18px 20px;
+    }
+  }
+
+  @media (max-width: 427.98px) {
+    #main .mh-reservation--tactile .tf-ph .ph-fine i {
+      margin-right: 8px;
+    }
+  }
+}
+
+/* Safari iOS < 16.2 : pas de color-mix. Le clone calcule --sh à partir du
+   fond vert de la scène (rgb(14,90,67) 25% + noir → rgba(4,23,17,1)) et
+   mélange avec transparent ; on rejoue les ombres du papier à l'identique. */
+@supports not (color: color-mix(in srgb, #000 50%, transparent)) {
+  #main .mh-reservation--tactile .tf-ph .ph-paper {
+    box-shadow:
+      0 1px 1px rgba(40, 25, 0, 0.2),
+      0 5px 12px rgba(4, 23, 17, 0.24),
+      0 20px 36px rgba(4, 23, 17, 0.34);
+  }
+
+  #main .mh-reservation--tactile .tf-ph .ph-curl::before,
+  #main .mh-reservation--tactile .tf-ph .ph-curl::after {
+    box-shadow: 0 18px 22px rgba(4, 23, 17, 0.6);
+  }
+
+  #main .mh-reservation--tactile .tf-ph .ph-fly {
+    filter: drop-shadow(0 14px 16px rgba(4, 23, 17, 0.42));
+  }
+}
+
 /* Pot smoothie (PC) */
 #main .mh-pot-wrap {
   flex: 0 0 200px;
