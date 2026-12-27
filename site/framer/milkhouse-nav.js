@@ -357,25 +357,24 @@
 
   const isDetailPage = () => /^\/(?:menu|shop)\/[^/]+\/?$/.test(location.pathname);
 
-  // « Commander » (panier vide) -> les glacières de la page d'accueil (#book).
-  const goToBook = () => {
-    const onHome = location.pathname === "/" || location.pathname === "/index.html";
-    if (onHome) {
-      const book = document.getElementById("book");
-      if (book) {
-        book.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-          block: "start",
-        });
-        return;
-      }
+  // « Commander » (panier vide) -> la carte (/menu), jamais le formulaire
+  // de réservation directement. Panier plein -> ouverture du panier (voir
+  // les gestionnaires ci-dessous).
+  const goToMenu = () => {
+    const cleanPath = location.pathname.replace(/\/+$/, "") || "/";
+    if (cleanPath === "/menu") {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+      return;
     }
-    window.location.assign("/#book");
+    window.location.assign("/menu");
   };
 
-  // Arrivée depuis une autre page via « commander » (/#book) : le routeur
-  // remet le scroll en haut quelques secondes après le chargement, on
-  // recentre sur les glacières (saut instantané) jusqu'à ce qu'il y soit.
+  // Arrivée depuis une autre page via « valider ma commande » (/#book) :
+  // le routeur remet le scroll en haut quelques secondes après le chargement,
+  // on recentre sur les glacières (saut instantané) jusqu'à ce qu'il y soit.
   if (location.hash === "#book") {
     const scrollToBookHash = () => {
       const book = document.getElementById("book");
@@ -493,7 +492,9 @@
       const anchorText = (anchor?.textContent || "").trim();
       const isOrderAnchor =
         !!anchor &&
-        (anchorHref === "#commander" || /^commander$/i.test(anchorText));
+        (anchorHref === "#commander" ||
+          /(^|\/)#commander$/.test(anchorHref) ||
+          /^commander$/i.test(anchorText));
       if (isOrderAnchor) {
         e.preventDefault();
         e.stopPropagation();
@@ -517,7 +518,7 @@
         if (getBasketCount() > 0) {
           openBasketDrawer();
         } else {
-          goToBook();
+          goToMenu();
         }
         return;
       }
@@ -697,7 +698,7 @@
         if (getBasketCount() > 0) {
           openBasketDrawer();
         } else {
-          goToBook();
+          goToMenu();
         }
       });
 
