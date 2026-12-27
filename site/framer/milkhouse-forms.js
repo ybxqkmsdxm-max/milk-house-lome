@@ -76,7 +76,10 @@
 
     /* --- Type de demande --- */
     let selectedType = "Commande express";
-    const types = ["Commande express", "Livraison Lomé", "Réservation groupe"];
+    const types = ["Commande express", "Livraison Lomé", "Réservation table / groupe"];
+    const ORDER_PLACEHOLDER = "Ex. 1 Freak Magnum, 1 Cookies Hookie, 1 Gaufre Nutella...";
+    const RESERVATION_PLACEHOLDER =
+      "Ex. table pour 4 personnes, samedi 20h, anniversaire, poussette...";
     const pillWrap = document.createElement("div");
     Object.assign(pillWrap.style, { display: "flex", flexWrap: "wrap", gap: "8px" });
 
@@ -88,6 +91,13 @@
         b.style.transform = active ? "rotate(-1.5deg)" : "none";
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
+    };
+
+    const syncMsgPlaceholder = () => {
+      if (!msgInput) return;
+      msgInput.placeholder = /réservation/i.test(selectedType)
+        ? RESERVATION_PLACEHOLDER
+        : ORDER_PLACEHOLDER;
     };
 
     types.forEach((t) => {
@@ -108,6 +118,7 @@
       b.addEventListener("click", () => {
         selectedType = t;
         updatePills();
+        syncMsgPlaceholder();
       });
       pillWrap.appendChild(b);
     });
@@ -160,10 +171,11 @@
     const msgInput = document.createElement("textarea");
     msgInput.rows = 3;
     msgInput.required = true;
-    msgInput.placeholder = "Ex. 1 Freak Magnum, 1 Cookies Hookie, 1 Gaufre Nutella...";
+    msgInput.placeholder = ORDER_PLACEHOLDER;
     Object.assign(msgInput.style, { ...inputStyle, resize: "vertical", minHeight: "82px" });
     msgWrap.appendChild(makeLabel("votre commande ou demande *"));
     msgWrap.appendChild(msgInput);
+    syncMsgPlaceholder();
 
     /* --- Erreur + bouton --- */
     const errorEl = document.createElement("p");
@@ -358,7 +370,7 @@
             const lines = [
               "Bonjour Milk House Lomé 👋",
               "",
-              "Nouvelle commande WhatsApp :",
+              "Nouvelle demande WhatsApp :",
               `Type : ${selectedType}`,
               `Nom : ${who}`,
               `Téléphone : ${phone}`,

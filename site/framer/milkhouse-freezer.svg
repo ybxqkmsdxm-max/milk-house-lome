@@ -624,5 +624,6 @@
     <use href="#blankPlate" transform="translate(458 304)"/>
     <text x="458" y="309" text-anchor="middle" font-family="Familjen Grotesk, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#3A2404">LIVRAISON LOMÉ</text>
     <use href="#blankPlate" transform="translate(740 304)"/>
-    <text x="740" y="309" text-anchor="middle" font-family="Familjen Grotesk, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#3A2404">RÉSERVATION GROUPE</text>
+    <text x="740" y="302" text-anchor="middle" font-family="Familjen Grotesk, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#3A2404">RÉSERVATION</text>
+    <text x="740" y="313.5" text-anchor="middle" font-family="Familjen Grotesk, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#3A2404">TABLE / GROUPE</text>
 </svg>

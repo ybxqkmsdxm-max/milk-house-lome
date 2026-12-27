@@ -397,7 +397,7 @@
     // --- FAQ (sEm_U8uei) ---
     "can i book a table?": "peut-on réserver une table ou commander pour un groupe ?",
     "yes, for groups of up to eight at the ancoats café. use the form on this page and we’ll confirm by email. smaller groups can just walk in.":
-      "oui, vous pouvez venir directement sans réservation ou remplir le formulaire de réservation en ligne pour votre table à La Bodega.",
+      "oui : vous pouvez venir directement sans réservation (selon les places disponibles), ou remplir le formulaire en ligne en choisissant « Réservation table / groupe » pour réserver une table, seul ou en groupe, ou préparer une commande de groupe. Nous confirmons votre demande sur WhatsApp.",
     "are you dog friendly?": "faites-vous la livraison à lomé ?",
     "very. water bowls by the door, biscuits behind the bar.":
       "oui, dans tout Lomé aux heures d’ouverture (15h–23h en semaine, 14h–23h le week-end), et la livraison est offerte dès 10 000 FCFA.",

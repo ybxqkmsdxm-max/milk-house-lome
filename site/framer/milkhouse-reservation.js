@@ -1317,7 +1317,7 @@
     // le papier cloné en dessous reste tel quel.
     cabinet.querySelector(".ph-wall")?.remove();
     const cubEls = [];
-    const CUB_NAMES = ["Commande express", "Livraison Lomé", "Réservation groupe"];
+    const CUB_NAMES = ["Commande express", "Livraison Lomé", "Réservation table / groupe"];
     const forEl = cabinet.querySelector(".ph-for");
     const forValueEl = cabinet.querySelector(".ph-forv");
     const deptEl = cabinet.querySelector('input[name="department"]');
@@ -1491,7 +1491,7 @@
     }
     /* Clic direct sur Commande express / Livraison, avant toute sélection et
        sans être passé par le panier : panier vide -> menu, panier plein ->
-       ouverture directe du panier. Réservation groupe : jamais de renvoi. */
+       ouverture directe du panier. Réservation table / groupe : jamais de renvoi. */
     function handleCellPick(i) {
       const noteEl = cabinet.querySelector(".ph-note");
       const paperHidden = noteEl && noteEl.classList.contains("mh-paper-hidden");
@@ -1516,7 +1516,7 @@
       }
       selectCubby(i);
     }
-    fetch("/framer/milkhouse-freezer.svg?v=mh2026av")
+    fetch("/framer/milkhouse-freezer.svg?v=mh2026bh")
       .then((r) => r.text())
       .then((txt) => {
         if (!document.contains(section)) return;
@@ -1895,7 +1895,7 @@
       const link = document.createElement("button");
       link.type = "button";
       link.className = "mh-cart-special-link";
-      link.textContent = "ou une demande particulière / réservation groupe ↗";
+      link.textContent = "ou une demande particulière / réservation table ou groupe ↗";
       link.addEventListener("click", () => {
         const a = document.querySelector('aside[role="dialog"]');
         const closeBtn = a && a.querySelector('button[aria-label="Fermer le panier"]');
