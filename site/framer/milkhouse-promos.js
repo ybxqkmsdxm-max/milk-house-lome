@@ -335,6 +335,27 @@
       }, exitMs + 20);
     };
 
+    let dispatchingSyntheticCancel = false;
+    const cancelMotionTap = (card, e) => {
+      if (!card) return;
+      dispatchingSyntheticCancel = true;
+      try {
+        card.dispatchEvent(
+          new PointerEvent("pointercancel", {
+            bubbles: true,
+            cancelable: false,
+            composed: true,
+            isPrimary: e && typeof e.isPrimary === "boolean" ? e.isPrimary : true,
+            pointerId: e && typeof e.pointerId === "number" ? e.pointerId : 1,
+            pointerType: (e && e.pointerType) || "touch",
+            clientX: (e && e.clientX) || 0,
+            clientY: (e && e.clientY) || 0,
+          })
+        );
+      } catch (_) {}
+      dispatchingSyntheticCancel = false;
+    };
+
     const onPointerDown = (e) => {
       if (mode !== "swipe") return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -348,10 +369,12 @@
       releaseClickGuard();
       lastDown = { x: e.clientX, y: e.clientY, t: performance.now() };
       gesture = {
+        card,
         pointerId: e.pointerId,
         startX: e.clientX,
         startY: e.clientY,
         moved: false,
+        motionCanceled: false,
       };
       // Pendant l'animation d'une carte sortante, on suit quand même le geste
       // (pour bloquer un clic) mais on ne démarre pas de glissement.
@@ -378,6 +401,10 @@
         if (Math.abs(gdx) > SWIPE.tapSlop || Math.abs(gdy) > SWIPE.tapSlop) {
           gesture.moved = true;
           armClickGuard();
+          if (!gesture.motionCanceled) {
+            gesture.motionCanceled = true;
+            cancelMotionTap(gesture.card, e);
+          }
         }
       }
       if (!drag || e.pointerId !== drag.pointerId) return;
@@ -391,12 +418,17 @@
           return;
         }
         drag.active = true;
-        if (gesture) gesture.moved = true;
+        if (gesture) {
+          gesture.moved = true;
+          if (!gesture.motionCanceled) {
+            gesture.motionCanceled = true;
+            cancelMotionTap(gesture.card || drag.card, e);
+          }
+        } else {
+          cancelMotionTap(drag.card, e);
+        }
         armClickGuard();
         drag.card.classList.add("is-dragging");
-        try {
-          drag.card.setPointerCapture(e.pointerId);
-        } catch (_) {}
       }
       if (e.cancelable) e.preventDefault();
       const now = performance.now();
@@ -445,21 +477,44 @@
     };
 
     const finishGesture = (e) => {
-      if (!gesture || e.pointerId !== gesture.pointerId) return;
+      if (!gesture || e.pointerId !== gesture.pointerId) return null;
       const dx = e.clientX - gesture.startX;
       const dy = e.clientY - gesture.startY;
       if (Math.abs(dx) > SWIPE.tapSlop || Math.abs(dy) > SWIPE.tapSlop) {
         gesture.moved = true;
       }
       if (gesture.moved) armClickGuard();
+      const done = gesture;
       gesture = null;
+      return done;
     };
 
     const onPointerUp = (e) => {
-      finishGesture(e);
+      const done = finishGesture(e);
+      const dragCard = drag && drag.pointerId === e.pointerId ? drag.card : null;
+      const wasDragActive = Boolean(drag && drag.pointerId === e.pointerId && drag.active);
+      const wasMoved =
+        wasDragActive ||
+        Boolean(done && done.moved) ||
+        Boolean(touchTrack && touchTrack.moved) ||
+        isClickGuarded();
       endDrag(e, false);
+      if (mode === "swipe" && wasMoved) {
+        armClickGuard();
+        if (done && !done.motionCanceled) {
+          cancelMotionTap(done.card || dragCard, e);
+        } else if (!done && dragCard) {
+          cancelMotionTap(dragCard, e);
+        }
+        // Sur Safari iOS, Framer convertit onClick en onTap (exécuté sur pointerup).
+        // Bloquer pointerup ici empêche Framer Motion de naviguer après un swipe.
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      }
     };
     const onPointerCancel = (e) => {
+      if (dispatchingSyntheticCancel) return;
       finishGesture(e);
       endDrag(e, true);
     };
@@ -667,10 +722,13 @@
     MQ_DESKTOP.addEventListener("change", applyMode);
     window.addEventListener("resize", onResize, { passive: true });
 
-    // Les images des cartes ne doivent pas être glissées nativement au swipe.
+    // Les cartes et leurs images ne doivent pas être glissées nativement au swipe.
     for (const card of cards) {
+      card.draggable = false;
+      card.setAttribute("draggable", "false");
       card.querySelectorAll("img").forEach((img) => {
         img.draggable = false;
+        img.setAttribute("draggable", "false");
       });
     }
 
