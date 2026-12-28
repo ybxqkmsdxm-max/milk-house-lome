@@ -55,6 +55,16 @@
     const seen = new Set();
     const members = [];
     for (const card of cardsAll) {
+      if (card.hasAttribute("href")) {
+        card.dataset.mhCrewHref = card.getAttribute("href");
+        card.removeAttribute("href");
+      }
+      card.draggable = false;
+      card.setAttribute("draggable", "false");
+      card.querySelectorAll("img").forEach((img) => {
+        img.draggable = false;
+        img.setAttribute("draggable", "false");
+      });
       const nameEl = card.querySelector('[data-framer-name="Name Tag"] p');
       const name = nameEl ? nameEl.textContent.trim() : "";
       if (!name || seen.has(name)) continue;
@@ -340,7 +350,7 @@
       detailEl.classList.add("is-in");
     };
 
-    const applyLineup = (scroll) => {
+    const applyLineup = () => {
       if (mode !== "lineup") return;
       const frontPos = lineupFront;
       members.forEach((m, i) => {
@@ -348,43 +358,125 @@
         const isFront = i === frontPos;
         card.dataset.on = isFront ? "f" : "b";
         card.style.zIndex = String(60 - Math.abs(i - frontPos));
+        card.setAttribute("role", "button");
         card.setAttribute("aria-pressed", isFront ? "true" : "false");
         card.setAttribute(
           "aria-label",
           m.name + (m.role ? ", " + m.role : "") + ", " + (i + 1) + " sur " + members.length
         );
         card.setAttribute("aria-controls", detailEl.id);
-        if (isFront) card.setAttribute("tabindex", "0");
-        else card.removeAttribute("tabindex");
+        card.setAttribute("tabindex", "0");
         card.removeAttribute("aria-hidden");
       });
+      stage.scrollLeft = 0;
       renderDetail(members[lineupFront]);
-      if (scroll !== false) {
-        const frontCard = members[lineupFront].card;
-        // Largeur cible de la carte avant (211 / 264 tablette) : offsetWidth
-        // est encore animé vers elle au moment du calcul, ce qui décentre.
-        const frontW = window.matchMedia("(min-width: 761px)").matches ? 264 : 211;
-        const target =
-          frontCard.offsetLeft - (stage.clientWidth - frontW) / 2;
-        stage.scrollTo({
-          left: Math.max(0, target),
-          behavior: reduced() ? "auto" : "smooth",
-        });
-      }
     };
     const pickLineup = (idx) => {
       lineupFront = idx;
-      applyLineup(true);
+      applyLineup();
     };
-    // Capture : les Crew Cards sont des <a> Framer — on empêche leur
-    // navigation (React monte en bubble au root, la capture joue avant).
-    const onCrewClickCapture = (e) => {
-      const card = e.target.closest && e.target.closest(CARD_SELECTOR);
+
+    /* Sur Safari iOS, Framer convertit les <a> en onTap (pointerup sur window
+       capture). On neutralise Framer Motion et toute navigation de lien sur
+       les cartes Crew, tout en conservant le tap pour changer de membre. */
+    let dispatchingSyntheticCancel = false;
+    let crewTap = null;
+    let lastPickedCard = null;
+    let lastPickedAt = 0;
+
+    const cancelMotionTap = (card, e) => {
       if (!card) return;
-      if (e.target.closest("button")) return; // boutons flip : leurs handlers jouent
+      dispatchingSyntheticCancel = true;
+      try {
+        card.dispatchEvent(
+          new PointerEvent("pointercancel", {
+            bubbles: true,
+            cancelable: false,
+            composed: true,
+            isPrimary: e && typeof e.isPrimary === "boolean" ? e.isPrimary : true,
+            pointerId: e && typeof e.pointerId === "number" ? e.pointerId : 1,
+            pointerType: (e && e.pointerType) || "touch",
+            clientX: (e && e.clientX) || 0,
+            clientY: (e && e.clientY) || 0,
+          })
+        );
+      } catch (_) {}
+      dispatchingSyntheticCancel = false;
+    };
+
+    const onWindowCrewPointerDown = (e) => {
+      const target = e.target;
+      if (!target || !target.closest) return;
+      if (target.closest("button")) return;
+      const card = target.closest(CARD_SELECTOR);
+      if (!card || !stage.contains(card)) return;
+      crewTap = {
+        card,
+        pointerId: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        moved: false,
+        canceled: false,
+      };
+    };
+
+    const onWindowCrewPointerMove = (e) => {
+      if (!crewTap || crewTap.pointerId !== e.pointerId) return;
+      if (!crewTap.moved) {
+        const dx = e.clientX - crewTap.x;
+        const dy = e.clientY - crewTap.y;
+        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+          crewTap.moved = true;
+          if (!crewTap.canceled) {
+            crewTap.canceled = true;
+            cancelMotionTap(crewTap.card, e);
+          }
+        }
+      }
+    };
+
+    const onWindowCrewPointerUp = (e) => {
+      if (mode === "lanyard") endLanyardDrag(e);
+      if (!crewTap || crewTap.pointerId !== e.pointerId) return;
+      const info = crewTap;
+      crewTap = null;
+      const moved =
+        info.moved ||
+        Math.abs(e.clientX - info.x) > 10 ||
+        Math.abs(e.clientY - info.y) > 10;
+      if (!info.canceled) {
+        info.canceled = true;
+        cancelMotionTap(info.card, e);
+      }
+      if (mode === "lineup" && !moved && !(e.target && e.target.closest && e.target.closest("button"))) {
+        const idx = members.findIndex((m) => m.card === info.card);
+        if (idx >= 0) {
+          lastPickedCard = info.card;
+          lastPickedAt = performance.now();
+          pickLineup(idx);
+        }
+      }
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    };
+
+    const onWindowCrewPointerCancel = (e) => {
+      if (dispatchingSyntheticCancel) return;
+      if (mode === "lanyard") endLanyardDrag(e);
+      if (crewTap && crewTap.pointerId === e.pointerId) crewTap = null;
+    };
+
+    const onCrewClickCapture = (e) => {
+      const target = e.target;
+      const card = target && target.closest ? target.closest(CARD_SELECTOR) : null;
+      if (!card || !stage.contains(card)) return;
+      if (target.closest("button")) return;
       e.preventDefault();
       e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
       if (mode !== "lineup") return;
+      if (lastPickedCard === card && performance.now() - lastPickedAt < 450) return;
       const idx = members.findIndex((m) => m.card === card);
       if (idx >= 0) pickLineup(idx);
     };
@@ -395,7 +487,15 @@
       else if (e.key === "ArrowRight") pos++;
       else if (e.key === "Home") pos = 0;
       else if (e.key === "End") pos = members.length - 1;
-      else return;
+      else if (e.key === "Enter" || e.key === " ") {
+        const card = e.target && e.target.closest ? e.target.closest(CARD_SELECTOR) : null;
+        const idx = card ? members.findIndex((m) => m.card === card) : -1;
+        if (idx >= 0) {
+          e.preventDefault();
+          pickLineup(idx);
+        }
+        return;
+      } else return;
       e.preventDefault();
       pos = Math.max(0, Math.min(members.length - 1, pos));
       pickLineup(pos);
@@ -466,8 +566,7 @@
         rafId = requestAnimationFrame(physicsStep);
       } else {
         lineupFront = 0;
-        applyLineup(false);
-        window.setTimeout(() => applyLineup(true), 60);
+        applyLineup();
       }
     };
 
@@ -478,9 +577,11 @@
     // Sections supprimées par React ou hors écran : on arrête la physique.
     stage.addEventListener("pointerdown", onLanyardPointerDown);
     stage.addEventListener("pointermove", onLanyardPointerMove, { passive: false });
-    stage.addEventListener("pointerup", endLanyardDrag);
-    stage.addEventListener("pointercancel", endLanyardDrag);
-    stage.addEventListener("click", onCrewClickCapture, true);
+    window.addEventListener("pointerdown", onWindowCrewPointerDown, true);
+    window.addEventListener("pointermove", onWindowCrewPointerMove, true);
+    window.addEventListener("pointerup", onWindowCrewPointerUp, true);
+    window.addEventListener("pointercancel", onWindowCrewPointerCancel, true);
+    window.addEventListener("click", onCrewClickCapture, true);
     stage.addEventListener("keydown", onLineupKeyDown);
     MQ_DESKTOP.addEventListener("change", applyMode);
     window.addEventListener("resize", onResize, { passive: true });
@@ -493,9 +594,11 @@
       window.removeEventListener("resize", onResize);
       stage.removeEventListener("pointerdown", onLanyardPointerDown);
       stage.removeEventListener("pointermove", onLanyardPointerMove);
-      stage.removeEventListener("pointerup", endLanyardDrag);
-      stage.removeEventListener("pointercancel", endLanyardDrag);
-      stage.removeEventListener("click", onCrewClickCapture, true);
+      window.removeEventListener("pointerdown", onWindowCrewPointerDown, true);
+      window.removeEventListener("pointermove", onWindowCrewPointerMove, true);
+      window.removeEventListener("pointerup", onWindowCrewPointerUp, true);
+      window.removeEventListener("pointercancel", onWindowCrewPointerCancel, true);
+      window.removeEventListener("click", onCrewClickCapture, true);
       stage.removeEventListener("keydown", onLineupKeyDown);
       detailEl.remove();
       for (const it of lanyardItems) {
@@ -507,7 +610,13 @@
       }
       lanyardItems.length = 0;
       // Restaure l'ordre DOM d'origine des 12 cartes.
-      for (const card of cardsAll) stage.appendChild(card);
+      for (const card of cardsAll) {
+        if (card.dataset.mhCrewHref) {
+          card.setAttribute("href", card.dataset.mhCrewHref);
+          delete card.dataset.mhCrewHref;
+        }
+        stage.appendChild(card);
+      }
       if (stageHome.parent) {
         if (stageHome.next && stageHome.next.parentElement === stageHome.parent) {
           stageHome.parent.insertBefore(stage, stageHome.next);

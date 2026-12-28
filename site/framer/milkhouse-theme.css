@@ -2643,17 +2643,15 @@ body.mh-drawer-open {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
+    justify-content: center !important;
     height: auto !important;
-    overflow-x: auto !important;
+    overflow-x: hidden !important;
     overflow-y: hidden !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
+    touch-action: pan-y !important;
     max-width: 100% !important;
-    scroll-snap-type: x proximity;
-    scroll-padding: 0 16px;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding: 32px 16px 40px;
+    padding: 28px clamp(6px, 2.5vw, 16px) 36px;
     gap: 0;
   }
 
@@ -2666,16 +2664,20 @@ body.mh-drawer-open {
   #main .mh-crew--lineup [data-framer-name="Crew Card"] {
     position: relative !important;
     flex: 0 0 auto;
-    width: 72px;
+    width: clamp(44px, 13.8vw, 72px);
     height: 272px;
-    margin: 0 0 0 -18px !important;
+    margin: 0 0 0 calc(-1 * clamp(11px, 3.5vw, 18px)) !important;
     padding: 0 !important;
     border-radius: 20px;
     overflow: hidden;
     background: #FFF4F8;
     color: #2A1220;
     cursor: pointer;
-    scroll-snap-align: center;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
     box-shadow: 0 0 0 3px #2A1220, 0 16px 24px -16px rgba(0, 0, 0, 0.38);
     transform-origin: 50% 100%;
     transform: translateY(0) scale(0.95) !important;
@@ -2697,7 +2699,7 @@ body.mh-drawer-open {
   }
 
   #main .mh-crew--lineup [data-framer-name="Crew Card"][data-on="f"] {
-    width: 211px;
+    width: clamp(136px, 39vw, 211px);
     transform: translateY(-16px) scale(1) !important;
     filter: saturate(1);
     box-shadow: 0 0 0 3px #2A1220, 0 24px 32px -18px rgba(0, 0, 0, 0.42);
