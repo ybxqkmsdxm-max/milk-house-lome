@@ -108,8 +108,7 @@
     let exiting = null;
     let animating = false;
     let drag = null;
-    let suppressClick = false;
-    let suppressTimer = 0;
+    let suppressUntil = 0;
     let gesture = null; // geste en cours (tap potentiel ou glissement), suivi dès pointerdown
     let lastDown = null; // point de départ du dernier geste (contrôle des clics retardés iOS)
     let touchTrack = null; // doigt suivi via touch events (filet Safari iOS)
@@ -138,20 +137,12 @@
     /* Un glissement (au-delà de tapSlop) neutralise l'activation du lien pour
        tout le geste, y compris le clic synthétique qu'iOS Safari peut émettre
        après coup. Le prochain pointerdown / touchstart réarme un tap normal. */
+    const isClickGuarded = () => performance.now() < suppressUntil;
     const armClickGuard = () => {
-      suppressClick = true;
-      if (suppressTimer) window.clearTimeout(suppressTimer);
-      suppressTimer = window.setTimeout(() => {
-        suppressTimer = 0;
-        suppressClick = false;
-      }, SWIPE.clickGuardMs);
+      suppressUntil = performance.now() + SWIPE.clickGuardMs;
     };
     const releaseClickGuard = () => {
-      suppressClick = false;
-      if (suppressTimer) {
-        window.clearTimeout(suppressTimer);
-        suppressTimer = 0;
-      }
+      suppressUntil = 0;
     };
 
     /* ---------- Desktop : Card Stack Reveal ---------- */
@@ -355,7 +346,7 @@
 
       // Nouveau geste : on repart d'un tap potentiel.
       releaseClickGuard();
-      lastDown = { x: e.clientX, y: e.clientY };
+      lastDown = { x: e.clientX, y: e.clientY, t: performance.now() };
       gesture = {
         pointerId: e.pointerId,
         startX: e.clientX,
@@ -495,12 +486,19 @@
         return;
       }
       const t = e.touches[0];
+      // Si un environnement tactile n'émet pas pointerdown avant touchstart,
+      // on réarme un tap potentiel ici aussi sans écraser un geste déjà déplacé.
+      if (!lastDown || performance.now() - lastDown.t > 40) {
+        releaseClickGuard();
+        lastDown = { x: t.clientX, y: t.clientY, t: performance.now() };
+      }
       touchTrack = {
         id: t.identifier,
         startX: t.clientX,
         startY: t.clientY,
         moved: false,
         horizontal: false,
+        axis: "",
       };
     };
     const onTouchMove = (e) => {
@@ -509,10 +507,21 @@
       if (!t) return;
       const dx = t.clientX - touchTrack.startX;
       const dy = t.clientY - touchTrack.startY;
-      if (!touchTrack.moved && (Math.abs(dx) > SWIPE.tapSlop || Math.abs(dy) > SWIPE.tapSlop)) {
+      const adx = Math.abs(dx);
+      const ady = Math.abs(dy);
+      if (!touchTrack.axis && (adx >= 6 || ady >= 6)) {
+        touchTrack.axis = adx >= ady ? "x" : "y";
+        if (touchTrack.axis === "x") touchTrack.horizontal = true;
+      }
+      if (!touchTrack.moved && (adx > SWIPE.tapSlop || ady > SWIPE.tapSlop)) {
         touchTrack.moved = true;
-        touchTrack.horizontal = Math.abs(dx) >= Math.abs(dy);
+        if (!touchTrack.axis) touchTrack.horizontal = adx >= ady;
         armClickGuard();
+      }
+      // Sur iOS Safari, bloquer le comportement tactile natif uniquement sur swipe
+      // horizontal ; le scroll vertical (axis === "y") reste totalement libre.
+      if (touchTrack.axis === "x" && e.cancelable) {
+        e.preventDefault();
       }
     };
     const onTouchEnd = (e) => {
@@ -524,7 +533,7 @@
       const moved =
         touchTrack.moved || Math.abs(dx) > SWIPE.tapSlop || Math.abs(dy) > SWIPE.tapSlop;
       const horizontal =
-        touchTrack.horizontal || Math.abs(dx) >= Math.abs(dy);
+        touchTrack.horizontal || touchTrack.axis === "x" || Math.abs(dx) >= Math.abs(dy);
       touchTrack = null;
       if (!moved) return;
       armClickGuard();
@@ -546,15 +555,17 @@
       if (!t || !t.closest) return;
       const card = t.closest(CARD_SELECTOR);
       if (!card || !stack.contains(card)) return;
-      // Activation clavier / lecteur d'écran (Entrée, Espace) : detail === 0.
-      if (e.detail === 0) return;
-      let block =
-        suppressClick ||
-        (gesture && gesture.moved) ||
-        (touchTrack && touchTrack.moved);
-      if (!block && lastDown) {
-        // Clic éloigné du point de départ = glissement (filet si le drapeau de
-        // suppression a expiré pendant que le doigt était encore posé).
+      const movedNow =
+        isClickGuarded() ||
+        Boolean(drag && drag.active) ||
+        Boolean(gesture && gesture.moved) ||
+        Boolean(touchTrack && touchTrack.moved);
+      // Activation clavier / lecteur d'écran (Entrée, Espace) : detail === 0,
+      // autorisée uniquement s'il n'y a aucun glissement actif/récent.
+      if (e.detail === 0 && !movedNow) return;
+      let block = movedNow;
+      if (!block && lastDown && e.detail !== 0) {
+        // Clic éloigné du point de départ = glissement (filet supplémentaire).
         if (Math.hypot(e.clientX - lastDown.x, e.clientY - lastDown.y) > SWIPE.tapSlop) {
           block = true;
         }
@@ -575,6 +586,9 @@
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         doSwipe(1, 0);
+      } else if (e.key === "Enter" || e.key === " ") {
+        releaseClickGuard();
+        lastDown = null;
       }
     };
 
@@ -645,7 +659,7 @@
     window.addEventListener("pointercancel", onPointerCancel, true);
     window.addEventListener("click", onStackClickCapture, true);
     window.addEventListener("touchstart", onTouchStart, { capture: true, passive: true });
-    window.addEventListener("touchmove", onTouchMove, { capture: true, passive: true });
+    window.addEventListener("touchmove", onTouchMove, { capture: true, passive: false });
     window.addEventListener("touchend", onTouchEnd, { capture: true, passive: false });
     window.addEventListener("touchcancel", onTouchCancel, { capture: true, passive: true });
     stack.addEventListener("dragstart", onStackDragStart);

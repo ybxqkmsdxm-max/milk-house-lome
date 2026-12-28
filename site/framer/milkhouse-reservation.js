@@ -1419,7 +1419,7 @@
       if (brandEl) {
         const logoImg = document.createElement("img");
         logoImg.className = "mh-paper-logo";
-        logoImg.src = "framer/milkhouse-logo.svg?v=mh2026bi";
+        logoImg.src = "/framer/milkhouse-logo.svg?v=mh2026bi";
         logoImg.alt = "Milk House Lomé";
         brandEl.replaceChildren();
         brandEl.appendChild(logoImg);
