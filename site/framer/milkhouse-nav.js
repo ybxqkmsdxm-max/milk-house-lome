@@ -12,28 +12,36 @@
   const syncDrawerState = () => {
     const isOpen = !!document.querySelector(".framer-QIFHT.framer-v-3m3g2g");
     document.body.classList.toggle("mh-drawer-open", isOpen);
+    if (typeof syncBrandLogos === "function") syncBrandLogos();
   };
 
   let lastDrawerCloseAt = 0;
-  const closeDrawerIfOpen = () => {
+  const closeDrawerIfOpen = (force = false) => {
     const now = Date.now();
-    if (now - lastDrawerCloseAt < 600) return;
+    if (!force && now - lastDrawerCloseAt < 600) return;
     const closeBtn = document.querySelector(
-      '.framer-QIFHT.framer-v-3m3g2g .framer-cr5om7[aria-label="Fermer le menu"]'
+      '.framer-QIFHT.framer-v-3m3g2g .framer-cr5om7[aria-label="Fermer le menu"], .framer-QIFHT.framer-v-3m3g2g [aria-label="Fermer le menu"]'
     );
-    if (closeBtn) {
-      lastDrawerCloseAt = now;
+    if (!closeBtn) {
+      document.body.classList.remove("mh-drawer-open");
+      return;
+    }
+    lastDrawerCloseAt = now;
       try {
         closeBtn.dispatchEvent(
-          new PointerEvent("pointerdown", { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1 })
+          new PointerEvent("pointerdown", { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1, pointerType: "touch", button: 0, buttons: 1 })
         );
         closeBtn.dispatchEvent(
-          new PointerEvent("pointerup", { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1 })
+          new PointerEvent("pointerup", { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1, pointerType: "touch", button: 0, buttons: 0 })
         );
-      } catch (_) {
-        if (typeof closeBtn.click === "function") closeBtn.click();
-      }
-    }
+      } catch (_) {}
+      setTimeout(() => {
+        if (document.querySelector(".framer-QIFHT.framer-v-3m3g2g")) {
+          try {
+            if (typeof closeBtn.click === "function") closeBtn.click();
+          } catch (_) {}
+        }
+      }, 70);
     document.body.classList.remove("mh-drawer-open");
   };
 
@@ -49,8 +57,18 @@
       if (isOpen && navWrap && !navWrap.contains(e.target)) {
         closeDrawerIfOpen();
       }
+      // Framer navigue dès le pointerdown sur les liens du menu : on referme
+      // le tiroir sans attendre le click (qui n'est jamais émis).
+      const drawerTap = e.target && e.target.closest ? e.target.closest(".framer-1ayvv69 a") : null;
+      if (drawerTap && isOpen) {
+        // Framer navigue dès le pointerdown et laisse brièvement le tiroir
+        // ouvert pendant le rendu de la nouvelle route : on réessaie.
+        for (const delay of [120, 380, 760, 1300]) {
+          setTimeout(() => closeDrawerIfOpen(true), delay);
+        }
+      }
     },
-    { passive: true }
+    { capture: true, passive: true }
   );
 
   const parseRgb = (s) => {
@@ -525,13 +543,9 @@
 
       const drawerLink = target.closest(".framer-1ayvv69 a");
       if (drawerLink) {
-        try {
-          const dest = new URL(drawerLink.getAttribute("href") || "", location.href).pathname.replace(/\/+$/, "") || "/";
-          const cur = location.pathname.replace(/\/+$/, "") || "/";
-          if (dest === cur) {
-            setTimeout(closeDrawerIfOpen, 120);
-          }
-        } catch (_) {}
+        // Toute navigation depuis le menu referme le tiroir (même route ou
+        // route différente en navigation client Framer).
+        setTimeout(closeDrawerIfOpen, 120);
       }
       if (target.closest("a, button")) {
         scheduleContrastFix(350);
@@ -565,8 +579,9 @@
         }
         return;
       }
-      // Nav mobile : le nom « milk house » (comme sur PC), pas la pastille logo.
-      if (brand.closest('nav[data-framer-name="Phone"]')) {
+      // Nav mobile (fermée ou ouverte : Framer renomme la variante en
+      // « Phone Open ») : toujours le nom « milk house », jamais la pastille logo.
+      if (brand.closest("nav.framer-QIFHT")) {
         const leaf = brand.querySelector("p");
         if (!leaf) return;
         if (!leaf.querySelector(".mh-brand-name")) {
@@ -774,6 +789,8 @@
   );
   setInterval(() => {
     syncBrandLogos();
+    syncDrawerState();
+    if (!document.querySelector('nav.framer-QIFHT[data-mh-obs="1"]')) attachNavObserver();
     const bar = document.getElementById("mh-mobile-sticky-bar");
     if (bar || window.innerWidth <= 809) syncMobileStickyBar();
   }, 500);

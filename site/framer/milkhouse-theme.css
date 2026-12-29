@@ -3986,3 +3986,12 @@ html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-logo-only 
   font-weight: 600;
 }
 .mh-plan-fallback a { color: #2A1220; text-decoration: underline; text-underline-offset: 2px; }
+
+
+/* Milk House mobile drawer : masque le grand wordmark du hero derrière le menu ouvert */
+body.mh-drawer-open .framer-133gcl6-container,
+body:has(nav.framer-QIFHT.framer-v-3m3g2g) .framer-133gcl6-container {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
