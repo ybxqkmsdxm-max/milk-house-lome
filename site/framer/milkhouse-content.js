@@ -333,25 +333,25 @@
     "weekend bar": "ambiance & week-end",
     "will convince you to try the filter.": "vous fait découvrir le Tropical Passion sans hésiter.",
 
-    // --- Synthèse des avis Google Maps (RVNR91KUa) ---
-    sofia: "note moyenne",
+    // --- Avis Google Maps réels, positifs uniquement (relevés le 29 décembre 2026) ---
+    sofia: "TRIX-CHANEL",
     "came in for a flat white, stayed three hours. the almond croissant is a personality trait now.":
-      "4,2 sur 5, sur 119 avis Google Maps. Données relevées le 24 décembre 2026.",
-    marcus: "avis consultés",
+      "Le plus important ce sont les milkshakes : ils sont incroyablement bons et beaux, les meilleurs que j’ai bus, je vous le conseille vivement !",
+    marcus: "karline N",
     "the cold brew fixed my monday. the staff remembered my name on the second visit, which felt illegal.":
-      "les milkshakes sont le thème le plus cité dans les avis consultés.",
-    hana: "milkshakes",
+      "Très belle découverte et service impeccable",
+    hana: "Glory GNAGNIKO",
     "tiramisu is coffee-forward and not too sweet, which is exactly what i want from a dessert at 11am.":
-      "plusieurs commentaires apprécient des recettes équilibrées et peu sucrées.",
-    olly: "cadre & loisirs",
+      "Les milkshakes sont délicieux 🥺🥺🤤😭…. j’espère revenir bientôt 🥺…. faites-y un tour ❤️",
+    olly: "Ad",
     "best decaf in manchester, and i will die on that hill. also great music.":
-      "le cadre et le mini-golf figurent aussi parmi les points mentionnés.",
-    charlotte: "accueil",
+      "Super accueil et très jolies glaces (et bonnes bien sûr) ! L’endroit est très sympathique, au calme, parfait pour une pause détente et gourmande.",
+    charlotte: "Rozenne Tossou",
     "perfect place for a solo coffee that turns into two hours and a second bun. no one rushes you.":
-      "certains avis signalent que l’accueil peut être amélioré.",
-    dev: "source",
+      "Les milkshakes sont superbes et j’adore bien le cadre de dégustation est très bien.",
+    dev: "Brenda AMAH",
     "did the latte art class with my sister. made one heart, eleven blobs, zero regrets.":
-      "les commentaires d’origine sont consultables sur la fiche Google Maps.",
+      "Les milkshakes de milk house sont à tomber, pas trop sucrés, l’équilibre est bien trouvé et ils ne sont pas écœurants, je recommande",
     // --- Adresse / Visite (Q2qR3hR4K & lPpyveOVz) ---
     "dollop ancoats": "milk house · avénou (la bodega)",
     "the original café & roastery": "comptoir principal & terrasse",
