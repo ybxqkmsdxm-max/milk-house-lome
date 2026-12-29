@@ -3903,3 +3903,86 @@ html.mh-nav-collapsed #main nav[data-framer-name="Desktop"] .mh-brand-logo-only 
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Milk House SEO — fil d'Ariane, bio d'auteur, plan du site */
+.mh-breadcrumb {
+  position: absolute;
+  top: 86px;
+  left: 20px;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 40px);
+  padding: 6px 12px;
+  background: rgba(255, 244, 248, 0.94);
+  border: 2px solid #2A1220;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #2A1220;
+  font-family: "Familjen Grotesk", "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #2A1220;
+}
+.mh-breadcrumb a { color: #2A1220; text-decoration: none; }
+.mh-breadcrumb a:hover { text-decoration: underline; }
+.mh-breadcrumb .sep { opacity: 0.5; }
+.mh-breadcrumb [aria-current="page"] { color: #E82E6F; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mh-author {
+  position: relative;
+  z-index: 5;
+  max-width: 960px;
+  margin: 24px auto 28px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #FFF4F8;
+  color: #2A1220;
+  border: 2px solid #2A1220;
+  border-radius: 24px;
+  box-shadow: 4px 4px 0 #2A1220;
+  font-family: "Familjen Grotesk", "Inter", sans-serif;
+}
+.mh-author-badge {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #FF6EA8;
+  color: #2A1220;
+  border: 2px solid #2A1220;
+  border-radius: 999px;
+  font-family: "Unbounded", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+.mh-author-kicker { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.mh-author-bio { margin: 0; font-size: 14px; line-height: 1.5; }
+.mh-author-bio a, .mh-plan-foot a { color: #2A1220; font-weight: 700; }
+.mh-plan-link { margin-left: 8px; }
+@media (max-width: 809.98px) {
+  .mh-breadcrumb { top: 80px; left: 12px; max-width: calc(100% - 24px); padding: 5px 10px; font-size: 11px; }
+  .mh-breadcrumb [aria-current="page"] { max-width: 150px; }
+  .mh-author { margin: 18px 12px 22px; padding: 16px 16px; }
+}
+
+.mh-plan-fallback {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 16px 28px;
+  background: #FFF4F8;
+  color: #2A1220;
+  font-family: "Familjen Grotesk", "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mh-plan-fallback a { color: #2A1220; text-decoration: underline; text-underline-offset: 2px; }

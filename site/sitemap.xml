@@ -41,6 +41,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://milk-house-lome.pages.dev/plan-du-site</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
     <loc>https://milk-house-lome.pages.dev/menu/black-white-oreo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -167,126 +172,6 @@
   </url>
   <url>
     <loc>https://milk-house-lome.pages.dev/menu/velours-baileys</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/le-tueur-de-cereales</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/pot-de-noel-sucre-orge</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/pot-de-noel-gateau-choco</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/freakshake-chocolat-noir</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/freakshake-vanille-chocapic</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/gaufre-creation-du-chef</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/gaufre-oreo</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/gaufre-kinder</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/gaufre-twix</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/gaufre-coquine-pune</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/gaufre-coquine-minette</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/crepe-sucre</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/crepe-miel-citron</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/crepe-nutella</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/crepe-caramel</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/crepe-speculoos</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/copa-bodega</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/glace-vanille</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/glace-chocolat</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/glace-fraise</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/glace-cafe</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/glace-coco</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/glace-mangue</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://milk-house-lome.pages.dev/menu/glace-passion</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

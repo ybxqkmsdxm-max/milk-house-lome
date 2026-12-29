@@ -1,8 +1,10 @@
 """Génère site/sitemap.xml à partir des routes réellement servies par le site.
 
 Routes incluses :
-- pages principales (/, /menu, /shop, /about, /visit, /community, /privacy, /terms)
-- fiches menu : dossiers statiques + fiches ajoutées dans milkhouse-content.js
+- pages principales (/, /menu, /shop, /about, /visit, /community, /privacy, /terms, /plan-du-site)
+- fiches menu : uniquement les dossiers statiques (les fiches EXTRA_MENU_ITEMS
+  sont rendues par le même modèle /menu/_item et canonicalisées : elles ne
+  doivent pas être listées dans le sitemap pour éviter le contenu dupliqué)
 - packs boutique : dossiers statiques de site/shop
 - actualités : dossiers statiques de site/community
 
@@ -32,6 +34,7 @@ STATIC_PAGES = [
     ("/community", "0.6", "weekly"),
     ("/terms", "0.3", "yearly"),
     ("/privacy", "0.3", "yearly"),
+    ("/plan-du-site", "0.2", "monthly"),
 ]
 
 # Dossiers techniques à ne pas indexer
@@ -58,13 +61,12 @@ def extra_menu_slugs() -> list[str]:
 
 def main() -> int:
     menu = folder_slugs("menu")
-    extra_menu = [s for s in extra_menu_slugs() if s not in menu]
     shop = folder_slugs("shop")
     community = folder_slugs("community")
 
     entries: list[tuple[str, str, str]] = []
     entries.extend(STATIC_PAGES)
-    for slug in menu + extra_menu:
+    for slug in menu:
         entries.append((f"/menu/{slug}", "0.6", "monthly"))
     for slug in shop:
         entries.append((f"/shop/{slug}", "0.6", "monthly"))
@@ -96,7 +98,7 @@ def main() -> int:
 
     out = SITE / "sitemap.xml"
     out.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"sitemap.xml : {len(unique)} URLs ({len(menu)} menu + {len(extra_menu)} extras, {len(shop)} packs, {len(community)} actus)")
+    print(f"sitemap.xml : {len(unique)} URLs ({len(menu)} menu, {len(shop)} packs, {len(community)} actus)")
     return 0
 
 
